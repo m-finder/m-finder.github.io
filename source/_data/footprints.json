@@ -91,9 +91,63 @@
       "description": ""
     },
     {
-      "date": "2019-12-01",
+      "date": "2018-12-30",
+      "place": "浙江",
+      "city": "乌镇",
+      "type": "旅游",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2019-12-28",
       "place": "扬州",
       "city": "扬州",
+      "type": "旅游",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2024-01-20",
+      "place": "贵州",
+      "city": "遵义",
+      "type": "旅游",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2024-03-21",
+      "place": "贵州",
+      "city": "侗寨",
+      "type": "旅游",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2024-03-24",
+      "place": "贵州",
+      "city": "湄潭",
+      "type": "旅游",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2024-06-30",
+      "place": "山东",
+      "city": "青岛",
+      "type": "旅游",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2024-07-02",
+      "place": "辽宁",
+      "city": "大连",
       "type": "旅游",
       "longitude": null,
       "latitude": null,
@@ -104,6 +158,15 @@
       "place": "河南",
       "city": "郑州",
       "type": "生活",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2025-02-02",
+      "place": "山西",
+      "city": "长治",
+      "type": "旅游",
       "longitude": null,
       "latitude": null,
       "description": ""
@@ -131,6 +194,24 @@
       "place": "浙江",
       "city": "宁波",
       "type": "生活",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2026-10-01",
+      "place": "浙江",
+      "city": "宁海",
+      "type": "旅游",
+      "longitude": null,
+      "latitude": null,
+      "description": ""
+    },
+    {
+      "date": "2026-10-01",
+      "place": "浙江",
+      "city": "常州",
+      "type": "旅游",
       "longitude": null,
       "latitude": null,
       "description": ""
