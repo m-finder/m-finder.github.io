@@ -150,6 +150,222 @@
     document.addEventListener('pointerleave', () => document.body.classList.remove('has-pointer'));
   }
 
+  const imageStates = new WeakMap();
+  const imageSource = image => [image.getAttribute('src'), image.getAttribute('srcset'), ...Array.from(image.closest('picture')?.querySelectorAll('source') || [], source => source.getAttribute('srcset'))].join('\n');
+  function trackImage(image) {
+    if (image.closest('#lightbox, .leaflet-container')) return;
+    const source = imageSource(image);
+    if (!source.trim() || imageStates.get(image)?.source === source) return;
+    const size = image.getAttribute('title')?.match(/^width=(\d+)$/);
+    if (size && Number(size[1]) > 0) {
+      image.width = Number(size[1]);
+      image.style.width = `${size[1]}px`;
+      image.removeAttribute('title');
+    }
+    imageStates.set(image, { source });
+    image.classList.remove('image-reveal');
+    if (!image.hasAttribute('decoding')) image.decoding = 'async';
+    if (!image.hasAttribute('loading')) image.loading = image.closest('main') && !image.classList.contains('home-avatar') ? 'lazy' : 'eager';
+    if (image.complete) {
+      image.dataset.imageState = image.naturalWidth ? 'loaded' : 'error';
+      image.removeAttribute('aria-busy');
+    } else {
+      image.dataset.imageState = 'loading';
+      image.setAttribute('aria-busy', 'true');
+    }
+  }
+  function finishImage(image, failed = false) {
+    trackImage(image);
+    const state = imageStates.get(image);
+    if (!state || (!failed && !image.complete)) return;
+    const finish = () => {
+      if (imageStates.get(image) !== state || !image.isConnected) return;
+      const broken = failed || !image.naturalWidth;
+      if (!broken && image.dataset.imageState === 'loading') image.classList.add('image-reveal');
+      image.dataset.imageState = broken ? 'error' : 'loaded';
+      image.removeAttribute('aria-busy');
+    };
+    if (!failed && image.naturalWidth && typeof image.decode === 'function') image.decode().catch(() => {}).then(finish);
+    else finish();
+  }
+  function trackImages(container) {
+    if (container.nodeType !== 1) return;
+    if (container.matches('img')) trackImage(container);
+    container.querySelectorAll('img').forEach(trackImage);
+  }
+  document.addEventListener('load', event => {
+    if (event.target instanceof HTMLImageElement) finishImage(event.target);
+  }, true);
+  document.addEventListener('error', event => {
+    if (event.target instanceof HTMLImageElement) finishImage(event.target, true);
+  }, true);
+  const imageObserver = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+      if (mutation.type === 'childList') mutation.addedNodes.forEach(trackImages);
+      else if (mutation.target.matches('img')) trackImage(mutation.target);
+      else if (mutation.target.matches('source')) {
+        const image = mutation.target.closest('picture')?.querySelector('img');
+        if (image) trackImage(image);
+      }
+    });
+  });
+  imageObserver.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] });
+  trackImages(document.body);
+
+  const archiveCache = new Map();
+  function initArchive(signal) {
+    const main = document.querySelector('[data-archive-page]');
+    if (!main) return;
+    const timeline = main.querySelector('[data-archive-list]');
+    const pagination = main.querySelector('[data-archive-pagination]');
+    const status = main.querySelector('[data-archive-status]');
+    const sentinel = main.querySelector('[data-archive-sentinel]');
+    if (!timeline || !pagination || !status || !sentinel) return;
+    const start = Number(pagination.dataset.current) || 1;
+    const total = Number(pagination.dataset.total) || 1;
+    const key = main.dataset.archivePage;
+    const signature = [start, total, ...Array.from(timeline.querySelectorAll('[data-post-url]'), entry => entry.dataset.postUrl)].join('|');
+    const cached = archiveCache.get(key);
+    let current = start, loading = false, paused = false, observer;
+    const visited = new Set([new URL(location.pathname + location.search, location.href).href]);
+    const nextLink = () => pagination.querySelector('a[rel="next"]');
+    const updateCount = () => {
+      const count = pagination.querySelector('[data-archive-count]');
+      if (count) count.textContent = `${start === current ? current : `${start}–${current}`} / ${total}`;
+      pagination.dataset.current = String(current);
+    };
+    if (cached?.signature === signature) {
+      timeline.innerHTML = cached.html;
+      current = cached.current;
+      cached.visited.forEach(url => visited.add(url));
+      if (cached.next && nextLink()) nextLink().href = cached.next;
+      else nextLink()?.remove();
+      updateCount();
+    }
+    if (!nextLink()) {
+      status.hidden = false;
+      status.dataset.state = 'complete';
+      status.textContent = '已全部加载';
+    }
+    const save = () => {
+      archiveCache.delete(key);
+      archiveCache.set(key, { signature, html: timeline.innerHTML, current, next: nextLink()?.href || '', visited: Array.from(visited) });
+      if (archiveCache.size > 6) archiveCache.delete(archiveCache.keys().next().value);
+    };
+    const loadNext = async (manual = false) => {
+      const link = nextLink();
+      if (!link || loading || signal.aborted || (paused && !manual)) return;
+      loading = true;
+      paused = false;
+      status.hidden = false;
+      status.dataset.state = 'loading';
+      status.textContent = '正在加载下一页…';
+      timeline.setAttribute('aria-busy', 'true');
+      link.setAttribute('aria-disabled', 'true');
+      try {
+        const url = new URL(link.href, location.href);
+        url.hash = '';
+        if (url.origin !== location.origin || visited.has(url.href)) throw new Error('Invalid archive page');
+        const response = await fetch(url.href, { signal, headers: { 'X-Requested-With': 'Giorgio-Archive' } });
+        if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) throw new Error('Archive unavailable');
+        const next = new DOMParser().parseFromString(await response.text(), 'text/html');
+        if (signal.aborted || !timeline.isConnected) return;
+        const nextTimeline = next.querySelector('[data-archive-list]');
+        const nextPagination = next.querySelector('[data-archive-pagination]');
+        const nextCurrent = Number(nextPagination?.dataset.current);
+        if (!nextTimeline || nextCurrent !== current + 1) throw new Error('Invalid archive content');
+        const following = nextPagination.querySelector('a[rel="next"]');
+        const followingURL = following ? new URL(following.getAttribute('href'), url.href) : null;
+        if (followingURL && (followingURL.origin !== location.origin || followingURL.href === url.href || visited.has(followingURL.href))) throw new Error('Invalid archive pagination');
+        const seen = new Set(Array.from(timeline.querySelectorAll('[data-post-url]'), entry => entry.dataset.postUrl));
+        let added = 0;
+        const groups = Array.from(nextTimeline.children).filter(group => group.matches('.timeline-year[data-year]')).map(group => {
+          const copy = document.importNode(group, true);
+          copy.querySelectorAll('.timeline-entry[data-post-url]').forEach(entry => {
+            if (seen.has(entry.dataset.postUrl)) entry.remove();
+            else { seen.add(entry.dataset.postUrl); added++; }
+          });
+          return copy;
+        }).filter(group => group.querySelector('.timeline-entry'));
+        if (!added) throw new Error('No new archive entries');
+        const years = new Map(Array.from(timeline.children, group => [group.dataset.year, group]));
+        groups.forEach(group => {
+          const existing = years.get(group.dataset.year);
+          if (existing) existing.querySelector('.timeline-entries').append(...group.querySelector('.timeline-entries').children);
+          else { timeline.appendChild(group); years.set(group.dataset.year, group); }
+        });
+        current = nextCurrent;
+        visited.add(url.href);
+        if (followingURL) link.href = followingURL.href;
+        else link.remove();
+        updateCount();
+        status.dataset.state = followingURL ? 'ready' : 'complete';
+        status.textContent = followingURL ? `已追加 ${added} 篇文章` : '已全部加载';
+        save();
+      } catch (error) {
+        if (error.name === 'AbortError' || signal.aborted) return;
+        paused = true;
+        status.dataset.state = 'error';
+        status.textContent = '加载失败，点击“下一页”重试';
+      } finally {
+        loading = false;
+        if (!signal.aborted) {
+          timeline.removeAttribute('aria-busy');
+          link.removeAttribute('aria-disabled');
+          if (!nextLink()) observer?.disconnect();
+          else if (!paused && observer) { observer.unobserve(sentinel); observer.observe(sentinel); }
+        }
+      }
+    };
+    pagination.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!event.target.closest('a[rel="next"]')) return;
+      event.preventDefault();
+      loadNext(true);
+    }, { signal });
+    if ('IntersectionObserver' in window && nextLink()) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) loadNext();
+      }, { rootMargin: '0px 0px 180px 0px' });
+      observer.observe(sentinel);
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    }
+  }
+
+  function initLinkInfo(signal) {
+    const button = document.querySelector('[data-copy-site-info]');
+    if (!button) return;
+    const feedback = button.closest('.link-info').querySelector('[data-copy-site-status]');
+    let feedbackTimer;
+    signal.addEventListener('abort', () => clearTimeout(feedbackTimer), { once: true });
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copySiteInfo;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch (_) {}
+      if (!copied && !signal.aborted) {
+        const focused = document.activeElement;
+        const input = document.createElement('textarea');
+        input.value = text;
+        input.readOnly = true;
+        input.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(input);
+        input.select();
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        input.remove();
+        if (focused?.isConnected) focused.focus({ preventScroll: true });
+      }
+      if (signal.aborted || !button.isConnected) return;
+      feedback.textContent = copied ? '已复制' : '复制失败，请手动选择内容';
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 2500);
+    }, { signal });
+  }
+
   let pageController;
   let commentsObserver;
   function initPage() {
@@ -157,6 +373,9 @@
     if (commentsObserver) commentsObserver.disconnect();
     pageController = new AbortController();
     const pageSignal = pageController.signal;
+    if (window.giorgioFootprints) window.giorgioFootprints(pageSignal);
+    initArchive(pageSignal);
+    initLinkInfo(pageSignal);
   const comments = document.querySelector('.comments');
   if (comments) {
     const attachGiscus = () => {
@@ -270,6 +489,19 @@
         image.parentNode.insertBefore(link, image);
         link.appendChild(image);
       }
+      if (isGallery) {
+        const link = image.closest('a');
+        const caption = image.title || image.alt || link.title;
+        if (caption) link.dataset.caption = caption;
+        if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', caption || `查看图片 ${index + 1}`);
+        if (!link.querySelector('.gallery-loading')) {
+          const loading = document.createElement('span');
+          loading.className = 'gallery-loading';
+          loading.setAttribute('aria-hidden', 'true');
+          loading.textContent = '原图加载中…';
+          link.appendChild(loading);
+        }
+      }
     });
     let current = 0;
     let previewVersion = 0;
@@ -281,6 +513,12 @@
     const previewFrame = preview.parentElement;
     const status = lightbox.querySelector('.lightbox-status');
     const info = lightbox.querySelector('.lightbox-info');
+    const infoToggle = lightbox.querySelector('.lightbox-info-toggle');
+    const counter = lightbox.querySelector('.lightbox-counter');
+    let infoOpen = isGallery;
+    lightbox.querySelector('.lightbox-label').textContent = document.querySelector('.page-heading h1, .article-header h1')?.textContent || '图片预览';
+    infoToggle.hidden = !isGallery;
+    infoToggle.setAttribute('aria-expanded', String(infoOpen));
     const stopDragging = () => {
       if (!drag) return;
       const pointerId = drag.pointerId;
@@ -313,24 +551,58 @@
       lightbox.classList.toggle('is-zoomed', scale > 1);
       if (scale <= 1) stopDragging();
     };
-    const updateInfo = async () => {
+    const updateInfo = async (loaded = true) => {
       if (!isGallery) return;
       const version = previewVersion;
       const image = images[current];
       const url = new URL(preview.src);
       let filename = url.pathname.split('/').pop();
       try { filename = decodeURIComponent(filename); } catch (_) {}
-      const details = [image.title || image.alt || image.closest('a')?.title || filename, `${preview.naturalWidth} × ${preview.naturalHeight}`];
+      const title = image.title || image.alt || image.closest('a')?.title || filename.replace(/\.[^.]+$/, '');
+      const details = [];
       const renderInfo = () => {
-        info.replaceChildren(...details.filter(Boolean).map(text => {
-          const item = document.createElement('span');
-          item.textContent = text;
-          return item;
-        }));
-        info.hidden = false;
+        const caption = document.createElement('div');
+        caption.className = 'lightbox-caption';
+        const label = document.createElement('span');
+        label.className = 'lightbox-kicker';
+        label.textContent = '照片信息';
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        heading.title = filename;
+        const summary = document.createElement('div');
+        summary.className = 'lightbox-summary';
+        const format = filename.match(/\.([a-z0-9]+)$/i)?.[1];
+        if (format) {
+          const badge = document.createElement('span');
+          badge.className = 'lightbox-filetype';
+          badge.textContent = format.toUpperCase();
+          summary.appendChild(badge);
+        }
+        if (loaded) {
+          const dimensions = document.createElement('span');
+          dimensions.textContent = `${preview.naturalWidth} × ${preview.naturalHeight}`;
+          summary.appendChild(dimensions);
+        }
+        caption.append(label, heading, summary);
+        info.replaceChildren(caption);
+        if (details.length) {
+          const list = document.createElement('dl');
+          list.className = 'lightbox-details';
+          details.forEach(([name, value]) => {
+            const item = document.createElement('div');
+            const term = document.createElement('dt');
+            const description = document.createElement('dd');
+            term.textContent = name;
+            description.textContent = value;
+            item.append(term, description);
+            list.appendChild(item);
+          });
+          info.appendChild(list);
+        }
+        info.hidden = !infoOpen;
       };
       renderInfo();
-      if (!/\.(jpe?g|heic|heif)$/i.test(url.pathname)) return;
+      if (!loaded || !/\.(jpe?g|heic|heif)$/i.test(url.pathname)) return;
       if (!metadataCache.has(url.href)) {
         metadataCache.set(url.href, import(photoMetadataUrl)
           .then(exifr => exifr.parse(url.href, { gps: false, xmp: false, reviveValues: false }))
@@ -339,13 +611,15 @@
       const metadata = await metadataCache.get(url.href);
       if (!metadata || version !== previewVersion || pageSignal.aborted) return;
       const date = metadata.DateTimeOriginal || metadata.CreateDate;
-      if (date) details.push(String(date).replace(/^(\d{4}):(\d{2}):(\d{2})/, '$1-$2-$3'));
-      if (metadata.Model || metadata.Make) details.push(metadata.Model || metadata.Make);
-      if (metadata.FocalLength) details.push(`${Number(metadata.FocalLength.toFixed(1))} mm`);
-      if (metadata.FNumber) details.push(`f/${Number(metadata.FNumber.toFixed(1))}`);
-      if (metadata.ExposureTime > 0) details.push(metadata.ExposureTime < 1 ? `1/${Math.round(1 / metadata.ExposureTime)} s` : `${metadata.ExposureTime} s`);
-      if (metadata.ISO) details.push(`ISO ${metadata.ISO}`);
+      if (date) details.push(['拍摄时间', String(date).replace(/^(\d{4}):(\d{2}):(\d{2})/, '$1-$2-$3')]);
+      if (metadata.Model || metadata.Make) details.push(['设备', metadata.Model || metadata.Make]);
+      if (metadata.FocalLength) details.push(['焦距', `${Number(metadata.FocalLength.toFixed(1))} mm`]);
+      if (metadata.FNumber) details.push(['光圈', `f/${Number(metadata.FNumber.toFixed(1))}`]);
+      if (metadata.ExposureTime > 0) details.push(['快门', metadata.ExposureTime < 1 ? `1/${Math.round(1 / metadata.ExposureTime)} s` : `${metadata.ExposureTime} s`]);
+      if (metadata.ISO) details.push(['感光度', `ISO ${metadata.ISO}`]);
       renderInfo();
+      resetPreviewSize();
+      if (scale !== 1) updateTransform();
     };
     preview.addEventListener('load', () => {
       lightbox.classList.remove('is-loading', 'is-error');
@@ -372,9 +646,11 @@
       status.textContent = '图片加载中…';
       preview.src = isGallery ? (images[current].closest('a')?.href || images[current].currentSrc || images[current].src) : (images[current].currentSrc || images[current].src);
       preview.alt = images[current].alt || `相册图片 ${current + 1}`;
+      counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
+      updateInfo(false);
     };
     gallery.addEventListener('click', event => {
-      const image = event.target.closest('img');
+      const image = event.target.closest('img') || (isGallery && event.target.closest('a')?.querySelector('img'));
       if (!image) return;
       event.preventDefault();
       display(images.indexOf(image));
@@ -383,6 +659,13 @@
     lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close(), { signal: pageSignal });
     lightbox.querySelector('.lightbox-prev').addEventListener('click', () => display(current - 1), { signal: pageSignal });
     lightbox.querySelector('.lightbox-next').addEventListener('click', () => display(current + 1), { signal: pageSignal });
+    infoToggle.addEventListener('click', () => {
+      infoOpen = !infoOpen;
+      info.hidden = !infoOpen;
+      infoToggle.setAttribute('aria-expanded', String(infoOpen));
+      resetPreviewSize();
+      if (scale !== 1) updateTransform();
+    }, { signal: pageSignal });
     if (isGallery) lightbox.addEventListener('wheel', event => {
       if (event.target.closest('button, .lightbox-info')) return;
       event.preventDefault();
@@ -426,7 +709,7 @@
       pageSignal.addEventListener('abort', stopDragging, { once: true });
     }
     lightbox.addEventListener('selectstart', event => event.preventDefault(), { signal: pageSignal });
-    lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); }, { signal: pageSignal });
+    lightbox.addEventListener('click', event => { if (event.target === lightbox || event.target.classList.contains('lightbox-stage')) lightbox.close(); }, { signal: pageSignal });
     document.addEventListener('keydown', event => {
       if (!lightbox.open) return;
       if (event.key === 'ArrowLeft') display(current - 1);
