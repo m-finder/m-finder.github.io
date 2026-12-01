@@ -4,44 +4,42 @@ permalink: /gallery/world/
 comments: true
 ---
 
-<p>
-<a href="/gallery/world/thumbs/top.webp"><img src="/gallery/world/thumbs/top.webp" alt="" loading="eager" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/xx.webp"><img src="/gallery/world/thumbs/xx.webp" alt="" loading="eager" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/m1.webp"><img src="/gallery/world/thumbs/m1.webp" alt="" loading="eager" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/yangzhou.webp"><img src="/gallery/world/thumbs/yangzhou.webp" alt="" loading="eager" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/zhengzhou.webp"><img src="/gallery/world/thumbs/zhengzhou.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/sun.webp"><img src="/gallery/world/thumbs/sun.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/jinhua.webp"><img src="/gallery/world/thumbs/jinhua.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/ruixin.webp"><img src="/gallery/world/thumbs/ruixin.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/cloud.webp"><img src="/gallery/world/thumbs/cloud.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/gongyi.webp"><img src="/gallery/world/thumbs/gongyi.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/he.webp"><img src="/gallery/world/thumbs/he.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/birthday.webp"><img src="/gallery/world/thumbs/birthday.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/luffy.webp"><img src="/gallery/world/thumbs/luffy.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/shanghai.webp"><img src="/gallery/world/thumbs/shanghai.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/zhongnanshan.webp"><img src="/gallery/world/thumbs/zhongnanshan.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/202201.webp"><img src="/gallery/world/thumbs/202201.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/202202.webp"><img src="/gallery/world/thumbs/202202.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/202203.webp"><img src="/gallery/world/thumbs/202203.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/beer.webp"><img src="/gallery/world/thumbs/beer.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/白玉兰.webp"><img src="/gallery/world/thumbs/白玉兰.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/IMG_4173.webp"><img src="/gallery/world/thumbs/IMG_4173.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/2022-06-22.webp"><img src="/gallery/world/thumbs/2022-06-22.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/home-door.webp"><img src="/gallery/world/thumbs/home-door.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/IMG_4924.webp"><img src="/gallery/world/thumbs/IMG_4924.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/IMG_4947.webp"><img src="/gallery/world/thumbs/IMG_4947.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/laravel.webp"><img src="/gallery/world/thumbs/laravel.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/zz.webp"><img src="/gallery/world/thumbs/zz.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/20230731.webp"><img src="/gallery/world/thumbs/20230731.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/M-tools.webp"><img src="/gallery/world/thumbs/M-tools.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/20240715.webp"><img src="/gallery/world/thumbs/20240715.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/sd.webp"><img src="/gallery/world/thumbs/sd.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/2025-04-25.webp"><img src="/gallery/world/thumbs/2025-04-25.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/coffee.webp"><img src="/gallery/world/thumbs/coffee.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/vm01.webp"><img src="/gallery/world/thumbs/vm01.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/vm02.webp"><img src="/gallery/world/thumbs/vm02.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/vm03.webp"><img src="/gallery/world/thumbs/vm03.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/lily.webp"><img src="/gallery/world/thumbs/lily.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/rourou.webp"><img src="/gallery/world/thumbs/rourou.webp" alt="" loading="lazy" decoding="async"></a><br>
-<a href="/gallery/world/thumbs/spider.webp"><img src="/gallery/world/thumbs/spider.webp" alt="" loading="lazy" decoding="async"></a>
-</p>
+![封面](/images/top.jpg)
+![联想小新-700](/gallery/world/xx.jpg)
+![MacBook Pro M1](/gallery/world/m1.jpeg)
+![扬州](/gallery/world/yangzhou.jpeg)
+![郑州](/gallery/world/zhengzhou.jpeg)
+![上海-场中路](/gallery/world/sun.jpeg)
+![横店](/gallery/world/jinhua.jpeg)
+![国正中心](/gallery/world/ruixin.jpeg)
+![棉花糖](/gallery/world/cloud.jpeg)
+![巩义](/gallery/world/gongyi.jpeg)
+![雨后](/gallery/world/he.jpeg)
+![birthday](/gallery/world/birthday.jpeg)
+![路飞](/gallery/world/luffy.jpeg)
+![三件套](/gallery/world/shanghai.jpeg)
+![终南山](/gallery/world/zhongnanshan.jpeg)
+![22年新年-01](/gallery/world/202201.jpg)
+![22年新年-02](/gallery/world/202202.jpg)
+![22年新年-03](/gallery/world/202203.jpg)
+![黑啤-真难喝](/gallery/world/beer.jpeg)
+![白玉兰](/gallery/world/白玉兰.jpeg)
+![贾鲁河](/gallery/world/IMG_4173.JPG)
+![大荆芥](/gallery/world/2022-06-22.jpeg)
+![家](/gallery/world/home-door.jpeg)
+![隔离前小花一赏](/gallery/world/IMG_4924.png)
+![喜提 14 天](/gallery/world/IMG_4947.png)
+![laravel](/gallery/world/laravel.png)
+![栀子花-01](/gallery/world/zz.jpeg)
+![云](/gallery/world/20230731.jpg)
+![M-tools](/gallery/world/M-tools.png)
+![青岛](/gallery/world/20240715.png)
+![软考](/gallery/world/sd.jpg)
+![栀子花-02](/gallery/world/2025-04-25.png)
+![coffee](/images/FancyTool/coffee.png)
+![越南-01](/gallery/world/vm01.png)
+![越南-02](/gallery/world/vm02.JPG)
+![越南-03](/gallery/world/vm03.JPG)
+![百合](/gallery/world/lily.png)
+![多肉](/gallery/world/rourou.png)
+![spider](/gallery/world/spider.png)

@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - hexo
+  schedule:
+    - cron: "15 16 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,6 +22,28 @@ jobs:
       - uses: actions/checkout@v3
         with:
           fetch-depth: 0
+          ref: hexo
+      - name: Use Python 3.12
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync friends RSS
+        id: friends
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install --disable-pip-version-check 'PyYAML>=6,<7' 'feedparser>=6,<7'
+          python tools/sync_friends.py
+          git add source/_data/friends.json
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 更新朋友圈"
+          git push origin HEAD:hexo
       - name: Use Node.js 18.x
         uses: actions/setup-node@v3
         with:
@@ -41,8 +66,10 @@ jobs:
           npm install
           npm install hexo-renderer-ejs hexo-generator-feed hexo-douban hexo-generator-sitemap hexo-generator-baidu-sitemap
       - name: Build
+        if: github.event_name == 'push' || steps.friends.outputs.changed == 'true'
         run: npm run build
       - name: Deploy
+        if: github.event_name == 'push' || steps.friends.outputs.changed == 'true'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

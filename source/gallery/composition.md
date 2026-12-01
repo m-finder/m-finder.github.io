@@ -4,7 +4,5 @@ permalink: /gallery/composition/
 comments: true
 ---
 
-<p>
-<a href="/gallery/composition/jialu.jpg"><img src="/gallery/composition/jialu.jpg" alt="" loading="lazy" decoding="async"></a>
-<a href="/gallery/composition/daily-moon.jpg"><img src="/gallery/composition/daily-moon.jpg" alt="" loading="lazy" decoding="async"></a>
-</p>
+![贾鲁河](/gallery/composition/jialu.jpg)
+![Daily Moon](/gallery/composition/daily-moon.jpg)

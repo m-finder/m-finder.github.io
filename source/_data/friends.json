@@ -1,0 +1,50 @@
+{
+  "entries": [
+    {
+      "site": "https://flowersink.com",
+      "name": "花墨",
+      "avatar": "https://api.flowersink.com/img/logo.png",
+      "title": "我喜欢逛的博客，都在这里了",
+      "url": "https://flowersink.com/blog/blog-detail/128/",
+      "summary": "最后，我还是做了一个自己的 RSS 订阅集合，把自己喜欢的博客都收集了起来。",
+      "updated": "2026-11-30T01:37:45Z",
+      "feed": "https://flowersink.com/rss.xml",
+      "etag": "\"6b0e2e1e-5a7a\"",
+      "modified": "Tue, 01 Dec 2026 02:17:02 GMT"
+    },
+    {
+      "site": "https://github.com/m-finder/FancyTool/releases",
+      "name": "FancyTool",
+      "avatar": "https://raw.githubusercontent.com/m-finder/FancyToolApp/main/doc/icon.png",
+      "title": "FancyTool 1.0.19",
+      "url": "https://github.com/m-finder/FancyTool/releases/tag/v1.0.19",
+      "summary": "更新内容 修复多显示器在屏幕休眠或系统唤醒后，屏幕圆角偏移、未自动归位的问题。 增加唤醒后的有限次数位置复查，覆盖外接屏延迟恢复；休眠或关闭圆角时取消待执行检查。 What's new Fixed screen corners becoming displaced or failing to return to their positions after display sleep or system wake with multip…",
+      "updated": "2026-11-28T06:21:03Z",
+      "feed": "https://github.com/m-finder/FancyTool/releases.atom",
+      "etag": "W/\"07360f9299c55381ab50a85b0fc042e0\""
+    },
+    {
+      "site": "https://www.aiixi.cc",
+      "name": "Aiixi Bear 數位後花園",
+      "avatar": "https://www.aiixi.cc/img/blowfish_logo.webp",
+      "title": "在 PDF 裡面玩 Doom、甚至是執行 Linux",
+      "url": "https://www.aiixi.cc/posts/doompdf/",
+      "summary": "DoomPDF 是由開發者 ading2210 打造的開源專案，讓經典的《DOOM》直接在一份 PDF 檔案裡面跑起來。",
+      "updated": "2026-11-28T04:00:00Z",
+      "feed": "https://www.aiixi.cc/index.xml",
+      "etag": "\"b95b93d864e700c89cbb23939da10584\""
+    },
+    {
+      "site": "https://alon.wang/",
+      "name": "Alon",
+      "avatar": "https://alon-image-1305333140.cos.ap-shanghai.myqcloud.com/lsky/1/2024/03/13/65f16d0adb94f.png",
+      "title": "威哥的ps小课堂",
+      "url": "https://alon.wang/2026/02/10/will-ps/",
+      "summary": "去除图片纯色背景 点击选择菜单的 色彩范围 功能，然后选中要去除的纯色背景,关闭 色彩范围 弹窗 按下键盘 ctrl + shift + I 反选，然后 ctrl + J 粘贴，删除原图即可",
+      "updated": "2026-02-10T07:35:49Z",
+      "feed": "https://alon.wang/atom.xml",
+      "etag": "\"6a3ccb0b-5dc19\"",
+      "modified": "Thu, 25 Jun 2026 06:30:35 GMT"
+    }
+  ]
+}

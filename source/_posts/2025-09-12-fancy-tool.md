@@ -58,15 +58,20 @@ categories:
 * 轻量级设计，资源占用极低
 * 直观易用的界面，无需学习成本
 * 定期更新，持续改进功能和体验
-<p align="center">
-<img src="/images/FancyTool/4.png">
-<img src="/images/FancyTool/menu.png">
-<img src="/images/FancyTool/2.png">
-<img src="/images/FancyTool/3.png">
-<img src="/images/FancyTool/1.gif">
-<img src="/images/FancyTool/2.gif">
-<img src="/images/FancyTool/3.gif">
-</p>
+
+![4.png](/images/FancyTool/4.png)
+
+![menu.png](/images/FancyTool/menu.png)
+
+![2.png](/images/FancyTool/2.png)
+
+![3.png](/images/FancyTool/3.png)
+
+![1.gif](/images/FancyTool/1.gif)
+
+![2.gif](/images/FancyTool/2.gif)
+
+![3.gif](/images/FancyTool/3.gif)
 
 
 如果有好的建议或者使用时遇到任何问题欢迎随时反馈👏

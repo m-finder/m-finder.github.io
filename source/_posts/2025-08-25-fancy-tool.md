@@ -62,21 +62,22 @@ categories:
 
 
 #### 使用方法
-<p align="center">
-<img src="/images/FancyTool/1.png">
-<img src="/images/FancyTool/2.png">
-<img src="/images/FancyTool/3.png">
-<img src="/images/FancyTool/1.gif">
-<img src="/images/FancyTool/2.gif">
-<img src="/images/FancyTool/3.gif">
-</p>
+![1.png](/images/FancyTool/1.png)
+
+![2.png](/images/FancyTool/2.png)
+
+![3.png](/images/FancyTool/3.png)
+
+![1.gif](/images/FancyTool/1.gif)
+
+![2.gif](/images/FancyTool/2.gif)
+
+![3.gif](/images/FancyTool/3.gif)
 
 #### 赞赏
 如果觉得有用，可以请我喝杯咖啡☕️
 
-<p align="center">
-<img src="/images/FancyTool/1.JPG" width="400">
-</p>
+![1.JPG](/images/FancyTool/1.JPG "width=400")
 
 ----
 感谢以下老板投喂，🫰❤️

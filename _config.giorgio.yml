@@ -3,16 +3,22 @@ menu:
   文章:
     分类: /categories/
     标签: /tags/
-    归档: /archives/
+    时间线: /archives/
   更多:
     项目: /projects/
+    足迹: /footprint/
     说说: /shuo/
     相册: /gallery/
     读书: /books/
     电影: /movies/
     游戏: /games/
-  友情链接: /link/
+  友情链接:
+    友链: /link/
+    朋友圈: /friends/
   关于: /about/
+footprints:
+  key: 'ec98f4c34763ff765aeed721e50be0f4'
+  security_js_code: '0326fe541b7c4a592e72f02b55b7ab64'
 comments:
   enable: true
   repo: m-finder/m-finder.github.io

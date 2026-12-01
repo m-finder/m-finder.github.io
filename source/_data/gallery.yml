@@ -2,8 +2,8 @@ albums:
   - title: 花花世界
     description: 生活随拍
     path: /gallery/world/
-    cover: /gallery/world/thumbs/top.webp
+    cover: /images/top.jpg
   - title: 随手拍
     description: 我想学拍照
     path: /gallery/composition/
-    cover: /gallery/world/thumbs/top.webp
+    cover: /images/top.jpg
