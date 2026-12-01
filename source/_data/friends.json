@@ -35,6 +35,27 @@
       "etag": "\"b95b93d864e700c89cbb23939da10584\""
     },
     {
+      "site": "https://glacier.etuos.cn/",
+      "name": "Glacier Diary",
+      "avatar": "https://glacier.etuos.cn/upload/avatar.png",
+      "title": "使用 scrcpy 在电脑上玩手机",
+      "url": "https://glacier.etuos.cn/archives/L0s06mA7",
+      "summary": "有时候 windows 自带的 [手机链接] 操作有点麻烦 , 而且不稳定 , 很考验网速,有时候网络波动大的时候 就会导致很卡, 玩个炉石都卡的我 老八出局( 排除我菜的原因) 闲言少叙, 进入正题 scrcpy 是什么 ? 发音为“屏幕复制” 此应用程序可镜像通过 USB 或 TCP/IP连接的",
+      "updated": "2026-11-27T05:52:43Z",
+      "feed": "https://glacier.etuos.cn/feed.xml"
+    },
+    {
+      "site": "https://blog.iccfish.com/",
+      "name": "魚·后花园",
+      "avatar": "https://ssl-static.fishlee.net/content/images/ifish-300x300.jpg",
+      "title": "天地不仁，以万物为刍狗",
+      "url": "https://blog.iccfish.com/2026/10/21/%e5%a4%a9%e5%9c%b0%e4%b8%8d%e4%bb%81%ef%bc%8c%e4%bb%a5%e4%b8%87%e7%89%a9%e4%b8%ba%e5%88%8d%e7%8b%97/",
+      "summary": "一。 熟悉木鱼的人大概了解，这条咸鱼是只熬夜惯犯。 熬夜的习惯大致发源于十几年前，那会儿去帝都混了三年，待从帝 […]",
+      "updated": "2026-10-20T17:53:26Z",
+      "feed": "https://blog.iccfish.com/feed/",
+      "etag": "W/\"5eddfe1f1a469ab4acbe6b098c6538c7\""
+    },
+    {
       "site": "https://alon.wang/",
       "name": "Alon",
       "avatar": "https://alon-image-1305333140.cos.ap-shanghai.myqcloud.com/lsky/1/2024/03/13/65f16d0adb94f.png",
