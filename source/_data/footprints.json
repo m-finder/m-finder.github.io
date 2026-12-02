@@ -10,6 +10,15 @@
       "description": ""
     },
     {
+      "date": "2009-06-01",
+      "place": "唐山",
+      "city": "曹妃甸",
+      "type": "工作",
+      "longitude": 118.590824,
+      "latitude": 39.217758,
+      "description": "在这儿搬过砖"
+    },
+    {
       "date": "2011-07-16",
       "place": "陕西",
       "city": "西安",
@@ -37,15 +46,6 @@
       "description": "乾陵"
     },
     {
-      "date": "2009-06-01",
-      "place": "唐山",
-      "city": "曹妃甸",
-      "type": "工作",
-      "longitude": 118.590824,
-      "latitude": 39.217758,
-      "description": "在这儿搬过砖"
-    },
-    {
       "date": "2012-06-30",
       "place": "北京",
       "city": "延庆",
@@ -53,6 +53,15 @@
       "longitude": 115.98302,
       "latitude": 40.436438,
       "description": "巧了，在这儿也搬过砖"
+    },
+    {
+      "date": "2012-08-31",
+      "place": "河南",
+      "city": "郑州",
+      "type": "求学",
+      "longitude": 113.509433,
+      "latitude": 34.708043,
+      "description": ""
     },
     {
       "date": "2013-10-30",
