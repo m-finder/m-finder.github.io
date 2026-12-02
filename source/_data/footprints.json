@@ -19,6 +19,24 @@
       "description": ""
     },
     {
+      "date": "2011-07-18",
+      "place": "陕西",
+      "city": "西安",
+      "type": "旅游",
+      "longitude": 109.070385,
+      "latitude": 34.321203,
+      "description": "世园会"
+    },
+    {
+      "date": "2011-07-20",
+      "place": "陕西",
+      "city": "咸阳",
+      "type": "旅游",
+      "longitude": 108.219079,
+      "latitude": 34.572961,
+      "description": "乾陵"
+    },
+    {
       "date": "2009-06-01",
       "place": "唐山",
       "city": "曹妃甸",
