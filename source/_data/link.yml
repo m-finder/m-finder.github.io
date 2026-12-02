@@ -14,7 +14,7 @@
   link_list:
     - name: Linux.do
       link: https://linux.do/
-      avatar: https://cdn3.ldstatic.com/original/4X/d/1/4/d146c68151340881c884d95e0da4acdf369258c6.png
+      avatar: https://m-finder.top/images/linux-do.png
       descr: 来玩呀佬
     - name: 魚·后花园
       link: https://blog.iccfish.com/
@@ -43,6 +43,10 @@
       link: https://blog.flyyingpiggy2020.cn/
       avatar: https://avatars.githubusercontent.com/u/62139687?v=4
       descr: 哈喽~欢迎光临
+    - name: 时音小站
+      link: https://kkkit.cn/
+      avatar: https://kkkit.cn/api/obs/logo.png
+      descr: 时音小站，一个充满创意与活力的博客天地。
 - class_name: 实用工具
   class_desc: 工具在手，烦恼全走
   link_list:
@@ -56,7 +60,7 @@
       descr: 站长开发的 IM 插件以及配套的 socket 服务
     - name: ASCII 艺术字生成
       link: https://tool.cccyun.cc/ascii_art
-      avatar: https://m-finder.alon.wang/images/avatar.jpeg
+      avatar: https://m-finder.top/images/avatar.jpeg
       descr: ASCII 艺术字生成
     - name: JSON 格式化
       link: https://www.bejson.com/json/format/
