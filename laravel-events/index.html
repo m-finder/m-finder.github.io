@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -66,7 +66,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-04-03T15:00:00.000Z">2019 年 04 月 03 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>laravel 事件系统学习</h1></header><div class="prose"><p>学习下 laravel 的事件系统。<br><img src="/images/laravel.jpg"></p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-04-03T15:00:00.000Z">2019 年 04 月 03 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>laravel 事件系统学习</h1></header><div class="prose"><p>学习下 laravel 的事件系统。<br><img src="/images/laravel.jpg" width="1374" height="495"></p>
 <span id="more"></span>
 
 <p>Laravel 的事件提供了一个简单的观察者实现，能够订阅和监听应用中发生的各种事件。</p>
@@ -95,7 +95,7 @@
 <p>再改改 listener：</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">handle</span>(<span class="params"><span class="variable">$guard</span></span>) </span>&#123;</span><br><span class="line">    <span class="title function_ invoke__">info</span>(<span class="string">&#x27;user login event&#x27;</span>, [<span class="string">&#x27;username&#x27;</span>=&gt;<span class="variable">$guard</span>-&gt;user-&gt;name]);</span><br><span class="line">    <span class="title function_ invoke__">dd</span>(<span class="variable">$guard</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h4 id="触发事件"><a href="#触发事件" class="headerlink" title="触发事件"></a>触发事件</h4><p>退出帐号重新登录，可以看到以下内容：<br><img src="/images/out.png" alt="输出结果"></p>
+<h4 id="触发事件"><a href="#触发事件" class="headerlink" title="触发事件"></a>触发事件</h4><p>退出帐号重新登录，可以看到以下内容：<br><img src="/images/out.png" alt="输出结果" width="1920" height="903"></p>
 <p>可以再优化一下：</p>
 <figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="function"><span class="keyword">function</span> <span class="title">handle</span>(<span class="params"><span class="variable">$guard</span></span>) </span>&#123;</span><br><span class="line">    <span class="variable">$log</span> = [</span><br><span class="line">        <span class="string">&#x27;name&#x27;</span> =&gt; <span class="variable">$guard</span>-&gt;user-&gt;name,</span><br><span class="line">        <span class="string">&#x27;email&#x27;</span>=&gt; <span class="variable">$guard</span>-&gt;user-&gt;email,</span><br><span class="line">        <span class="string">&#x27;ip&#x27;</span>=&gt; <span class="title class_">\Request</span>::<span class="title function_ invoke__">getClientIp</span>(<span class="literal">true</span>),</span><br><span class="line">        <span class="string">&#x27;datetime&#x27;</span> =&gt; <span class="title class_">Carbon</span>::<span class="title function_ invoke__">now</span>()</span><br><span class="line">    ];</span><br><span class="line">    <span class="title function_ invoke__">info</span>(<span class="string">&#x27;user login event&#x27;</span>, <span class="variable">$log</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 

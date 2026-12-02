@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -69,7 +69,7 @@
 <main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-03-26T13:00:00.000Z">2021 年 03 月 26 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a> / <a href="/categories/hexo/">hexo</a></span></div><h1>mweb hexo 设置</h1></header><div class="prose"><p>hexo 借助图片插件可以在 post 目录建立跟文章文件的同名文件夹来保存图片，之前也一直都是这么做的，但是在 mweb 上预览时图片不显示，经过一番折腾，反正总会有一番折腾，而且也少不了一番折腾以后，弄好了。</p>
 <p>现在将折腾的经过记下来留档。</p>
 <p>首先，用 mweb 的外部模式打开 hexo 下的 source 目录，然后右键目录，选择编辑，具体配置如下图，如果没有配置图床可以不用理它，我配完也没理它，为啥呢，因为慢。</p>
-<p><img src="/images/mweb-images.png" alt="图片路径"></p>
+<p><img src="/images/mweb-images.png" alt="图片路径" width="676" height="940"></p>
 <p>把 hexo 的配置文件中：<code>post_asset_folder</code> 改为 <code>false</code>。</p>
 <p>下一步，把你花花哨哨的图片放到 source&#x2F;images 目录即可，新增图片时用 mweb 的图片工具添加，会自动保存到文件夹内，并且会自动添加 mackdown 格式的图片到文档内。</p>
 <p>然后，就没了。</p>

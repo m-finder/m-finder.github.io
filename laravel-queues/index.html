@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -66,7 +66,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-04-09T15:00:00.000Z">2019 年 04 月 09 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>laravel 队列学习</h1></header><div class="prose"><p>学习下 laravel 的队列系统。<br><img src="/images/laravel.jpg"></p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-04-09T15:00:00.000Z">2019 年 04 月 09 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>laravel 队列学习</h1></header><div class="prose"><p>学习下 laravel 的队列系统。<br><img src="/images/laravel.jpg" width="1374" height="495"></p>
 <p>队列的目的是将耗时的任务延时处理，比如发送邮件，从而大幅度缩短 Web 请求和相应的时间。</p>
 <p>常用的队列后台有： Beanstalk，Amazon SQS，Redis 等。</p>
 <span id="more"></span>
@@ -93,7 +93,7 @@
 <h4 id="开启队列"><a href="#开启队列" class="headerlink" title="开启队列"></a>开启队列</h4><figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">php artisan queue:work --tries=<span class="number">3</span> --timeout=<span class="number">30</span> --queue=emails </span><br></pre></td></tr></table></figure>
 
 <p>然后重新登录触发任务。<br>可以看到邮箱已经有了提示：</p>
-<p><img src="/images/email.png" alt="邮件通知"></p>
+<p><img src="/images/email.png" alt="邮件通知" width="309" height="66"></p>
 <p>邮件已经成功发出，接下来就可以在实际的需求中使用了。</p>
 </div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/laravel/"># laravel</a><a href="/tags/docker/"># docker</a></div></article>
 

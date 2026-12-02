@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -70,7 +70,7 @@
 <p>Docker 可以让开发者打包他们的应用以及依赖包到一个轻量级、可移植的容器中，然后发布到任何流行的 Linux 机器上，也可以实现虚拟化。</p>
 <p>容器是完全使用沙箱机制，相互之间不会有任何接口（类似 iPhone 的 app）,更重要的是容器性能开销极低。</p>
 <p>docker官方推荐了两种安装方式:app和toolbox。</p>
-<p><img src="/images/docker.jpg" alt="Docker"></p>
+<p><img src="/images/docker.jpg" alt="Docker" width="550" height="309"></p>
 <span id="more"></span>
 
 <p>注：app方式对系统版本和配置会有一定要求，Mac版本会自动为你安装好VM（虚拟机），但Windows版本需要你安装微软虚拟化产品Hyper-V，而toolbox方式则需要你额外安装virtualbox来作为docker的VM。</p>
@@ -88,22 +88,22 @@
 <p>然后再运行：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo yum install docker-io</span><br></pre></td></tr></table></figure>
 <p>安装完就可以愉快地安装了。</p>
-<p><img src="/images/yum.png" alt="安装"></p>
-<p><img src="/images/yumdone.png" alt="安装完成"></p>
+<p><img src="/images/yum.png" alt="安装" width="554" height="287"></p>
+<p><img src="/images/yumdone.png" alt="安装完成" width="553" height="55"></p>
 <h4 id="docker-启动"><a href="#docker-启动" class="headerlink" title="docker 启动"></a>docker 启动</h4><p>启动docker:</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">service docker start</span><br></pre></td></tr></table></figure>
 
 <p>测试运行 hello-world</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run hello-world</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/hello.png" alt="测试运行"></p>
+<p><img src="/images/hello.png" alt="测试运行" width="442" height="146"></p>
 <p>由于本地没有hello-world这个镜像，所以会下载一个hello-world的镜像，并在容器内运行。</p>
 <h4 id="windows安装"><a href="#windows安装" class="headerlink" title="windows安装"></a>windows安装</h4><p><em><font color=red>注意：win7，8和10的家庭版需要docker toolbox安装</font></em></p>
 <p><a target="_blank" rel="noopener" href="https://docs.docker.com/toolbox/toolbox_install_windows/">点我下载：</a></p>
-<p>安装完成后，桌面会多这三个图标出来。强行给我乔巴照相，哈哈！<br><img src="/images/winok.png" alt="安装完成"></p>
+<p>安装完成后，桌面会多这三个图标出来。强行给我乔巴照相，哈哈！<br><img src="/images/winok.png" alt="安装完成" width="821" height="701"></p>
 <p>点击 Docker QuickStart 图标来启动 Docker Toolbox 终端。</p>
 <p>如果系统显示 User Account Control 窗口来运行 VirtualBox 修改你的电脑，选择 Yes</p>
-<p><img src="/images/%E5%90%AF%E5%8A%A8.png" alt="启动"></p>
+<p><img src="/images/%E5%90%AF%E5%8A%A8.png" alt="启动" width="976" height="512"></p>
 <p>输入一下命令调用测试：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run hello-world</span><br></pre></td></tr></table></figure>
 

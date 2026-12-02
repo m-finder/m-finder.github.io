@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -69,7 +69,7 @@
 <main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-04-10T02:48:33.000Z">2018 年 04 月 10 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>Docker使用教程-以Dockerfile定制镜像</h1></header><div class="prose"><p>我们都知道，操作系统分为内核和用户空间。对于 Linux 而言，内核启动后，会挂载 root 文件系统为其提供用户空间支持。</p>
 <p>而 Docker 镜像（Image），就相当于是一个 root 文件系统。比如官方镜像 ubuntu:16.04 就包含了完整的一套 Ubuntu 16.04 最小系统的 root 文件系统。</p>
 <p>Docker 镜像是一个特殊的文件系统，除了提供容器运行时所需的程序、库、资源、配置等文件外，还包含了一些为运行时准备的一些配置参数（如匿名卷、环境变量、用户等）。镜像不包含任何动态数据，其内容在构建之后也不会被改变。</p>
-<p><img src="/images/docker.jpg" alt="Docker"></p>
+<p><img src="/images/docker.jpg" alt="Docker" width="550" height="309"></p>
 <span id="more"></span>
 
 <h4 id="理解镜像构成"><a href="#理解镜像构成" class="headerlink" title="理解镜像构成"></a>理解镜像构成</h4><p>镜像是容器的基础，每次执行 docker run 的时候都会指定以哪个镜像作为容器运行的基础。</p>
@@ -83,7 +83,7 @@
 
 <p>我们以交互式终端方式进入 webserver 容器，并执行了 bash 命令，也就是获得一个可操作的 Shell。</p>
 <p>然后，我们用 Hello, Docker! 覆盖了 &#x2F;usr&#x2F;share&#x2F;nginx&#x2F;html&#x2F;index.html 的内容。</p>
-<p>现在我们再刷新浏览器的话，会发现内容被改变了。<br><img src="/images/nginx.png" alt="Nginx"></p>
+<p>现在我们再刷新浏览器的话，会发现内容被改变了。<br><img src="/images/nginx.png" alt="Nginx" width="753" height="374"></p>
 <p>我们修改了容器的文件，也就是改动了容器的存储层。要保存这些修改，可以使用 docker 提供的 docker commit 命令将存储层保存下来成为新的镜像。也就是说，是在原有镜像的基础上，再叠加上改动了的存储层并构成新的镜像。</p>
 <p>这意味着每一次修改都会让存储层叠加，而且你所删除的上一层的东西并不会丢失，会一直如影随形的跟着这个镜像，即使根本无法访问到。</p>
 <p>想想就是件很恐怖的事情。😰</p>

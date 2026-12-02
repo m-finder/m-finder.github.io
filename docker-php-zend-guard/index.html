@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -66,7 +66,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-08-18T07:12:21.000Z">2019 年 08 月 18 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>在 docker 容器中安装 zend guard</h1></header><div class="prose"><p>在 docker 容器中安装 zend guard。<br><img src="/images/docker.jpg" alt="docker"></p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-08-18T07:12:21.000Z">2019 年 08 月 18 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>在 docker 容器中安装 zend guard</h1></header><div class="prose"><p>在 docker 容器中安装 zend guard。<br><img src="/images/docker.jpg" alt="docker" width="550" height="309"></p>
 <span id="more"></span>
 
 <h4 id="进入容器"><a href="#进入容器" class="headerlink" title="进入容器"></a>进入容器</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose exec php-fpm bash</span><br></pre></td></tr></table></figure>
@@ -80,10 +80,10 @@
 
 <h4 id="查看扩展路径"><a href="#查看扩展路径" class="headerlink" title="查看扩展路径"></a>查看扩展路径</h4><p>在 php-info 中搜索路径：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">extension_dir</span><br></pre></td></tr></table></figure>
-<p><img src="/images/path.png" alt="path"></p>
+<p><img src="/images/path.png" alt="path" width="1251" height="584"></p>
 <h4 id="移动扩展包并使之生效"><a href="#移动扩展包并使之生效" class="headerlink" title="移动扩展包并使之生效"></a>移动扩展包并使之生效</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cp *.so /usr/local/lib/php/extensions/no-debug-non-zts-20131226</span><br><span class="line">docker-php-ext-enable ZendGuardLoader</span><br></pre></td></tr></table></figure>
 
-<h4 id="安装成功"><a href="#安装成功" class="headerlink" title="安装成功"></a>安装成功</h4><p>重启环境。<br><img src="/images/done.png"></p>
+<h4 id="安装成功"><a href="#安装成功" class="headerlink" title="安装成功"></a>安装成功</h4><p>重启环境。<br><img src="/images/done.png" width="935" height="89"></p>
 </div><div class="article-tags"><a href="/tags/docker/"># docker</a></div></article>
 
 

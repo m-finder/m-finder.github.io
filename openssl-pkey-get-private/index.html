@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -74,7 +74,7 @@
 <p>抽出的测试代码：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">while(true)&#123;</span><br><span class="line">    $key = file_get_contents(&#x27;mock_A.pem&#x27;);</span><br><span class="line">	echo $m=memory_get_usage(),PHP_EOL;</span><br><span class="line">	$getkey = openssl_pkey_get_private($key, &#x27;&#x27;);</span><br><span class="line">	openssl_pkey_free($getkey);</span><br><span class="line">	echo $mm = memory_get_usage(),PHP_EOL;</span><br><span class="line">        echo &quot;Before unset:  &quot;,$mm-$m ,PHP_EOL;</span><br><span class="line">	sleep(3);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>结果：<br><img src="/images/2018-02-08-07-30-12-5a7bfc84465bf.png" alt="运行结果"></p>
+<p>结果：<br><img src="/images/2018-02-08-07-30-12-5a7bfc84465bf.png" alt="运行结果" width="1239" height="1030"></p>
 <p>审判结果：该阉的就赶紧阉了吧</p>
 <p>行刑后长相：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">$key = file_get_contents(&#x27;mock_A.pem&#x27;);</span><br><span class="line">$getkey = openssl_pkey_get_private($key, &#x27;&#x27;);</span><br><span class="line"></span><br><span class="line">while(true)&#123;</span><br><span class="line">	echo $m=memory_get_usage(),PHP_EOL;</span><br><span class="line">	openssl_pkey_free($getkey);</span><br><span class="line">	echo $mm = memory_get_usage(),PHP_EOL;</span><br><span class="line">        echo &quot;Before unset:  &quot;,$mm-$m ,PHP_EOL;</span><br><span class="line">	sleep(3);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>

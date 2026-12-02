@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -67,7 +67,7 @@
   </div>
 </header>
 <main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-03-08T03:41:48.000Z">2019 年 03 月 08 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>phpstorm 配置 laradock xdebug</h1></header><div class="prose"><p>本次操作为 win10 系统，理论上和其他系统无差异。</p>
-<p><img src="/images/laradock.png" alt="laradock"></p>
+<p><img src="/images/laradock.png" alt="laradock" width="728" height="425"></p>
 <span id="more"></span>
 
 <p>克隆 laradock 到本地：<br><code>git clone https://github.com/Laradock/laradock.git</code></p>
@@ -83,15 +83,15 @@
 <p>build 服务： <code>docker-compose bild php-fpm workspace</code></p>
 <p>启动服务：<code>docker-compose up -d nginx mysql workspace</code></p>
 <p>打开 phpstorm，添加 php 设置和 server：</p>
-<p><img src="/images/php.png" alt="php"></p>
-<p><img src="/images/php-set.png" alt="php-option"></p>
+<p><img src="/images/php.png" alt="php" width="1006" height="701"></p>
+<p><img src="/images/php-set.png" alt="php-option" width="1008" height="700"></p>
 <p>添加 php 时，要把 additional 里的两个内容填好。<br>options 内容如下图：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">-dxdebug.remote_host=docker.for.win.localhost -dxdebug.remote_enable=1 -dxdebug.remote_port=9000 -dxdebug.remote_mode=req</span><br></pre></td></tr></table></figure>
-<p><img src="/images/option.png" alt="options"></p>
-<p><img src="/images/server.png" alt="server"></p>
+<p><img src="/images/option.png" alt="options" width="503" height="499"></p>
+<p><img src="/images/server.png" alt="server" width="1007" height="698"></p>
 <p>建好以后，再添加 remote_debug：</p>
-<p><img src="/images/debug.png" alt="debug"></p>
-<p>配置好以后，启动 debug，打开电话按钮，添加断点刷新页面。<br><img src="/images/start.png" alt="start"></p>
+<p><img src="/images/debug.png" alt="debug" width="1079" height="678"></p>
+<p>配置好以后，启动 debug，打开电话按钮，添加断点刷新页面。<br><img src="/images/start.png" alt="start" width="1920" height="1041"></p>
 <p><em>注：</em> 配置好 xdebug 后，如果需要安装 laravel，需要把 phpstorm 关掉。否则会拦截的 composer 的请求。<br>具体表现为执行任何 composer 的命令都没有反应。</p>
 </div><div class="article-tags"><a href="/tags/docker/"># docker</a></div></article>
 

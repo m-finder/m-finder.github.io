@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -67,16 +67,16 @@
   </div>
 </header>
 <main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-01-04T19:05:12.000Z">2018 年 01 月 05 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>laravel5.4疑难杂症</h1></header><div class="prose"><p>公司项目最近翻新了页面，把 bootstrap 完全改成了 layui 。</p>
-<p><img src="/images/laravel.jpg"><br>按照惯例，上线之前先在测试环境跑几天，结果在搭建测试环境的时候，问题就出来了：</p>
+<p><img src="/images/laravel.jpg" width="1374" height="495"><br>按照惯例，上线之前先在测试环境跑几天，结果在搭建测试环境的时候，问题就出来了：</p>
 <p>laravel 版本是 5.4.63 ，服务器的 php 版本是 5.6 ，执行 composer install 时，提示我需要 php7.1 。</p>
 <p>吓得我一阵懵逼，难道是什么时候装错扩展了？</p>
 <p>把 composer.json 里没什么用的扩展完全去除后再试，结果还是一样。</p>
 <p>反复折腾无果，想起还有 update 可以用，遂改为执行 composer update ，终于开始安装了。</p>
 <p>小样，还治不了你了！容老夫抽根烟得瑟一下。</p>
-<p>下一秒，一个新的报错又砸我个措手不及：<br><img src="/images/error.png" alt="错误信息"></p>
+<p>下一秒，一个新的报错又砸我个措手不及：<br><img src="/images/error.png" alt="错误信息" width="1201" height="167"></p>
 <p>class ‘’ not found !</p>
 <p>虽然不知道这个报错是咋回事，但是潜意识觉得应该是某个 Kernel 文件出错了。</p>
-<p>找到一份之前的备份，一通对比，终于有所发现：<br><img src="/images/2018-01-05-03-03-33-5a4eeb050862d.png" alt="对比结果"></p>
+<p>找到一份之前的备份，一通对比，终于有所发现：<br><img src="/images/2018-01-05-03-03-33-5a4eeb050862d.png" alt="对比结果" width="1831" height="325"></p>
 <p>出错的代码比之前正常的代码多了个 “，”，丫的，太粗糙了！</p>
 <p>去掉，再次执行 update ，果然一路畅通无阻。</p>
 <p>但是那个该死的 install 是再也没回来。</p>

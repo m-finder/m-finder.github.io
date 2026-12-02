@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -81,8 +81,8 @@
 
 <p>之所以没有完全使用 Swoole 协程，是因为相比之下，Octane 代码更加优雅，我们在期待着某天更新后，Octane concurrently 也能直接在队列中运行使用。</p>
 <p>第二个类的作用比较简单，就是对协程中异常的一个定义。</p>
-<p>另外在分析过程中，我们也发现了一个比较有意思的事情：<br><img src="/images/2024-02-28-swoole-check-1.jpg"></p>
-<p><img src="/images/2024-02-28-swoole-check-2.jpg"></p>
+<p>另外在分析过程中，我们也发现了一个比较有意思的事情：<br><img src="/images/2024-02-28-swoole-check-1.jpg" width="1802" height="256"></p>
+<p><img src="/images/2024-02-28-swoole-check-2.jpg" width="1430" height="160"></p>
 <p> 如图所示，当我在路由中运行检测代码时，Octane 和 Swoole server 都为 true；在控制器中运行检测代码时，又只有 Octane 为true；为什么会有这样的区分？我个人猜测是 Octane 在将框架代码读进内存时，特意跳过了控制器中的代码，以避免数据更新不及时等问题。</p>
 <p> 有知道具体原因的小伙伴，欢迎留言探讨。</p>
 </div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/php/"># php</a></div></article>

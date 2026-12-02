@@ -140,7 +140,7 @@
     loadMapSdk(config).then(AMap => {
       if (pageSignal.aborted) return;
       try {
-        map = new AMap.Map(mapElement, { viewMode: '2D', resizeEnable: true, zoom: 4, center: [104.195397, 35.86166], scrollWheel: false });
+        map = new AMap.Map(mapElement, { viewMode: '2D', resizeEnable: true, zoom: 4, center: [104.195397, 35.86166], scrollWheel: true });
         infoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -30), closeWhenClickMap: true });
         const coordinates = new Map();
         locatedEntries.forEach(({ entry, index }) => {

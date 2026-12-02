@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -68,7 +68,7 @@
 </header>
 <main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-03-10T16:51:45.000Z">2018 年 03 月 11 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>CentOS 7.2 64位安装LNMP php7+Mysql 5.7搭建教程</h1></header><div class="prose"><p>前前后后搭建过无数次环境，大大小小的坑也差不多都踩了，今天趁着腾讯搞活动，120块买了台16个月的服务器，想着晚上把环境搭建下吧，结果把之前的文档掏出来发现是没更新的，最新版在公司……</p>
 <p>算了，老子再搞一遍，放在网上随便看。</p>
-<p><img src="/images/1.jpg"></p>
+<p><img src="/images/1.jpg" width="542" height="339"></p>
 <span id="more"></span>
 
 <h4 id="更新组件"><a href="#更新组件" class="headerlink" title="更新组件"></a>更新组件</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">yum -y update</span><br><span class="line"></span><br><span class="line">yum -y groupinstall &#x27;Development Tools&#x27;</span><br><span class="line"></span><br><span class="line">yum install gcc-c++ patch readline readline-devel zlib zlib-devel  bzip2 autoconf automake libtool bison iconv-devel libyaml-devel libffi-devel openssl-devel make   </span><br><span class="line"></span><br><span class="line">yum -y install readline readline-devel ncurses-devel gdbm-devel glibc-devel tcl-devel openssl-devel curl-devel expat-devel db4-devel byacc sqlite-devel libyaml libyaml-devel libffi libffi-devel libxml2 libxml2-devel libxslt libxslt-devel libicu libicu-devel system-config-firewall-tui sudo wget crontabs logwatch logrotate perl-Time-HiRes git cmake libcom_err-devel.i686 libcom_err-devel.x86_64</span><br><span class="line"></span><br><span class="line">yum install libxml2 libxml2-devel openssl openssl-devel bzip2 bzip2-devel libcurl libcurl-devel libjpeg libjpeg-devel libpng libpng-devel freetype freetype-devel gmp gmp-devel libmcrypt libmcrypt-devel readline readline-devel libxslt libxslt-devel libicu-devel openldap-devel</span><br></pre></td></tr></table></figure>
@@ -131,7 +131,7 @@
 <p><em><font color=red>注：</font></em><br>安装好PHP后复制ini文件是因为编译时指定了 </p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">--with-config-file-path=/usr/local/php/etc \</span><br></pre></td></tr></table></figure>
 <p>如果不复制的话也一样能够运行php，但是就无法装扩展了，踩坑千百遍终有一疏，装完swoole发现无法加载，最后查到时这里的问题。</p>
-<p><img src="/images/swoole.png" alt="swoole"></p>
+<p><img src="/images/swoole.png" alt="swoole" width="942" height="504"></p>
 <p>打完收工，一个不小心又搞到凌晨一点，感觉头上凉凉哒~</p>
 </div><div class="article-tags"><a href="/tags/php/"># php</a></div></article>
 

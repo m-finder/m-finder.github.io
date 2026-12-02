@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -68,7 +68,7 @@
 </header>
 <main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-04-18T15:59:59.000Z">2019 年 04 月 18 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>卷积神经网络学习</h1></header><div class="prose"><p>卷积神经网络，计算机视觉应用几乎都在使用的一种深度学习模型。</p>
 <p>一般用于训练数据集较小的问题，比如图像分类。</p>
-<p><img src="/images/cover.gif"></p>
+<p><img src="/images/cover.gif" width="1280" height="720"></p>
 <span id="more"></span>
 <h4 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h4><p>卷积神经网络是一种多层神经网络，主要由输入层，卷积层，激励函数，池化层和全连接层组成，可以通过一系列方法，成功将数据量庞大的图片识别问题不断降维，最终使其能够被训练。</p>
 <h6 id="输入层"><a href="#输入层" class="headerlink" title="输入层"></a>输入层</h6><p>即数据的输入。</p>
@@ -76,7 +76,7 @@
 <h6 id="卷积层"><a href="#卷积层" class="headerlink" title="卷积层"></a>卷积层</h6><p>使用卷积核来进行特征提取和特征映射。</p>
 <p>当我们输入的图像是 28 * 28 * 1 ，定义一个 3 * 3 的卷积核来对图像进行卷积操作（可以理解为一个滑动窗口，把卷积核与对应的图像像素做乘积然后求和），得到了 3 * 3 的卷积结果。</p>
 <p>这个过程我们可以理解为我们使用一个过滤器（卷积核）来过滤图像的各个小区域，从而得到这些小区域的特征值。</p>
-<p><img src="/images/conv.gif"></p>
+<p><img src="/images/conv.gif" width="526" height="384"></p>
 <h6 id="激励层"><a href="#激励层" class="headerlink" title="激励层"></a>激励层</h6><p>激励层主要对卷积层的输出进行一个非线性映射，因为卷积层的计算还是一种线性计算。</p>
 <p>使用的激励函数一般是 ReLu。</p>
 <p>卷积层和激励层一般合并在一起成为“卷积层”。</p>
@@ -100,7 +100,7 @@
 <h4 id="训练网络"><a href="#训练网络" class="headerlink" title="训练网络"></a>训练网络</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> keras.datasets <span class="keyword">import</span> mnist</span><br><span class="line"><span class="keyword">from</span> keras.utils <span class="keyword">import</span> to_categorical</span><br><span class="line">(train_images, train_labels), (test_images, test_labels) = mnist.load_data()</span><br><span class="line">train_images = train_images.reshape((<span class="number">60000</span>, <span class="number">28</span>, <span class="number">28</span>, <span class="number">1</span>))</span><br><span class="line">train_images = train_images.astype(<span class="string">&#x27;float32&#x27;</span>) / <span class="number">255</span></span><br><span class="line">test_images = test_images.reshape((<span class="number">10000</span>, <span class="number">28</span>, <span class="number">28</span>, <span class="number">1</span>))</span><br><span class="line">test_images = test_images.astype(<span class="string">&#x27;float32&#x27;</span>) / <span class="number">255</span></span><br><span class="line">train_labels = to_categorical(train_labels)</span><br><span class="line">test_labels = to_categorical(test_labels)</span><br><span class="line"></span><br><span class="line">model.<span class="built_in">compile</span>(optimizer=<span class="string">&#x27;rmsprop&#x27;</span>,</span><br><span class="line">              loss=<span class="string">&#x27;categorical_crossentropy&#x27;</span>,</span><br><span class="line">              metrics=[<span class="string">&#x27;accuracy&#x27;</span>])</span><br><span class="line">model.fit(train_images, train_labels, epochs=<span class="number">5</span>, batch_size=<span class="number">64</span>)</span><br><span class="line"></span><br><span class="line">test_loss, test_acc = model.evaluate(test_images, test_labels)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(test_acc)</span><br></pre></td></tr></table></figure>
 
 <p>先通过张量变形格式化数据， 然后配置学习过程，开始训练。</p>
-<p><img src="/images/keras-res.png"><br>最后打印结果可以看到精度为 0.9913 ，比之前的神经网络精度高了很多。</p>
+<p><img src="/images/keras-res.png" width="611" height="332"><br>最后打印结果可以看到精度为 0.9913 ，比之前的神经网络精度高了很多。</p>
 </div><div class="article-tags"><a href="/tags/keras/"># keras</a><a href="/tags/python/"># python</a></div></article>
 
 

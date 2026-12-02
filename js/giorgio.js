@@ -158,7 +158,6 @@
     if (!source.trim() || imageStates.get(image)?.source === source) return;
     const size = image.getAttribute('title')?.match(/^width=(\d+)$/);
     if (size && Number(size[1]) > 0) {
-      image.width = Number(size[1]);
       image.style.width = `${size[1]}px`;
       image.removeAttribute('title');
     }
@@ -479,10 +478,6 @@
     lightbox.classList.toggle('is-zoomable', isGallery);
     const images = Array.from(gallery.querySelectorAll('img'));
     images.forEach((image, index) => {
-      if (isGallery) {
-        image.loading = index < 4 ? 'eager' : 'lazy';
-        image.decoding = 'async';
-      }
       if (isGallery && !image.closest('a')) {
         const link = document.createElement('a');
         link.href = image.currentSrc || image.src;
@@ -503,6 +498,63 @@
         }
       }
     });
+    if (isGallery) {
+      const items = images.map(image => image.closest('a'));
+      let layoutFrame = 0;
+      let layoutWidth = 0;
+      const layoutGallery = () => {
+        layoutFrame = 0;
+        if (pageSignal.aborted || !gallery.isConnected) return;
+        layoutWidth = gallery.getBoundingClientRect().width;
+        if (!layoutWidth) return;
+        const style = getComputedStyle(gallery);
+        const columns = style.gridTemplateColumns.split(' ').length;
+        const gap = parseFloat(style.columnGap) || 0;
+        const width = (layoutWidth - gap * (columns - 1)) / columns;
+        const heights = Array(columns).fill(0);
+        items.forEach(item => { item.style.width = `${width}px`; });
+        const itemHeights = items.map(item => item.getBoundingClientRect().height);
+        items.forEach((item, index) => {
+          const column = heights.indexOf(Math.min(...heights));
+          item.style.left = `${column * (width + gap)}px`;
+          item.style.top = `${heights[column]}px`;
+          heights[column] += itemHeights[index] + gap;
+        });
+        gallery.style.height = `${Math.max(0, Math.max(...heights) - gap)}px`;
+      };
+      gallery.classList.add('is-masonry');
+      layoutGallery();
+      const layoutObserver = new ResizeObserver(entries => {
+        if (!layoutFrame && entries.some(entry => entry.target !== gallery || entry.contentRect.width !== layoutWidth)) {
+          layoutFrame = requestAnimationFrame(layoutGallery);
+        }
+      });
+      layoutObserver.observe(gallery);
+      items.forEach(item => layoutObserver.observe(item));
+      pageSignal.addEventListener('abort', () => {
+        layoutObserver.disconnect();
+        cancelAnimationFrame(layoutFrame);
+      }, { once: true });
+      const priorityObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          target.loading = 'eager';
+          if (target.fetchPriority !== 'high') target.fetchPriority = 'auto';
+          priorityObserver.unobserve(target);
+        });
+      }, { rootMargin: '200px 0px' }) : null;
+      const visible = images.map(image => {
+        const bounds = image.getBoundingClientRect();
+        return bounds.top < window.innerHeight && bounds.bottom > 0;
+      });
+      images.forEach((image, index) => {
+        image.decoding = 'async';
+        image.loading = visible[index] ? 'eager' : 'lazy';
+        image.fetchPriority = visible[index] ? (index === 0 ? 'high' : 'auto') : (priorityObserver ? 'low' : 'auto');
+        if (!visible[index] && priorityObserver) priorityObserver.observe(image);
+      });
+      if (priorityObserver) pageSignal.addEventListener('abort', () => priorityObserver.disconnect(), { once: true });
+    }
     let current = 0;
     let previewVersion = 0;
     let scale = 1, offsetX = 0, offsetY = 0;

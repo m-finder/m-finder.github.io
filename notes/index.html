@@ -43,7 +43,7 @@
           <div class="nav-group">
             <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
             <div class="nav-submenu">
-              <a class="" href="/projects/">项目</a><a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a>
+              <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
         
@@ -67,7 +67,7 @@
   </div>
 </header>
 <main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2017-12-22T01:38:12.000Z">2017 年 12 月 22 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>代码备忘录</h1></header><div class="prose"><p>杂七杂八大乱炖。</p>
-<p><img src="/images/st.jpg"></p>
+<p><img src="/images/st.jpg" width="1536" height="1024"></p>
 <span id="more"></span>
 <h3 id="计算两个日期的差值"><a href="#计算两个日期的差值" class="headerlink" title="计算两个日期的差值"></a>计算两个日期的差值</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$datetime1 = new DateTime(&#x27;2009-10-11&#x27;);  </span><br><span class="line">//new DateTime = date_create , 在某些框架中用 new DateTime 需要加 &#x27;\&#x27; ;</span><br><span class="line">$datetime2 = new DateTime(&#x27;2009-10-13&#x27;);  </span><br><span class="line">$interval = $datetime1-&gt;diff($datetime2);  </span><br><span class="line">echo $interval-&gt;format(&#x27;%R%a days&#x27;); </span><br></pre></td></tr></table></figure>
 <h3 id="新建文件夹"><a href="#新建文件夹" class="headerlink" title="新建文件夹"></a>新建文件夹</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">$dir = iconv(&quot;UTF-8&quot;, &quot;GBK&quot;, &quot;C:/www/report/&quot;); //linux下可不转码</span><br><span class="line">if (!file_exists($dir))&#123;</span><br><span class="line">      mkdir ($dir,0755,true);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
