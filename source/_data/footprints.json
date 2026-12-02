@@ -5,8 +5,8 @@
       "place": "河南",
       "city": "安阳",
       "type": "生活",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 114.704902,
+      "latitude": 35.58267,
       "description": ""
     },
     {
@@ -23,26 +23,26 @@
       "place": "唐山",
       "city": "曹妃甸",
       "type": "工作",
-      "longitude": null,
-      "latitude": null,
-      "description": ""
+      "longitude": 118.590824,
+      "latitude": 39.217758,
+      "description": "努力🧱"
     },
     {
       "date": "2012-06-01",
       "place": "北京",
       "city": "延庆",
       "type": "工作",
-      "longitude": null,
-      "latitude": null,
-      "description": ""
+      "longitude": 115.98302,
+      "latitude": 40.436438,
+      "description": "努力🧱"
     },
     {
       "date": "2014-10-01",
       "place": "青海",
       "city": "格尔木",
       "type": "路过",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 94.907133,
+      "latitude": 36.382103,
       "description": ""
     },
     {
@@ -59,8 +59,8 @@
       "place": "苏州",
       "city": "吴江",
       "type": "实习",
-      "longitude": 91.178064,
-      "latitude": 29.654011,
+      "longitude": 120.647021,
+      "latitude": 31.148896,
       "description": ""
     },
     {
@@ -68,8 +68,8 @@
       "place": "上海",
       "city": "上海",
       "type": "工作",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 121.555168,
+      "latitude": 31.241719,
       "description": ""
     },
     {
@@ -77,8 +77,8 @@
       "place": "河南",
       "city": "漯河",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 114.090913,
+      "latitude": 33.606114,
       "description": ""
     },
     {
@@ -86,8 +86,8 @@
       "place": "杭州",
       "city": "杭州",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 120.138643,
+      "latitude": 30.264558,
       "description": ""
     },
     {
@@ -95,53 +95,179 @@
       "place": "浙江",
       "city": "乌镇",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 120.482005,
+      "latitude": 30.750069,
       "description": ""
     },
     {
       "date": "2019-12-28",
-      "place": "扬州",
+      "place": "江苏",
       "city": "扬州",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 119.351069,
+      "latitude": 32.389402,
       "description": ""
+    },
+    {
+      "date": "2020-08-29",
+      "place": "浙江",
+      "city": "横店",
+      "type": "旅游",
+      "longitude": 120.317668,
+      "latitude": 29.138138,
+      "description": ""
+    },
+    {
+      "date": "2021-03-14",
+      "place": "江苏",
+      "city": "扬州",
+      "type": "旅游",
+      "longitude": 119.351069,
+      "latitude": 32.389402,
+      "description": ""
+    },
+    {
+      "date": "2021-05-15",
+      "place": "浙江",
+      "city": "安吉",
+      "type": "旅游",
+      "longitude": 119.657753,
+      "latitude": 30.483266,
+      "description": ""
+    },
+    {
+      "date": "2021-06-12",
+      "place": "江苏",
+      "city": "苏州",
+      "type": "旅游",
+      "longitude": 120.629116,
+      "latitude": 31.32117,
+      "description": ""
+    },
+    {
+      "date": "2021-10-01",
+      "place": "贵州",
+      "city": "遵义",
+      "type": "旅游",
+      "longitude": 107.035337,
+      "latitude": 27.720901,
+      "description": ""
+    },
+    {
+      "date": "2021-10-05",
+      "place": "贵州",
+      "city": "贵阳",
+      "type": "旅游",
+      "longitude": 106.715373,
+      "latitude": 26.564036,
+      "description": "林达美食广场"
+    },
+    {
+      "date": "2023-01-26",
+      "place": "河南",
+      "city": "中牟",
+      "type": "旅游",
+      "longitude": 114.002787,
+      "latitude": 34.799468,
+      "description": "只有河南"
+    },
+    {
+      "date": "2023-04-08",
+      "place": "江西",
+      "city": "上饶",
+      "type": "旅游",
+      "longitude": 117.81481,
+      "latitude": 28.658568,
+      "description": "望仙山"
+    },
+    {
+      "date": "2023-06-23",
+      "place": "上海",
+      "city": "上海",
+      "type": "旅游",
+      "longitude": 121.660317,
+      "latitude": 31.144039,
+      "description": "迪士尼"
+    },
+    {
+      "date": "2023-09-29",
+      "place": "贵州",
+      "city": "遵义",
+      "type": "旅游",
+      "longitude": 107.035337,
+      "latitude": 27.720901,
+      "description": "天鹅湖"
+    },
+    {
+      "date": "2023-10-01",
+      "place": "重庆",
+      "city": "重庆",
+      "type": "旅游",
+      "longitude": 106.578757,
+      "latitude": 29.562117,
+      "description": "洪崖洞"
+    },
+    {
+      "date": "2023-10-02",
+      "place": "贵州",
+      "city": "夜郎",
+      "type": "旅游",
+      "longitude": 106.790083,
+      "latitude": 28.398705,
+      "description": "令狐家"
     },
     {
       "date": "2024-01-20",
       "place": "贵州",
       "city": "遵义",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 106.920811,
+      "latitude": 27.688423,
       "description": ""
+    },
+    {
+      "date": "2024-02-13",
+      "place": "河南",
+      "city": "濮阳",
+      "type": "旅游",
+      "longitude": 115.024501,
+      "latitude": 35.678731,
+      "description": ""
+    },
+    {
+      "date": "2023-01-15",
+      "place": "河南",
+      "city": "浚县",
+      "type": "旅游",
+      "longitude": 114.546245,
+      "latitude": 35.672189,
+      "description": "浚县古城"
     },
     {
       "date": "2024-03-21",
       "place": "贵州",
       "city": "侗寨",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
-      "description": ""
+      "longitude": 109.167461,
+      "latitude": 25.906482,
+      "description": "肇兴侗寨"
     },
     {
       "date": "2024-03-24",
       "place": "贵州",
       "city": "湄潭",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
-      "description": ""
+      "longitude": 107.632026,
+      "latitude": 27.896287,
+      "description": "茶海"
     },
     {
       "date": "2024-06-30",
       "place": "山东",
       "city": "青岛",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 120.34711,
+      "latitude": 36.079075,
       "description": ""
     },
     {
@@ -149,8 +275,8 @@
       "place": "辽宁",
       "city": "大连",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 121.675761,
+      "latitude": 38.873143,
       "description": ""
     },
     {
@@ -158,8 +284,8 @@
       "place": "河南",
       "city": "郑州",
       "type": "生活",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 113.649531,
+      "latitude": 34.855709,
       "description": ""
     },
     {
@@ -203,18 +329,18 @@
       "place": "浙江",
       "city": "宁海",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
+      "longitude": 121.555224,
+      "latitude": 29.826302,
       "description": ""
     },
     {
       "date": "2026-10-01",
       "place": "浙江",
-      "city": "常州",
+      "city": "湖州",
       "type": "旅游",
-      "longitude": null,
-      "latitude": null,
-      "description": ""
+      "longitude": 119.866971,
+      "latitude": 30.605953,
+      "description": "莫干山"
     }
   ]
 }
