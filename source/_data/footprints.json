@@ -193,12 +193,20 @@
       "date": "2017-07-01",
       "place": "上海",
       "city": "上海",
-      "type": "工作，生活",
+      "type": "工作",
       "longitude": 121.555168,
       "latitude": 31.241719,
       "description": "LCM"
     },
-
+    {
+      "date": "2017-12-01",
+      "place": "上海",
+      "city": "上海",
+      "type": "生活",
+      "longitude": 121.419079,
+      "latitude": 31.36169,
+      "description": "和家欣苑A区"
+    },
     {
       "date": "2018-01-14",
       "place": "上海",
