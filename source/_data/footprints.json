@@ -91,6 +91,15 @@
       "description": "和我逗斌的穷游"
     },
     {
+      "date": "2015-03-01",
+      "place": "河南",
+      "city": "漯河",
+      "type": "旅游",
+      "longitude": 114.090913,
+      "latitude": 33.606114,
+      "description": "沙澧河有我躁动的青春"
+    },
+    {
       "date": "2015-08-15",
       "place": "苏州",
       "city": "吴江",
@@ -125,6 +134,15 @@
       "longitude": 114.00511,
       "latitude": 32.12543,
       "description": "南湾湖"
+    },
+    {
+      "date": "2016-11-03",
+      "place": "河南",
+      "city": "郏县",
+      "type": "出差",
+      "longitude": 113.235959,
+      "latitude": 33.973743,
+      "description": "豆腐菜"
     },
     {
       "date": "2017-04-01",
@@ -189,6 +207,15 @@
       "longitude": 112.981553,
       "latitude": 34.759745,
       "description": "丑女婿要见丈母娘咯"
+    },
+    {
+      "date": "2020-05-01",
+      "place": "河南",
+      "city": "焦作",
+      "type": "旅游",
+      "longitude": 113.452351,
+      "latitude": 35.088784,
+      "description": "参加康康的婚礼"
     },
     {
       "date": "2020-08-29",
