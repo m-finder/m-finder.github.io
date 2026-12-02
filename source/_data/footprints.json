@@ -281,6 +281,15 @@
       "description": "这里的人3点不睡觉"
     },
     {
+      "date": "2023-01-20",
+      "place": "上海",
+      "city": "崇明",
+      "type": "旅游",
+      "longitude": 121.79894,
+      "latitude": 31.555948,
+      "description": ""
+    },
+    {
       "date": "2023-01-26",
       "place": "河南",
       "city": "中牟",
