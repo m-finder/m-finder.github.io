@@ -202,7 +202,7 @@
       "date": "2017-12-01",
       "place": "上海",
       "city": "上海",
-      "type": "生活",
+      "type": "短居",
       "longitude": 121.419079,
       "latitude": 31.36169,
       "description": "和家欣苑A区"
@@ -278,6 +278,15 @@
       "longitude": 113.452351,
       "latitude": 35.088784,
       "description": "参加康康的婚礼"
+    },
+    {
+      "date": "2020-06-01",
+      "place": "上海",
+      "city": "上海",
+      "type": "短居",
+      "longitude": 121.414842,
+      "latitude": 31.354304,
+      "description": "成亿宝盛家苑南区"
     },
     {
       "date": "2020-08-29",
