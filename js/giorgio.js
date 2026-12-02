@@ -392,15 +392,19 @@
     if (!motionPreference.matches && 'IntersectionObserver' in window) {
       const revealItems = Array.from(document.querySelectorAll('.home-profile, .home-search, .home-category, .home-posts, .post-row, .article-header, .prose > *, .taxonomy-card, .taxonomy-tag, .timeline-entry, .friend-card, .project-card, .album-card'));
       if (revealItems.length) {
+        const isHome = !!document.querySelector('.home-main');
         const revealObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
+            if (!entry.isIntersecting) {
+              if (isHome) entry.target.classList.add('scroll-reveal');
+              return;
+            }
             entry.target.classList.add('is-visible');
             revealObserver.unobserve(entry.target);
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        }, isHome ? {} : { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
         revealItems.forEach((item, index) => {
-          item.classList.add('scroll-reveal');
+          if (!isHome) item.classList.add('scroll-reveal');
           item.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 45}ms`);
           revealObserver.observe(item);
         });
@@ -537,8 +541,6 @@
       }
       if (isGallery) {
         const link = image.closest('a');
-        const edgeSeed = Array.from(image.currentSrc || image.src).reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, index + 1);
-        link.dataset.tornEdge = String(edgeSeed % 5 + 1);
         const caption = image.title || image.alt || link.title;
         if (caption) link.dataset.caption = caption;
         if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', caption || `查看图片 ${index + 1}`);
@@ -552,7 +554,21 @@
       }
     });
     if (isGallery) {
-      const items = images.map(image => image.closest('a'));
+      const brushPool = [];
+      const recentBrushes = [];
+      const items = images.map(image => {
+        if (!brushPool.length) brushPool.push(0, 1, 2, 3, 4, 5, 6, 7);
+        const choices = brushPool.filter(brush => !recentBrushes.includes(brush));
+        const brush = choices[Math.floor(Math.random() * choices.length)];
+        brushPool.splice(brushPool.indexOf(brush), 1);
+        recentBrushes.push(brush);
+        if (recentBrushes.length > 3) recentBrushes.shift();
+
+        const link = image.closest('a');
+        link.style.setProperty('--brush-x', `${(brush % 4) * 100 / 3}%`);
+        link.style.setProperty('--brush-y', brush < 4 ? '0%' : '100%');
+        return link;
+      });
       let layoutFrame = 0;
       let layoutWidth = 0;
       const layoutGallery = () => {
@@ -568,6 +584,7 @@
         items.forEach(item => { item.style.width = `${width}px`; });
         const itemHeights = items.map(item => item.getBoundingClientRect().height);
         items.forEach((item, index) => {
+          item.classList.toggle('gallery-wide', width >= itemHeights[index] * 1.5);
           const column = heights.indexOf(Math.min(...heights));
           item.style.left = `${column * (width + gap)}px`;
           item.style.top = `${heights[column]}px`;
