@@ -367,11 +367,62 @@
 
   let pageController;
   let commentsObserver;
+  function syncReadingProgress() {
+    const article = document.querySelector('.article-main');
+    document.body.classList.toggle('is-reading-article', !!article);
+    if (!article) {
+      root.style.setProperty('--reading-progress', '0');
+      return;
+    }
+    const bounds = article.getBoundingClientRect();
+    const start = bounds.top + window.scrollY;
+    const end = Math.max(start, bounds.bottom + window.scrollY - window.innerHeight);
+    const amount = end === start ? Number(window.scrollY >= start) : Math.max(0, Math.min(1, (window.scrollY - start) / (end - start)));
+    root.style.setProperty('--reading-progress', String(amount));
+  }
+  window.addEventListener('scroll', syncReadingProgress, { passive: true });
+  window.addEventListener('resize', syncReadingProgress, { passive: true });
   function initPage() {
     if (pageController) pageController.abort();
     if (commentsObserver) commentsObserver.disconnect();
     pageController = new AbortController();
     const pageSignal = pageController.signal;
+    syncReadingProgress();
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!motionPreference.matches && 'IntersectionObserver' in window) {
+      const revealItems = Array.from(document.querySelectorAll('.home-profile, .home-search, .home-category, .home-posts, .post-row, .article-header, .prose > *, .taxonomy-card, .taxonomy-tag, .timeline-entry, .friend-card, .project-card, .album-card'));
+      if (revealItems.length) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        revealItems.forEach((item, index) => {
+          item.classList.add('scroll-reveal');
+          item.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 45}ms`);
+          revealObserver.observe(item);
+        });
+        pageSignal.addEventListener('abort', () => revealObserver.disconnect(), { once: true });
+      }
+    }
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !motionPreference.matches) {
+      document.querySelectorAll('.timeline-card, .friend-card, .project-card, .taxonomy-card, .album-card').forEach(card => {
+        card.classList.add('tilt-card');
+        card.addEventListener('pointermove', event => {
+          const bounds = card.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          card.style.setProperty('--tilt-x', `${-y * 7}deg`);
+          card.style.setProperty('--tilt-y', `${x * 7}deg`);
+        }, { signal: pageSignal, passive: true });
+        card.addEventListener('pointerleave', () => {
+          card.style.removeProperty('--tilt-x');
+          card.style.removeProperty('--tilt-y');
+        }, { signal: pageSignal });
+      });
+    }
     if (window.giorgioFootprints) window.giorgioFootprints(pageSignal);
     initArchive(pageSignal);
     initLinkInfo(pageSignal);
@@ -486,6 +537,8 @@
       }
       if (isGallery) {
         const link = image.closest('a');
+        const edgeSeed = Array.from(image.currentSrc || image.src).reduce((value, char) => (value * 31 + char.charCodeAt(0)) >>> 0, index + 1);
+        link.dataset.tornEdge = String(edgeSeed % 5 + 1);
         const caption = image.title || image.alt || link.title;
         if (caption) link.dataset.caption = caption;
         if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', caption || `查看图片 ${index + 1}`);
