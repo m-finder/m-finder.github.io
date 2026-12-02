@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "site": "https://github.com/m-finder/FancyTool/releases",
+      "name": "FancyTool",
+      "avatar": "https://raw.githubusercontent.com/m-finder/FancyToolApp/main/doc/icon.png",
+      "title": "FancyTool 1.0.20",
+      "url": "https://github.com/m-finder/FancyTool/releases/tag/v1.0.20",
+      "summary": "更新内容 修复屏幕或系统唤醒后，屏幕圆角仍可能错位的问题。 在唤醒恢复的最后一次检查中重建圆角窗口，确保圆角恢复到正确位置。 What's new Fixed an issue where screen corners could remain misaligned after the display or system wakes from sleep. Recreate corner windows during the fina…",
+      "updated": "2026-12-02T06:20:56Z",
+      "feed": "https://github.com/m-finder/FancyTool/releases.atom",
+      "etag": "W/\"1da4e7f6d663a2f5d90f3370dacea157\""
+    },
+    {
       "site": "https://flowersink.com",
       "name": "花墨",
       "avatar": "https://api.flowersink.com/img/logo.png",
@@ -11,17 +22,6 @@
       "feed": "https://flowersink.com/rss.xml",
       "etag": "\"6b0e2e1e-5a7a\"",
       "modified": "Tue, 01 Dec 2026 02:17:02 GMT"
-    },
-    {
-      "site": "https://github.com/m-finder/FancyTool/releases",
-      "name": "FancyTool",
-      "avatar": "https://raw.githubusercontent.com/m-finder/FancyToolApp/main/doc/icon.png",
-      "title": "FancyTool 1.0.19",
-      "url": "https://github.com/m-finder/FancyTool/releases/tag/v1.0.19",
-      "summary": "更新内容 修复多显示器在屏幕休眠或系统唤醒后，屏幕圆角偏移、未自动归位的问题。 增加唤醒后的有限次数位置复查，覆盖外接屏延迟恢复；休眠或关闭圆角时取消待执行检查。 What's new Fixed screen corners becoming displaced or failing to return to their positions after display sleep or system wake with multip…",
-      "updated": "2026-11-28T06:21:03Z",
-      "feed": "https://github.com/m-finder/FancyTool/releases.atom",
-      "etag": "W/\"07360f9299c55381ab50a85b0fc042e0\""
     },
     {
       "site": "https://www.aiixi.cc",
