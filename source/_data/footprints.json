@@ -157,7 +157,7 @@
       "date": "2017-07-01",
       "place": "上海",
       "city": "上海",
-      "type": "工作",
+      "type": "工作，生活",
       "longitude": 121.555168,
       "latitude": 31.241719,
       "description": "LCM"
@@ -398,6 +398,15 @@
       "description": ""
     },
     {
+      "date": "2024-10-02",
+      "place": "河南",
+      "city": "开封",
+      "type": "旅游",
+      "longitude": 114.349562,
+      "latitude": 34.82129,
+      "description": "好吃"
+    },
+    {
       "date": "2025-02-02",
       "place": "山西",
       "city": "长治",
@@ -405,6 +414,15 @@
       "longitude": 113.636411,
       "latitude": 36.240066,
       "description": "和嘟嘟爸妈一起出游"
+    },
+    {
+      "date": "2026-07-28",
+      "place": "浙江",
+      "city": "宁波",
+      "type": "工作，生活",
+      "longitude": 121.670591,
+      "latitude": 29.753893,
+      "description": "东钱湖"
     },
     {
       "date": "2026-04-13",
@@ -425,13 +443,13 @@
       "description": ""
     },
     {
-      "date": "2026-05-01",
+      "date": "2026-05-02",
       "place": "浙江",
-      "city": "宁波",
-      "type": "生活",
-      "longitude": 121.670591,
-      "latitude": 29.753893,
-      "description": "东钱湖"
+      "city": "绍兴",
+      "type": "旅游",
+      "longitude": 120.585501,
+      "latitude": 29.992311,
+      "description": "迅哥，你家风景很好，但太挤了"
     },
     {
       "date": "2026-10-01",
