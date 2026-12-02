@@ -1,5 +1,22 @@
 (() => {
   let sdkPromise;
+  const typeColors = new Map([
+    ['生活', '#497c6d'],
+    ['短居', '#8757a6'],
+    ['工作', '#386eae'],
+    ['路过', '#777f89'],
+    ['旅游', '#b66a32'],
+    ['实习', '#26818b']
+  ]);
+  const colorForType = type => {
+    if (!type) return 'var(--accent-strong)';
+    if (!typeColors.has(type)) {
+      let hash = 0;
+      for (const character of type) hash = (hash * 31 + character.codePointAt(0)) >>> 0;
+      typeColors.set(type, 'hsl(' + hash % 360 + ', 55%, 42%)');
+    }
+    return typeColors.get(type);
+  };
 
   function loadMapSdk(config) {
     if (window.AMap && window.AMap.Map) return Promise.resolve(window.AMap);
@@ -83,24 +100,31 @@
       const heading = document.createElement('strong');
       heading.textContent = entry.place;
       content.appendChild(heading);
-      if (entry.type) {
-        const type = document.createElement('span');
-        type.className = 'footprint-info-type';
-        type.textContent = entry.type;
-        content.appendChild(type);
-      }
-      const meta = document.createElement('time');
-      meta.className = 'footprint-info-meta';
-      meta.dateTime = entry.date_start || entry.date;
-      meta.textContent = [entry.date, entry.city].filter(Boolean).join(' · ');
-      content.appendChild(meta);
-      if (entry.description) {
-        const description = document.createElement('p');
-        description.textContent = entry.description;
-        content.appendChild(description);
-      }
+      activeGroup.indices.forEach(entryIndex => {
+        const item = entries[entryIndex];
+        const detail = document.createElement('div');
+        detail.className = 'footprint-info-entry';
+        if (item.type) {
+          const type = document.createElement('span');
+          type.className = 'footprint-info-type';
+          type.style.setProperty('--footprint-color', colorForType(item.type));
+          type.textContent = item.type;
+          detail.appendChild(type);
+        }
+        const meta = document.createElement('time');
+        meta.className = 'footprint-info-meta';
+        meta.dateTime = item.date_start || item.date;
+        meta.textContent = [item.date, item.city].filter(Boolean).join(' · ');
+        detail.appendChild(meta);
+        if (item.description) {
+          const description = document.createElement('p');
+          description.textContent = item.description;
+          detail.appendChild(description);
+        }
+        content.appendChild(detail);
+      });
       infoWindow.setContent(content);
-      map.setZoomAndCenter(12, [entry.longitude, entry.latitude], true);
+      map.setCenter([entry.longitude, entry.latitude]);
       infoWindow.open(map, [entry.longitude, entry.latitude]);
     };
     const syncStyle = () => {
@@ -151,13 +175,12 @@
         groups = Array.from(coordinates.values()).map(group => {
           const element = document.createElement('span');
           element.className = 'footprint-marker';
+          const colors = [...new Set(group.indices.map(index => colorForType(entries[index].type)))];
+          element.style.setProperty('--footprint-color', colors.length === 1 ? colors[0] : 'conic-gradient(' + colors.map((color, index) => color + ' ' + index * 100 / colors.length + '% ' + (index + 1) * 100 / colors.length + '%').join(', ') + ')');
           element.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
           element.title = group.entry.place + (group.indices.length > 1 ? ' · ' + group.indices.length + ' 次足迹' : '');
           const marker = new AMap.Marker({ map, position: [group.entry.longitude, group.entry.latitude], anchor: 'bottom-center', content: element, zIndex: 10 });
-          marker.on('click', () => {
-            const current = group.indices.indexOf(selected);
-            select(group.indices[(current + 1) % group.indices.length]);
-          });
+          marker.on('click', () => select(group.indices[0]));
           return { indices: group.indices, marker, element };
         });
         syncStyle();
