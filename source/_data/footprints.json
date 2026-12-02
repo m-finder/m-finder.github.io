@@ -531,6 +531,15 @@
       "longitude": 119.866971,
       "latitude": 30.605953,
       "description": "莫干山"
+    },
+    {
+      "date": "2026-11-03",
+      "place": "河南",
+      "city": "清丰",
+      "type": "旅游",
+      "longitude": 115.155742,
+      "latitude": 35.944718,
+      "description": "伟哥婚礼"
     }
   ]
 }
