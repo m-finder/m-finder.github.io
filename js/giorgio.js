@@ -153,7 +153,7 @@
   function initPhotoBrushes(signal) {
     const pool = [];
     const recent = [];
-    document.querySelectorAll('.gallery-content img, .shuo-card .prose img, .article-main article .prose img').forEach(image => {
+    document.querySelectorAll('.gallery-content img, .about-page .prose img, .shuo-card .prose img, .article-main article .prose img').forEach(image => {
       if (!pool.length) pool.push(0, 1, 2, 3, 4, 5, 6, 7);
       const choices = pool.filter(brush => !recent.includes(brush));
       const brush = choices[Math.floor(Math.random() * choices.length)];
@@ -162,6 +162,7 @@
       if (recent.length > 3) recent.shift();
 
       const target = image.closest('.gallery-thumb') || image;
+      target.classList.add('photo-brush');
       target.style.setProperty('--brush-x', `${(brush % 4) * 100 / 3}%`);
       target.style.setProperty('--brush-y', brush < 4 ? '0%' : '100%');
       const sizeBrush = () => {
