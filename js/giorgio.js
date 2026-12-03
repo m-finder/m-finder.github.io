@@ -150,6 +150,32 @@
     document.addEventListener('pointerleave', () => document.body.classList.remove('has-pointer'));
   }
 
+  function initPhotoBrushes(signal) {
+    const pool = [];
+    const recent = [];
+    document.querySelectorAll('.gallery-content img, .shuo-card .prose img, .article-main article .prose img').forEach(image => {
+      if (!pool.length) pool.push(0, 1, 2, 3, 4, 5, 6, 7);
+      const choices = pool.filter(brush => !recent.includes(brush));
+      const brush = choices[Math.floor(Math.random() * choices.length)];
+      pool.splice(pool.indexOf(brush), 1);
+      recent.push(brush);
+      if (recent.length > 3) recent.shift();
+
+      const target = image.closest('.gallery-thumb') || image;
+      target.style.setProperty('--brush-x', `${(brush % 4) * 100 / 3}%`);
+      target.style.setProperty('--brush-y', brush < 4 ? '0%' : '100%');
+      const sizeBrush = () => {
+        const width = image.naturalWidth || Number(image.getAttribute('width'));
+        const height = image.naturalHeight || Number(image.getAttribute('height'));
+        if (!width || !height) return;
+        target.classList.toggle('brush-wide', width >= height * 1.5);
+        if (image.closest('.article-main')) image.style.setProperty('--photo-ratio', width / height);
+      };
+      sizeBrush();
+      if (!image.complete) image.addEventListener('load', sizeBrush, { once: true, signal });
+    });
+  }
+
   const imageStates = new WeakMap();
   const imageSource = image => [image.getAttribute('src'), image.getAttribute('srcset'), ...Array.from(image.closest('picture')?.querySelectorAll('source') || [], source => source.getAttribute('srcset'))].join('\n');
   function trackImage(image) {
@@ -533,42 +559,31 @@
     lightbox.classList.toggle('is-zoomable', isGallery);
     const images = Array.from(gallery.querySelectorAll('img'));
     images.forEach((image, index) => {
-      if (isGallery && !image.closest('a')) {
-        const link = document.createElement('a');
+      if (!isGallery) return;
+      const media = image.closest('picture') || image;
+      let link = media.closest('a');
+      if (!link) {
+        link = document.createElement('a');
         link.href = image.currentSrc || image.src;
-        image.parentNode.insertBefore(link, image);
-        link.appendChild(image);
+        media.replaceWith(link);
+        link.appendChild(media);
       }
-      if (isGallery) {
-        const link = image.closest('a');
-        const caption = image.title || image.alt || link.title;
-        if (caption) link.dataset.caption = caption;
-        if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', caption || `查看图片 ${index + 1}`);
-        if (!link.querySelector('.gallery-loading')) {
-          const loading = document.createElement('span');
-          loading.className = 'gallery-loading';
-          loading.setAttribute('aria-hidden', 'true');
-          loading.textContent = '原图加载中…';
-          link.appendChild(loading);
-        }
-      }
+      if (media.closest('.gallery-thumb')) return;
+      const thumb = document.createElement('span');
+      thumb.className = 'gallery-thumb';
+      media.replaceWith(thumb);
+      thumb.appendChild(media);
+      const loading = document.createElement('span');
+      loading.className = 'gallery-loading';
+      loading.setAttribute('aria-hidden', 'true');
+      loading.textContent = '原图加载中…';
+      thumb.appendChild(loading);
+      const caption = image.title || image.alt || link.title;
+      if (caption) thumb.dataset.caption = caption;
+      if (!link.hasAttribute('aria-label')) link.setAttribute('aria-label', caption || `查看图片 ${index + 1}`);
     });
     if (isGallery) {
-      const brushPool = [];
-      const recentBrushes = [];
-      const items = images.map(image => {
-        if (!brushPool.length) brushPool.push(0, 1, 2, 3, 4, 5, 6, 7);
-        const choices = brushPool.filter(brush => !recentBrushes.includes(brush));
-        const brush = choices[Math.floor(Math.random() * choices.length)];
-        brushPool.splice(brushPool.indexOf(brush), 1);
-        recentBrushes.push(brush);
-        if (recentBrushes.length > 3) recentBrushes.shift();
-
-        const link = image.closest('a');
-        link.style.setProperty('--brush-x', `${(brush % 4) * 100 / 3}%`);
-        link.style.setProperty('--brush-y', brush < 4 ? '0%' : '100%');
-        return link;
-      });
+      const items = images.map(image => image.closest('a'));
       let layoutFrame = 0;
       let layoutWidth = 0;
       const layoutGallery = () => {
@@ -584,7 +599,6 @@
         items.forEach(item => { item.style.width = `${width}px`; });
         const itemHeights = items.map(item => item.getBoundingClientRect().height);
         items.forEach((item, index) => {
-          item.classList.toggle('gallery-wide', width >= itemHeights[index] * 1.5);
           const column = heights.indexOf(Math.min(...heights));
           item.style.left = `${column * (width + gap)}px`;
           item.style.top = `${heights[column]}px`;
@@ -838,6 +852,7 @@
       if (event.key === 'ArrowRight') display(current + 1);
     }, { signal: pageSignal });
   }
+  initPhotoBrushes(pageSignal);
   const doubanLoading = document.querySelector('[data-douban-loading]');
   if (doubanLoading) {
     const main = doubanLoading.closest('main');
