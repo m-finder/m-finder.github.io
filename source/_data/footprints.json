@@ -10,13 +10,13 @@
       "description": ""
     },
     {
-      "date": "2009-06-01",
-      "place": "唐山",
-      "city": "曹妃甸",
-      "type": "工作",
-      "longitude": 118.590824,
-      "latitude": 39.217758,
-      "description": "我在这儿搬过砖"
+      "date": "2009-08-01",
+      "place": "北京",
+      "city": "北京",
+      "type": "旅游",
+      "longitude": 116.397827,
+      "latitude": 39.90374,
+      "description": "我二叔花钱学个小魔术，我在旁边看懂了"
     },
     {
       "date": "2011-07-16",
@@ -46,7 +46,16 @@
       "description": "乾陵无字碑"
     },
     {
-      "date": "2012-06-30",
+      "date": "2009-06-01",
+      "place": "唐山",
+      "city": "曹妃甸",
+      "type": "工作",
+      "longitude": 118.590824,
+      "latitude": 39.217758,
+      "description": "我在这儿搬过砖"
+    },
+    {
+      "date": "2012-07-01",
       "place": "北京",
       "city": "延庆",
       "type": "工作",
