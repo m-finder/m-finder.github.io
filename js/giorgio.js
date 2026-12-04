@@ -1038,32 +1038,6 @@
     }, { signal: pageSignal });
   }
   initPhotoBrushes(pageSignal);
-  const doubanLoading = document.querySelector('[data-douban-loading]');
-  if (doubanLoading) {
-    const main = doubanLoading.closest('main');
-    const isReady = () => {
-      const container = main.querySelector('#idouban');
-      return container ? container.childElementCount > 0 : !!main.querySelector('.hexo-douban-item');
-    };
-    let timeout;
-    const observer = new MutationObserver(() => {
-      if (!isReady()) return;
-      doubanLoading.remove();
-      observer.disconnect();
-      clearTimeout(timeout);
-    });
-    observer.observe(main, { childList: true, subtree: true });
-    if (isReady()) {
-      doubanLoading.remove();
-      observer.disconnect();
-    } else {
-      timeout = setTimeout(() => {
-        doubanLoading.classList.add('is-error');
-        doubanLoading.querySelector('.douban-loading-label').textContent = '豆瓣数据暂时无法加载，请刷新重试';
-      }, 15000);
-    }
-    pageSignal.addEventListener('abort', () => { observer.disconnect(); clearTimeout(timeout); }, { once: true });
-  }
   }
   initPage();
   root.classList.remove('page-loading');
