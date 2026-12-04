@@ -99,7 +99,7 @@ img[data-image-state=loading]{background:linear-gradient(110deg,var(--surface-so
 .gallery-thumb.brush-wide,
 :is(.about-page, .shuo-card, .article-main article) .prose img.brush-wide,
 .photo-brush.brush-wide{--gallery-brush:url("gallery-brush-wide.png")}
-.page-main.about-page .prose img{-webkit-mask-image:url("about-brush.png");mask-image:url("about-brush.png")}
+.page-main.about-page .prose img,.article-main article .prose img{-webkit-mask-image:url("about-brush.png");mask-image:url("about-brush.png")}
 
 .album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
 .album-grid.is-masonry{position:relative}
