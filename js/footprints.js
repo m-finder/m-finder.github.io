@@ -88,6 +88,10 @@
       const activeGroup = groups.find(group => group.indices.includes(index));
       groups.forEach(group => {
         const active = group === activeGroup;
+        if (active && group.element.classList.contains('is-active')) {
+          group.element.classList.remove('is-active');
+          void group.element.offsetWidth;
+        }
         group.element.classList.toggle('is-active', active);
         group.marker.setzIndex(active ? 100 : 10);
       });
@@ -172,9 +176,10 @@
           if (!coordinates.has(key)) coordinates.set(key, { entry, indices: [] });
           coordinates.get(key).indices.push(index);
         });
-        groups = Array.from(coordinates.values()).map(group => {
+        groups = Array.from(coordinates.values()).map((group, index) => {
           const element = document.createElement('span');
           element.className = 'footprint-marker';
+          element.style.setProperty('--marker-delay', `${Math.min(index, 12) * 65}ms`);
           const colors = [...new Set(group.indices.map(index => colorForType(entries[index].type)))];
           element.style.setProperty('--footprint-color', colors.length === 1 ? colors[0] : 'conic-gradient(' + colors.map((color, index) => color + ' ' + index * 100 / colors.length + '% ' + (index + 1) * 100 / colors.length + '%').join(', ') + ')');
           element.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
