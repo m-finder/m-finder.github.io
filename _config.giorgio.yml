@@ -44,8 +44,8 @@ ads:
       post: ''
       page: ''
   original:
-    enable: true
-    key: c7ce4f61cfee771b3996c9978a6951cd
-    src: https://bauval.org/22/c7ce4f61cfee771b3996c9978a6951cd
+    enable: false
+    key: ''
+    src: ''
     width: 468
     height: 60

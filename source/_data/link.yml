@@ -58,6 +58,10 @@
       link: https://im.m-finder.top/
       avatar: https://m-finder.top/images/favicon.ico
       descr: 站长开发的 IM 插件以及配套的 socket 服务
+    - name: 力扣
+      link: https://leetcode.cn/
+      avatar: https://assets.leetcode.cn/aliyun-lc-upload/uploaded_files/2021/03/73c9f099-abbe-4d94-853f-f8abffd459cd/leetcode.png?x-oss-process=image%2Fformat%2Cwebp
+      descr: 我要好好学习
     - name: ASCII 艺术字生成
       link: https://tool.cccyun.cc/ascii_art
       avatar: https://m-finder.top/images/avatar.jpeg
