@@ -47,15 +47,6 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/categories/index.html</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://m-finder.top/archives/index.html</loc>
     
     <lastmod>2026-12-04</lastmod>
@@ -65,43 +56,16 @@
   </url>
   
   <url>
+    <loc>https://m-finder.top/categories/index.html</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://m-finder.top/gallery/composition/index.html</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/layui-waterfall/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/lnmp/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/m1-php-ssh2/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/m1-php/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -200,6 +164,15 @@
   </url>
   
   <url>
+    <loc>https://m-finder.top/travis-ci-test/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://m-finder.top/redis-learning-1/</loc>
     
     <lastmod>2026-12-04</lastmod>
@@ -210,15 +183,6 @@
   
   <url>
     <loc>https://m-finder.top/use-laravel-permission-can-tag-in-vue/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/travis-ci-test/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -272,24 +236,6 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/eat-more/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/keras-mnist/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://m-finder.top/keyboard/</loc>
     
     <lastmod>2026-12-04</lastmod>
@@ -308,7 +254,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/laradock-xdebug/</loc>
+    <loc>https://m-finder.top/laravel-5-4-bug/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -317,7 +263,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/laravel-5-4-bug/</loc>
+    <loc>https://m-finder.top/laradock-xdebug/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -443,7 +389,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-category/</loc>
+    <loc>https://m-finder.top/layui-waterfall/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -452,7 +398,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-command/</loc>
+    <loc>https://m-finder.top/m1-php-ssh2/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -461,7 +407,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-composite/</loc>
+    <loc>https://m-finder.top/lnmp/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -470,25 +416,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-cor/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/design-pattern-decorator/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/design-pattern-di/</loc>
+    <loc>https://m-finder.top/m1-php/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -542,7 +470,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-memento/</loc>
+    <loc>https://m-finder.top/design-pattern-mediator/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -551,7 +479,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-mediator/</loc>
+    <loc>https://m-finder.top/design-pattern-memento/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -605,7 +533,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-singleton/</loc>
+    <loc>https://m-finder.top/design-pattern-registry/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -614,7 +542,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-registry/</loc>
+    <loc>https://m-finder.top/design-pattern-singleton/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -650,15 +578,6 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/design-pattern-visitor/</loc>
-    
-    <lastmod>2026-12-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://m-finder.top/design-pattern/</loc>
     
     <lastmod>2026-12-04</lastmod>
@@ -668,7 +587,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/docker-container-connect-localhost/</loc>
+    <loc>https://m-finder.top/design-pattern-visitor/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -678,6 +597,15 @@
   
   <url>
     <loc>https://m-finder.top/distributed-system/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/docker-container-connect-localhost/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -705,6 +633,24 @@
   
   <url>
     <loc>https://m-finder.top/docker-use/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/eat-more/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/keras-mnist/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -893,6 +839,60 @@
   </url>
   
   <url>
+    <loc>https://m-finder.top/design-pattern-category/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/design-pattern-command/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/design-pattern-composite/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/design-pattern-cor/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/design-pattern-decorator/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://m-finder.top/design-pattern-di/</loc>
+    
+    <lastmod>2026-12-04</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://m-finder.top/2019-to-do-list/</loc>
     
     <lastmod>2026-12-04</lastmod>
@@ -965,7 +965,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/2023-to-do-list/</loc>
+    <loc>https://m-finder.top/2023-11-20-laravel-swoole-socket/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -974,7 +974,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/2023-11-20-laravel-swoole-socket/</loc>
+    <loc>https://m-finder.top/2023-to-do-list/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -1073,7 +1073,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/2025-01-22-mac-m1-install-swoole-pcre2-error/</loc>
+    <loc>https://m-finder.top/2025-02-25-something/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -1082,7 +1082,7 @@
   </url>
   
   <url>
-    <loc>https://m-finder.top/2025-02-25-something/</loc>
+    <loc>https://m-finder.top/2025-01-22-mac-m1-install-swoole-pcre2-error/</loc>
     
     <lastmod>2026-12-04</lastmod>
     
@@ -1383,6 +1383,13 @@
   </url>
   
   <url>
+    <loc>https://m-finder.top/tags/test/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://m-finder.top/tags/redis/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -1391,13 +1398,6 @@
   
   <url>
     <loc>https://m-finder.top/tags/vue/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://m-finder.top/tags/test/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
