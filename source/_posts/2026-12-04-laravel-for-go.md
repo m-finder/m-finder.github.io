@@ -8,7 +8,7 @@ categories:
 ---
 # 
 
-![Laravel for go](/images/laravel-fo-go.jpg)
+![Laravel for go](/images/laravel-for-go.jpg)
 
 一觉睡醒，泰勒大佬又整了个大的，一口气发布了 `Laravel for Rust` 和  `Larave for Go`。
 
