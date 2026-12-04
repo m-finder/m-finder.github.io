@@ -289,6 +289,29 @@
     }, { once: true });
   }
 
+  async function prepareAlbumCovers(albums, signal) {
+    const covers = Array.from(albums.querySelectorAll('.album-cover-main img')).slice(0, 2);
+    if (!covers.length) return;
+    root.dataset.albumLoading = 'true';
+    covers.forEach(image => {
+      image.loading = 'eager';
+      image.fetchPriority = 'high';
+    });
+    await Promise.allSettled(covers.map(image => image.decode()));
+    if (signal.aborted) return;
+    const masks = new Set(covers.map(image => {
+      const style = getComputedStyle(image.closest('.album-cover-main'));
+      return (style.maskImage || style.webkitMaskImage || '').match(/^url\(["']?(.+?)["']?\)$/)?.[1];
+    }).filter(Boolean));
+    await Promise.allSettled(Array.from(masks, source => {
+      const mask = new Image();
+      mask.src = source;
+      return mask.decode();
+    }));
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (!signal.aborted) delete root.dataset.albumLoading;
+  }
+
   const imageStates = new WeakMap();
   const imageSource = image => [image.getAttribute('src'), image.getAttribute('srcset'), ...Array.from(image.closest('picture')?.querySelectorAll('source') || [], source => source.getAttribute('srcset'))].join('\n');
   function trackImage(image) {
@@ -319,7 +342,7 @@
     const finish = () => {
       if (imageStates.get(image) !== state || !image.isConnected) return;
       const broken = failed || !image.naturalWidth;
-      if (!broken && image.dataset.imageState === 'loading') image.classList.add('image-reveal');
+      if (!broken && image.dataset.imageState === 'loading' && !image.closest('.album-cover-main')) image.classList.add('image-reveal');
       image.dataset.imageState = broken ? 'error' : 'loaded';
       image.removeAttribute('aria-busy');
     };
@@ -527,6 +550,7 @@
   window.addEventListener('resize', syncReadingProgress, { passive: true });
   function initPage() {
     if (pageController) pageController.abort();
+    delete root.dataset.albumLoading;
     if (commentsObserver) commentsObserver.disconnect();
     pageController = new AbortController();
     const pageSignal = pageController.signal;
@@ -542,7 +566,7 @@
       if (brush) brush.replaceWith(brush.cloneNode(true));
     }, { signal: pageSignal });
     if (!motionPreference.matches && 'IntersectionObserver' in window) {
-      const revealItems = Array.from(document.querySelectorAll('.home-profile, .home-search, .home-category, .home-posts, .post-row, .article-header, .prose > *, .taxonomy-card, .taxonomy-tag, .timeline-entry, .friend-card, .project-card, .album-card'));
+      const revealItems = Array.from(document.querySelectorAll('.home-profile, .home-search, .home-category, .home-posts, .post-row, .article-header, .prose > *, .taxonomy-card, .taxonomy-tag, .timeline-entry, .friend-card, .project-card'));
       if (revealItems.length) {
         const isHome = !!document.querySelector('.home-main');
         const revealObserver = new IntersectionObserver(entries => {
@@ -772,6 +796,7 @@
     const resetPreviewSize = () => {
       baseWidth = baseHeight = 0;
       previewFrame.style.width = previewFrame.style.height = '';
+      previewFrame.style.removeProperty('transform');
       ['width', 'height', 'max-width', 'max-height', 'transform'].forEach(property => preview.style.removeProperty(property));
     };
     const cancelPhotoAnimation = () => {
@@ -848,9 +873,9 @@
       offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
       offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
       preview.style.maxWidth = preview.style.maxHeight = 'none';
-      preview.style.width = `${width}px`;
-      preview.style.height = `${height}px`;
-      preview.style.transform = `translate(${offsetX - (width - baseWidth) / 2}px, ${offsetY - (height - baseHeight) / 2}px)`;
+      preview.style.width = `${baseWidth}px`;
+      preview.style.height = `${baseHeight}px`;
+      previewFrame.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
       lightbox.classList.toggle('is-zoomed', scale > 1);
       if (scale <= 1) stopDragging();
     };
@@ -1038,9 +1063,13 @@
     }, { signal: pageSignal });
   }
   initPhotoBrushes(pageSignal);
+  if (albums) return prepareAlbumCovers(albums, pageSignal);
   }
-  initPage();
-  root.classList.remove('page-loading');
+  const initialPageReady = initPage();
+  const initialPageSignal = pageController.signal;
+  Promise.resolve(initialPageReady).then(() => {
+    if (!initialPageSignal.aborted && navigationId === 0) root.classList.remove('page-loading');
+  });
 
   const progress = document.getElementById('page-progress');
   let navigationController;
@@ -1072,6 +1101,9 @@
     progress.classList.add('is-done');
     progress.classList.remove('is-loading');
   }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) finishProgress();
+  });
   function restoreScroll(x, y) {
     const behavior = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';
@@ -1134,9 +1166,11 @@
         if (destination.hash) document.getElementById(decodeURIComponent(destination.hash.slice(1)))?.scrollIntoView();
         else restoreScroll(options.scrollX || 0, options.scrollY || 0);
       });
-      initPage();
+      const pageReady = initPage();
       runPageScripts(nextMain);
       syncTheme();
+      if (pageReady) await pageReady;
+      if (id !== navigationId) return;
       finishProgress();
     } catch (error) {
       if (error.name === 'AbortError' || id !== navigationId) return;
@@ -1150,9 +1184,12 @@
     if (!link || link.closest('.gallery-content, .google-ad, .original-ad') || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const url = new URL(link.href, location.href);
     if (!['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin) return;
-    if (/^\/(books|movies|games)\/(?:index\.html)?$/.test(url.pathname)) return;
     if (/\.[^/]+$/.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
+    if (/^\/(books|movies|games)\/(?:index\.html)?$/.test(url.pathname)) {
+      startProgress();
+      return;
+    }
     event.preventDefault();
     if (url.href !== location.href) navigate(url.href);
   });
