@@ -7,7 +7,16 @@
       "type": "生活",
       "longitude": 114.704902,
       "latitude": 35.58267,
-      "description": ""
+      "description": "我在这里彷徨，也在这里生长"
+    },
+    {
+      "date": "2009-06-01",
+      "place": "唐山",
+      "city": "曹妃甸",
+      "type": "打工",
+      "longitude": 118.590824,
+      "latitude": 39.217758,
+      "description": "初中毕业，我在这里搬砖"
     },
     {
       "date": "2009-08-01",
@@ -16,7 +25,7 @@
       "type": "旅游",
       "longitude": 116.397827,
       "latitude": 39.90374,
-      "description": "我二叔花钱学个小魔术，我在旁边看懂了"
+      "description": "搬砖间隙出来玩，我二叔花钱学个小魔术，除了他大家都看懂了"
     },
     {
       "date": "2011-07-16",
@@ -25,7 +34,7 @@
       "type": "短居",
       "longitude": 108.938418,
       "latitude": 34.344622,
-      "description": "麻食好好吃呀"
+      "description": "在我三姑家短居，接受教育，调整学习态度"
     },
     {
       "date": "2011-07-18",
@@ -34,7 +43,7 @@
       "type": "旅游",
       "longitude": 109.070385,
       "latitude": 34.321203,
-      "description": "世园会"
+      "description": "世园会，多年后发现跟大美丽在同一位置打过卡"
     },
     {
       "date": "2011-07-20",
@@ -43,31 +52,22 @@
       "type": "旅游",
       "longitude": 108.219079,
       "latitude": 34.572961,
-      "description": "乾陵无字碑"
+      "description": "乾陵，武则天墓，无字碑"
     },
     {
-      "date": "2009-06-01",
-      "place": "唐山",
-      "city": "曹妃甸",
-      "type": "工作",
-      "longitude": 118.590824,
-      "latitude": 39.217758,
-      "description": "我在这儿搬过砖"
-    },
-    {
-      "date": "2012-07-01",
+      "date": "2012-06-15",
       "place": "北京",
       "city": "延庆",
-      "type": "工作",
+      "type": "打工",
       "longitude": 115.98302,
       "latitude": 40.436438,
-      "description": "巧了，我在这儿也搬过砖"
+      "description": "巧了，高中毕业，我在这儿也搬过砖"
     },
     {
       "date": "2012-08-31",
       "place": "河南",
       "city": "郑州",
-      "type": "求学",
+      "type": "上学",
       "longitude": 113.509433,
       "latitude": 34.708043,
       "description": "想念二楼的鸡排饭"
@@ -79,7 +79,7 @@
       "type": "旅游",
       "longitude": 112.477057,
       "latitude": 34.554249,
-      "description": "大哈家"
+      "description": "和伟哥一起去了大哈家，夜爬龙门"
     },
     {
       "date": "2014-04-20",
@@ -88,16 +88,16 @@
       "type": "旅游",
       "longitude": 112.952747,
       "latitude": 34.514246,
-      "description": "断腿日"
+      "description": "峻极峰，和大哈、伟哥、歪歪、舒舒一起的断腿日"
     },
     {
       "date": "2014-06-24",
       "place": "江苏",
       "city": "吴江",
-      "type": "工作",
+      "type": "打工",
       "longitude": 120.647021,
       "latitude": 31.148896,
-      "description": "开启第一次暑假工"
+      "description": "瑞仪光电，开启第一次电子厂的暑假工"
     },
     {
       "date": "2014-10-02",
@@ -106,7 +106,7 @@
       "type": "路过",
       "longitude": 94.907133,
       "latitude": 36.382103,
-      "description": "在夜色朦胧中换乘，有点冷"
+      "description": "跟逗斌去拉萨的路上，48小时硬座，半夜在这儿换乘，有点冷"
     },
     {
       "date": "2014-10-02",
@@ -115,7 +115,7 @@
       "type": "路过",
       "longitude": 91.66742,
       "latitude": 32.250636,
-      "description": "在这里看到了最美的日出"
+      "description": "在这里看到了极美的日出"
     },
     {
       "date": "2014-10-02",
@@ -124,7 +124,7 @@
       "type": "旅游",
       "longitude": 91.178064,
       "latitude": 29.654011,
-      "description": "和我逗斌的穷游"
+      "description": "八廓街、布宫、博物馆、玛吉阿米，冲哥，燕姐……"
     },
     {
       "date": "2015-03-01",
@@ -133,7 +133,7 @@
       "type": "旅游",
       "longitude": 114.090913,
       "latitude": 33.606114,
-      "description": "沙澧河畔有我躁动的青春"
+      "description": "大美丽的求学路，沙澧河畔有我们我躁动的青春"
     },
     {
       "date": "2015-08-15",
@@ -142,16 +142,16 @@
       "type": "实习",
       "longitude": 120.647021,
       "latitude": 31.148896,
-      "description": "瑞仪光电"
+      "description": "再一次的瑞仪光电"
     },
     {
       "date": "2015-09-25",
       "place": "河南",
       "city": "新乡",
-      "type": "旅游",
+      "type": "常来",
       "longitude": 113.933763,
       "latitude": 35.289154,
-      "description": "大美丽的求学路"
+      "description": "大美丽的求学路+1"
     },
     {
       "date": "2015-09-26",
@@ -160,7 +160,7 @@
       "type": "旅游",
       "longitude": 113.630405,
       "latitude": 35.736201,
-      "description": "万仙山，举起手来取景地。和大美丽一起的断腿日"
+      "description": "万仙山，举起手来取景地，和大美丽再一次的断腿日"
     },
     {
       "date": "2016-04-02",
@@ -169,7 +169,7 @@
       "type": "旅游",
       "longitude": 114.145884,
       "latitude": 32.071382,
-      "description": "震雷山，感谢欢总款待"
+      "description": "震雷山，感谢欢总款待我和大美丽"
     },
     {
       "date": "2016-04-03",
@@ -178,7 +178,7 @@
       "type": "旅游",
       "longitude": 114.00511,
       "latitude": 32.12543,
-      "description": "南湾湖"
+      "description": "南湾湖，欢总上班，二晴陪伴"
     },
     {
       "date": "2016-11-03",
@@ -196,7 +196,7 @@
       "type": "旅游",
       "longitude": 114.299428,
       "latitude": 30.547851,
-      "description": "户部巷，武大，长江大桥……我要从南吃到北"
+      "description": "户部巷，武大，长江大桥……和大美丽的吃货觉醒之旅"
     },
     {
       "date": "2017-07-01",
@@ -214,7 +214,7 @@
       "type": "短居",
       "longitude": 121.419079,
       "latitude": 31.36169,
-      "description": "和家欣苑A区"
+      "description": "和家欣苑A区，经历了中介跑路，疫情隔离"
     },
     {
       "date": "2018-01-14",
@@ -223,7 +223,7 @@
       "type": "旅游",
       "longitude": 121.660317,
       "latitude": 31.144039,
-      "description": "迪士尼"
+      "description": "和大美丽第一次畅游迪士尼"
     },
     {
       "date": "2018-12-29",
@@ -232,7 +232,7 @@
       "type": "旅游",
       "longitude": 120.138643,
       "latitude": 30.264558,
-      "description": ""
+      "description": "和大美丽环西湖断腿，结束在银泰享受美食"
     },
     {
       "date": "2018-12-30",
@@ -241,7 +241,7 @@
       "type": "旅游",
       "longitude": 120.482005,
       "latitude": 30.750069,
-      "description": "赶上下大雪，差点冻死我"
+      "description": "赶上大雪，本想跟大美丽多享受下浪漫，但我有点失温"
     },
     {
       "date": "2019-01-15",
@@ -250,7 +250,7 @@
       "type": "路过",
       "longitude": 118.791653,
       "latitude": 32.050918,
-      "description": ""
+      "description": "回家路过"
     },
     {
       "date": "2019-03-17",
@@ -259,7 +259,7 @@
       "type": "旅游",
       "longitude": 118.953486,
       "latitude": 30.631661,
-      "description": "皖南川藏线"
+      "description": "皖南川藏线，亮哥组局团建"
     },
     {
       "date": "2019-12-28",
@@ -268,13 +268,13 @@
       "type": "旅游",
       "longitude": 119.351069,
       "latitude": 32.389402,
-      "description": "水包皮，皮包水"
+      "description": "亮哥组局团建"
     },
     {
       "date": "2020-01-19",
       "place": "河南",
       "city": "巩义",
-      "type": "旅游",
+      "type": "生活",
       "longitude": 112.981553,
       "latitude": 34.759745,
       "description": "丑女婿总要见丈母娘的"
@@ -283,10 +283,10 @@
       "date": "2020-05-01",
       "place": "河南",
       "city": "焦作",
-      "type": "旅游",
+      "type": "路过",
       "longitude": 113.452351,
       "latitude": 35.088784,
-      "description": "参加康康的婚礼"
+      "description": "参加康康婚礼，然后带大美丽回家见家长"
     },
     {
       "date": "2020-06-01",
@@ -295,7 +295,7 @@
       "type": "短居",
       "longitude": 121.414842,
       "latitude": 31.354304,
-      "description": "成亿宝盛家苑南区"
+      "description": "成亿宝盛家苑南区，短居 3 年，在此觉醒 INTJ"
     },
     {
       "date": "2020-08-29",
@@ -304,7 +304,7 @@
       "type": "旅游",
       "longitude": 120.317668,
       "latitude": 29.138138,
-      "description": "秦王绕柱"
+      "description": "团建，和春哥、阿龙的第一次活动"
     },
     {
       "date": "2021-03-14",
@@ -322,7 +322,7 @@
       "type": "旅游",
       "longitude": 119.657753,
       "latitude": 30.483266,
-      "description": "赶上大雾，瑟瑟发抖"
+      "description": "团建，在山顶赶上大雨，瑟瑟发抖"
     },
     {
       "date": "2021-06-12",
@@ -331,7 +331,7 @@
       "type": "旅游",
       "longitude": 120.629116,
       "latitude": 31.32117,
-      "description": "园林"
+      "description": "狮子林，因磨蹭错过高铁，被大美丽骂了一顿"
     },
     {
       "date": "2021-10-01",
@@ -340,7 +340,7 @@
       "type": "旅游",
       "longitude": 107.035337,
       "latitude": 27.720901,
-      "description": "爱上蛋包洋芋的第一天"
+      "description": "大美丽的求学路+1，爱上蛋包洋芋的第一天，折耳根也不难吃嘛"
     },
     {
       "date": "2021-10-05",
@@ -349,7 +349,7 @@
       "type": "旅游",
       "longitude": 106.715373,
       "latitude": 26.564036,
-      "description": "这里的人3点不睡觉"
+      "description": "这里的人 3 点不睡觉"
     },
     {
       "date": "2023-01-20",
@@ -358,7 +358,7 @@
       "type": "旅游",
       "longitude": 121.79894,
       "latitude": 31.555948,
-      "description": ""
+      "description": "团建"
     },
     {
       "date": "2023-01-26",
@@ -367,7 +367,7 @@
       "type": "旅游",
       "longitude": 114.002787,
       "latitude": 34.799468,
-      "description": "只有河南"
+      "description": "电影小镇、只有河南，和大美丽的第一次自驾"
     },
     {
       "date": "2023-04-08",
@@ -376,7 +376,7 @@
       "type": "旅游",
       "longitude": 117.81481,
       "latitude": 28.658568,
-      "description": "望仙山"
+      "description": "望仙山，团建"
     },
     {
       "date": "2023-06-23",
@@ -385,7 +385,7 @@
       "type": "旅游",
       "longitude": 121.660317,
       "latitude": 31.144039,
-      "description": "迪士尼"
+      "description": "和大美丽第二次畅游迪士尼，调侃说下次来可能是以后带闺女一起"
     },
     {
       "date": "2023-09-29",
@@ -394,7 +394,7 @@
       "type": "旅游",
       "longitude": 107.035337,
       "latitude": 27.720901,
-      "description": "天鹅湖"
+      "description": "我喜欢的天鹅湖"
     },
     {
       "date": "2023-10-01",
@@ -403,7 +403,7 @@
       "type": "旅游",
       "longitude": 106.578757,
       "latitude": 29.562117,
-      "description": "这个国庆期间，我走了十多万步"
+      "description": "这个国庆期间，跟大美丽走了十多万步"
     },
     {
       "date": "2023-10-02",
@@ -412,16 +412,16 @@
       "type": "旅游",
       "longitude": 106.790083,
       "latitude": 28.398705,
-      "description": "令狐家"
+      "description": "令狐家，嬢嬢做饭无敌好吃"
     },
     {
-      "date": "2024-01-20",
+      "date": "2024-01-01",
       "place": "贵州",
       "city": "遵义",
-      "type": "旅游",
+      "type": "短居",
       "longitude": 107.035337,
       "latitude": 27.720901,
-      "description": "又来吃折耳根"
+      "description": "住了挺久，深度体验数字游民的快乐"
     },
     {
       "date": "2024-02-13",
@@ -430,7 +430,7 @@
       "type": "旅游",
       "longitude": 115.024501,
       "latitude": 35.678731,
-      "description": "濮水小镇"
+      "description": "带爸妈和二狗一起去的濮水小镇"
     },
     {
       "date": "2023-01-15",
@@ -439,7 +439,7 @@
       "type": "旅游",
       "longitude": 114.546245,
       "latitude": 35.672189,
-      "description": "浚县古城"
+      "description": "带爸妈、二狗一起夜游浚县古城"
     },
     {
       "date": "2024-03-21",
@@ -448,7 +448,7 @@
       "type": "旅游",
       "longitude": 109.167461,
       "latitude": 25.906482,
-      "description": "肇兴侗寨"
+      "description": "肇兴侗寨，还得是淡季舒心"
     },
     {
       "date": "2024-03-24",
@@ -466,7 +466,7 @@
       "type": "旅游",
       "longitude": 114.349562,
       "latitude": 34.82129,
-      "description": "好吃"
+      "description": "好吃！"
     },
     {
       "date": "2024-06-30",
@@ -493,7 +493,7 @@
       "type": "旅游",
       "longitude": 121.675761,
       "latitude": 38.873143,
-      "description": "下次还去"
+      "description": "海水清澈，广场辽阔，下次还去"
     },
     {
       "date": "2024-10-01",
@@ -502,7 +502,7 @@
       "type": "生活",
       "longitude": 113.649531,
       "latitude": 34.855709,
-      "description": ""
+      "description": "搬进了自己的狗窝"
     },
 
     {
@@ -515,13 +515,13 @@
       "description": "和嘟宝爸妈一起出游"
     },
     {
-      "date": "2026-07-28",
+      "date": "2025-07-28",
       "place": "浙江",
       "city": "宁波",
       "type": "工作，生活",
       "longitude": 121.670591,
       "latitude": 29.753893,
-      "description": "东钱湖"
+      "description": "大美丽也上班咯，可惜我暂时过不去"
     },
     {
       "date": "2026-04-13",
@@ -530,7 +530,7 @@
       "type": "旅游",
       "longitude": 105.804817,
       "latitude": 21.028511,
-      "description": "好喝的咖啡，好吃的 pho"
+      "description": "好喝的咖啡，好吃的食物"
     },
     {
       "date": "2026-04-13",
@@ -539,7 +539,7 @@
       "type": "旅游",
       "longitude": 107.080000,
       "latitude": 20.910000,
-      "description": "沙滩酒吧初体验"
+      "description": "带大美丽勇闯沙滩酒吧"
     },
     {
       "date": "2026-05-02",
@@ -557,7 +557,7 @@
       "type": "旅游",
       "longitude": 121.429344,
       "latitude": 29.2882,
-      "description": "海鲜面值得"
+      "description": "和大美丽又一次自驾，海鲜面很好吃"
     },
     {
       "date": "2026-10-01",
@@ -566,16 +566,16 @@
       "type": "旅游",
       "longitude": 119.866971,
       "latitude": 30.605953,
-      "description": "莫干山"
+      "description": "和大美丽又双一次自驾，莫干山"
     },
     {
       "date": "2026-11-03",
       "place": "河南",
       "city": "清丰",
-      "type": "旅游",
+      "type": "路过",
       "longitude": 115.155742,
       "latitude": 35.944718,
-      "description": "伟哥婚礼"
+      "description": "参加伟哥婚礼"
     }
   ]
 }
