@@ -170,7 +170,7 @@
         content.appendChild(detail);
       });
       infoWindow.setContent(content);
-      map.setZoomAndCenter(16, [entry.longitude, entry.latitude]);
+      map.setZoomAndCenter(14, [entry.longitude, entry.latitude]);
       infoWindow.open(map, [entry.longitude, entry.latitude]);
     };
     timelineButtons.forEach(button => button.addEventListener('click', () => {
