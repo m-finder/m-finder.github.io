@@ -188,7 +188,7 @@
         playButton.setAttribute('aria-pressed', 'true');
         playButton.setAttribute('aria-label', '暂停播放');
         playButton.title = '暂停播放';
-        playbackTimer = setInterval(() => select((selected + 1) % entries.length, true), 3000);
+        playbackTimer = setInterval(() => select((selected + 1) % entries.length, true), 5000);
       }, { signal: pageSignal });
     }
     if (timelineToggle && timeline && timelineScroll) {
