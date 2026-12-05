@@ -60,6 +60,7 @@
     const timeline = container.querySelector('[data-footprints-timeline]');
     const timelineScroll = container.querySelector('[data-footprints-timeline-scroll]');
     const timelineButtons = Array.from(container.querySelectorAll('[data-footprint-index]'));
+    const playButton = container.querySelector('[data-footprints-play]');
     const timelineToggle = container.querySelector('[data-footprints-toggle]');
     const expandButton = container.querySelector('[data-footprints-expand]');
     const resetButton = container.querySelector('[data-footprints-reset]');
@@ -79,6 +80,7 @@
     let map;
     let infoWindow;
     let selected = -1;
+    let playbackTimer = null;
     let mapTimer;
     let observer;
     let resizeObserver;
@@ -94,6 +96,14 @@
       (status.querySelector('span') || status).textContent = text;
     };
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pausePlayback = () => {
+      clearInterval(playbackTimer);
+      playbackTimer = null;
+      if (!playButton) return;
+      playButton.setAttribute('aria-pressed', 'false');
+      playButton.setAttribute('aria-label', '播放足迹');
+      playButton.title = '播放足迹';
+    };
     const resizeMap = () => {
       cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(() => {
@@ -184,7 +194,24 @@
       map.setZoomAndCenter(11, [entry.longitude, entry.latitude]);
       infoWindow.open(map, [entry.longitude, entry.latitude]);
     };
-    timelineButtons.forEach(button => button.addEventListener('click', () => select(Number(button.dataset.footprintIndex)), { signal: pageSignal }));
+    timelineButtons.forEach(button => button.addEventListener('click', () => {
+      pausePlayback();
+      select(Number(button.dataset.footprintIndex));
+    }, { signal: pageSignal }));
+    if (playButton && entries.length) {
+      playButton.hidden = false;
+      playButton.addEventListener('click', () => {
+        if (playbackTimer !== null) {
+          pausePlayback();
+          return;
+        }
+        if (selected < 0) select(0, true);
+        playButton.setAttribute('aria-pressed', 'true');
+        playButton.setAttribute('aria-label', '暂停播放');
+        playButton.title = '暂停播放';
+        playbackTimer = setInterval(() => select((selected + 1) % entries.length, true), 3000);
+      }, { signal: pageSignal });
+    }
     if (timelineToggle && timeline && timelineScroll) {
       timelineToggle.hidden = false;
       timelineToggle.addEventListener('click', () => {
@@ -207,6 +234,7 @@
       }, { signal: pageSignal });
     }
     if (resetButton) resetButton.addEventListener('click', () => {
+      pausePlayback();
       selected = -1;
       timelineButtons.forEach(button => {
         button.classList.remove('is-active');
@@ -237,6 +265,7 @@
       groups = [];
     };
     pageSignal.addEventListener('abort', () => {
+      pausePlayback();
       clearTimeout(mapTimer);
       cancelAnimationFrame(resizeFrame);
       if (observer) observer.disconnect();
@@ -280,7 +309,10 @@
           element.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
           element.title = group.entry.place + (group.indices.length > 1 ? ' · ' + group.indices.length + ' 次足迹' : '');
           const marker = new AMap.Marker({ map, position: [group.entry.longitude, group.entry.latitude], anchor: 'bottom-center', content: element, zIndex: 10 });
-          marker.on('click', () => select(group.indices[0], true));
+          marker.on('click', () => {
+            pausePlayback();
+            select(group.indices[0], true);
+          });
           return { indices: group.indices, marker, element };
         });
         syncStyle();
