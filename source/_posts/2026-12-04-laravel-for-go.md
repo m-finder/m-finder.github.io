@@ -35,5 +35,19 @@ laravel new laravel-go --go
 该说不说，命令行的渐变色 logo 挺骚气。
 
 ![Laravel for go](/images/laravel-go-install.png)
-耐心等待一会儿，安装完了，这里先占个坑，等我搞点儿什么再来更新。
+耐心等待一会儿，安装完了。
+
+
+#### 配置
+
+框架默认使用 `postgres`， 我这儿现在没装，想用 `mysql` 或者 `sqlite` 轻装上阵，看了下文档，在 `bootstrap/app.go` 里替换驱动，然后重新 `go mod tidy`。
+
+执行完成后，在命令行执行:  `laravel dev`，不要直接运行 `GoLand`，会看到空白页，因为前端没有编译， 而 `laravel dev` 是做了绑定的。
+
+而且我在运行过程中，出现前端包有冲突，删掉并清除缓存后重新安装才能正常运行。
+
+![运行成功](/images/laravel-go-result.png)
+
+
+挖坑中，待完善……
 
