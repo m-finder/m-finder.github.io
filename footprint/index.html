@@ -76,13 +76,599 @@
   <div class="footprints-summary" aria-label="足迹统计">
     <span><strong>64</strong> 处足迹</span>
     <span><strong>52</strong> 座城市</span>
-    <span><strong>17</strong> 个年份</span>
   </div>
-  <section class="footprints-map-stage" aria-label="足迹地图">
-    <div class="footprints-map" data-footprints-map aria-label="高德地图"></div>
-    <div class="footprints-map-status" data-footprints-status role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>地图加载中…</span></div>
-    <noscript><div class="footprints-map-status">请启用 JavaScript 查看地图</div></noscript>
-  </section>
+  <div class="footprints-explorer" data-footprints-explorer>
+    <section class="footprints-map-stage" aria-label="足迹地图">
+      <div class="footprints-map" data-footprints-map aria-label="高德地图"></div>
+      <div class="footprints-map-actions">
+        <button type="button" data-footprints-expand aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 3l6 6m12-6-6 6M3 21l6-6m12 6-6-6"/></svg><span>查看大图</span></button>
+        <button type="button" data-footprints-reset hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>全部足迹</span></button>
+      </div>
+      <div class="footprints-map-status" data-footprints-status role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>地图加载中…</span></div>
+      <noscript><div class="footprints-map-status">请启用 JavaScript 查看地图</div></noscript>
+    </section>
+    <aside class="footprints-timeline" data-footprints-timeline aria-label="足迹时间线">
+      <header class="footprints-timeline-heading">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时间线</h2>
+        <button type="button" data-footprints-toggle aria-expanded="true" aria-controls="footprints-timeline-list" aria-label="收起时间线" title="收起时间线" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+      </header>
+      <div class="footprints-timeline-scroll" id="footprints-timeline-list" data-footprints-timeline-scroll tabindex="0" aria-label="按年份浏览足迹">
+        
+        <section class="footprints-year" aria-label="2026 年">
+          <h3>2026</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="0" aria-pressed="false">
+              <time datetime="2026-11-03">11.03</time>
+              <span class="footprints-timeline-place">河南 · 清丰</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">伟哥婚礼</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="1" aria-pressed="false">
+              <time datetime="2026-10-01">10.01</time>
+              <span class="footprints-timeline-place">浙江 · 宁海</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">海鲜面值得</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="2" aria-pressed="false">
+              <time datetime="2026-10-01">10.01</time>
+              <span class="footprints-timeline-place">浙江 · 湖州</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">莫干山</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="3" aria-pressed="false">
+              <time datetime="2026-07-28">07.28</time>
+              <span class="footprints-timeline-place">浙江 · 宁波</span>
+              <span class="footprints-timeline-type">工作，生活</span>
+              <span class="footprints-timeline-description">东钱湖</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="4" aria-pressed="false">
+              <time datetime="2026-05-02">05.02</time>
+              <span class="footprints-timeline-place">浙江 · 绍兴</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">迅哥，你家风景很好，但太挤了</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="5" aria-pressed="false">
+              <time datetime="2026-04-13">04.13</time>
+              <span class="footprints-timeline-place">越南 · 河内</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">好喝的咖啡，好吃的 pho</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="6" aria-pressed="false">
+              <time datetime="2026-04-13">04.13</time>
+              <span class="footprints-timeline-place">越南 · 下龙湾</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">沙滩酒吧初体验</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2025 年">
+          <h3>2025</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="7" aria-pressed="false">
+              <time datetime="2025-02-02">02.02</time>
+              <span class="footprints-timeline-place">山西 · 长治</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">和嘟宝爸妈一起出游</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2024 年">
+          <h3>2024</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="8" aria-pressed="false">
+              <time datetime="2024-10-01">10.01</time>
+              <span class="footprints-timeline-place">河南 · 郑州</span>
+              <span class="footprints-timeline-type">生活</span>
+              
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="9" aria-pressed="false">
+              <time datetime="2024-07-02">07.02</time>
+              <span class="footprints-timeline-place">辽宁 · 大连</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">下次还去</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="10" aria-pressed="false">
+              <time datetime="2024-07-01">07.01</time>
+              <span class="footprints-timeline-place">山东 · 烟台</span>
+              <span class="footprints-timeline-type">路过</span>
+              <span class="footprints-timeline-description">坐大轮船去咯</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="11" aria-pressed="false">
+              <time datetime="2024-06-30">06.30</time>
+              <span class="footprints-timeline-place">山东 · 青岛</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">海肠捞饭太绝了</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="12" aria-pressed="false">
+              <time datetime="2024-06-22">06.22</time>
+              <span class="footprints-timeline-place">河南 · 开封</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">好吃</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="13" aria-pressed="false">
+              <time datetime="2024-03-24">03.24</time>
+              <span class="footprints-timeline-place">贵州 · 湄潭</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">茶海</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="14" aria-pressed="false">
+              <time datetime="2024-03-21">03.21</time>
+              <span class="footprints-timeline-place">贵州 · 侗寨</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">肇兴侗寨</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="15" aria-pressed="false">
+              <time datetime="2024-02-13">02.13</time>
+              <span class="footprints-timeline-place">河南 · 濮阳</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">濮水小镇</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="16" aria-pressed="false">
+              <time datetime="2024-01-20">01.20</time>
+              <span class="footprints-timeline-place">贵州 · 遵义</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">又来吃折耳根</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2023 年">
+          <h3>2023</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="17" aria-pressed="false">
+              <time datetime="2023-10-02">10.02</time>
+              <span class="footprints-timeline-place">贵州 · 夜郎</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">令狐家</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="18" aria-pressed="false">
+              <time datetime="2023-10-01">10.01</time>
+              <span class="footprints-timeline-place">重庆</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">这个国庆期间，我走了十多万步</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="19" aria-pressed="false">
+              <time datetime="2023-09-29">09.29</time>
+              <span class="footprints-timeline-place">贵州 · 遵义</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">天鹅湖</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="20" aria-pressed="false">
+              <time datetime="2023-06-23">06.23</time>
+              <span class="footprints-timeline-place">上海</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">迪士尼</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="21" aria-pressed="false">
+              <time datetime="2023-04-08">04.08</time>
+              <span class="footprints-timeline-place">江西 · 上饶</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">望仙山</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="22" aria-pressed="false">
+              <time datetime="2023-01-26">01.26</time>
+              <span class="footprints-timeline-place">河南 · 中牟</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">只有河南</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="23" aria-pressed="false">
+              <time datetime="2023-01-20">01.20</time>
+              <span class="footprints-timeline-place">上海 · 崇明</span>
+              <span class="footprints-timeline-type">旅游</span>
+              
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="24" aria-pressed="false">
+              <time datetime="2023-01-15">01.15</time>
+              <span class="footprints-timeline-place">河南 · 浚县</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">浚县古城</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2021 年">
+          <h3>2021</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="25" aria-pressed="false">
+              <time datetime="2021-10-05">10.05</time>
+              <span class="footprints-timeline-place">贵州 · 贵阳</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">这里的人3点不睡觉</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="26" aria-pressed="false">
+              <time datetime="2021-10-01">10.01</time>
+              <span class="footprints-timeline-place">贵州 · 遵义</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">爱上蛋包洋芋的第一天</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="27" aria-pressed="false">
+              <time datetime="2021-06-12">06.12</time>
+              <span class="footprints-timeline-place">江苏 · 苏州</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">园林</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="28" aria-pressed="false">
+              <time datetime="2021-05-15">05.15</time>
+              <span class="footprints-timeline-place">浙江 · 安吉</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">赶上大雾，瑟瑟发抖</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="29" aria-pressed="false">
+              <time datetime="2021-03-14">03.14</time>
+              <span class="footprints-timeline-place">江苏 · 扬州</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">带我大美丽来吃好吃的</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2020 年">
+          <h3>2020</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="30" aria-pressed="false">
+              <time datetime="2020-08-29">08.29</time>
+              <span class="footprints-timeline-place">浙江 · 横店</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">秦王绕柱</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="31" aria-pressed="false">
+              <time datetime="2020-06-01">06.01</time>
+              <span class="footprints-timeline-place">上海</span>
+              <span class="footprints-timeline-type">短居</span>
+              <span class="footprints-timeline-description">成亿宝盛家苑南区</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="32" aria-pressed="false">
+              <time datetime="2020-05-01">05.01</time>
+              <span class="footprints-timeline-place">河南 · 焦作</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">参加康康的婚礼</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="33" aria-pressed="false">
+              <time datetime="2020-01-19">01.19</time>
+              <span class="footprints-timeline-place">河南 · 巩义</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">丑女婿总要见丈母娘的</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2019 年">
+          <h3>2019</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="34" aria-pressed="false">
+              <time datetime="2019-12-28">12.28</time>
+              <span class="footprints-timeline-place">江苏 · 扬州</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">水包皮，皮包水</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="35" aria-pressed="false">
+              <time datetime="2019-03-17">03.17</time>
+              <span class="footprints-timeline-place">安徽 · 宣城</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">皖南川藏线</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="36" aria-pressed="false">
+              <time datetime="2019-01-15">01.15</time>
+              <span class="footprints-timeline-place">江苏 · 南京</span>
+              <span class="footprints-timeline-type">路过</span>
+              
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2018 年">
+          <h3>2018</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="37" aria-pressed="false">
+              <time datetime="2018-12-30">12.30</time>
+              <span class="footprints-timeline-place">浙江 · 乌镇</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">赶上下大雪，差点冻死我</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="38" aria-pressed="false">
+              <time datetime="2018-12-29">12.29</time>
+              <span class="footprints-timeline-place">杭州</span>
+              <span class="footprints-timeline-type">旅游</span>
+              
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="39" aria-pressed="false">
+              <time datetime="2018-01-14">01.14</time>
+              <span class="footprints-timeline-place">上海</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">迪士尼</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2017 年">
+          <h3>2017</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="40" aria-pressed="false">
+              <time datetime="2017-12-01">12.01</time>
+              <span class="footprints-timeline-place">上海</span>
+              <span class="footprints-timeline-type">短居</span>
+              <span class="footprints-timeline-description">和家欣苑A区</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="41" aria-pressed="false">
+              <time datetime="2017-07-01">07.01</time>
+              <span class="footprints-timeline-place">上海</span>
+              <span class="footprints-timeline-type">工作</span>
+              <span class="footprints-timeline-description">国华大厦、LCM、国正中心、凯迪江</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="42" aria-pressed="false">
+              <time datetime="2017-04-01">04.01</time>
+              <span class="footprints-timeline-place">湖北 · 武汉</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">户部巷，武大，长江大桥……我要从南吃到北</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2016 年">
+          <h3>2016</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="43" aria-pressed="false">
+              <time datetime="2016-11-03">11.03</time>
+              <span class="footprints-timeline-place">河南 · 郏县</span>
+              <span class="footprints-timeline-type">出差</span>
+              <span class="footprints-timeline-description">跟老板混，吃到了有史以来最好吃的豆腐菜</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="44" aria-pressed="false">
+              <time datetime="2016-04-03">04.03</time>
+              <span class="footprints-timeline-place">河南 · 信阳</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">南湾湖</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="45" aria-pressed="false">
+              <time datetime="2016-04-02">04.02</time>
+              <span class="footprints-timeline-place">河南 · 信阳</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">震雷山，感谢欢总款待</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2015 年">
+          <h3>2015</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="46" aria-pressed="false">
+              <time datetime="2015-09-26">09.26</time>
+              <span class="footprints-timeline-place">河南 · 新乡</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">万仙山，举起手来取景地。和大美丽一起的断腿日</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="47" aria-pressed="false">
+              <time datetime="2015-09-25">09.25</time>
+              <span class="footprints-timeline-place">河南 · 新乡</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">大美丽的求学路</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="48" aria-pressed="false">
+              <time datetime="2015-08-15">08.15</time>
+              <span class="footprints-timeline-place">苏州 · 吴江</span>
+              <span class="footprints-timeline-type">实习</span>
+              <span class="footprints-timeline-description">瑞仪光电</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="49" aria-pressed="false">
+              <time datetime="2015-03-01">03.01</time>
+              <span class="footprints-timeline-place">河南 · 漯河</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">沙澧河畔有我躁动的青春</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2014 年">
+          <h3>2014</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="50" aria-pressed="false">
+              <time datetime="2014-10-02">10.02</time>
+              <span class="footprints-timeline-place">青海 · 格尔木</span>
+              <span class="footprints-timeline-type">路过</span>
+              <span class="footprints-timeline-description">在夜色朦胧中换乘，有点冷</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="51" aria-pressed="false">
+              <time datetime="2014-10-02">10.02</time>
+              <span class="footprints-timeline-place">西藏 · 那曲</span>
+              <span class="footprints-timeline-type">路过</span>
+              <span class="footprints-timeline-description">在这里看到了最美的日出</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="52" aria-pressed="false">
+              <time datetime="2014-10-02">10.02</time>
+              <span class="footprints-timeline-place">西藏 · 拉萨</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">和我逗斌的穷游</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="53" aria-pressed="false">
+              <time datetime="2014-06-24">06.24</time>
+              <span class="footprints-timeline-place">江苏 · 吴江</span>
+              <span class="footprints-timeline-type">工作</span>
+              <span class="footprints-timeline-description">开启第一次暑假工</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="54" aria-pressed="false">
+              <time datetime="2014-04-20">04.20</time>
+              <span class="footprints-timeline-place">河南 · 嵩山</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">断腿日</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2013 年">
+          <h3>2013</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="55" aria-pressed="false">
+              <time datetime="2013-10-30">10.30</time>
+              <span class="footprints-timeline-place">河南 · 洛阳</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">大哈家</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2012 年">
+          <h3>2012</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="56" aria-pressed="false">
+              <time datetime="2012-08-31">08.31</time>
+              <span class="footprints-timeline-place">河南 · 郑州</span>
+              <span class="footprints-timeline-type">求学</span>
+              <span class="footprints-timeline-description">想念二楼的鸡排饭</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="57" aria-pressed="false">
+              <time datetime="2012-07-01">07.01</time>
+              <span class="footprints-timeline-place">北京 · 延庆</span>
+              <span class="footprints-timeline-type">工作</span>
+              <span class="footprints-timeline-description">巧了，我在这儿也搬过砖</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2011 年">
+          <h3>2011</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="58" aria-pressed="false">
+              <time datetime="2011-07-20">07.20</time>
+              <span class="footprints-timeline-place">陕西 · 咸阳</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">乾陵无字碑</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="59" aria-pressed="false">
+              <time datetime="2011-07-18">07.18</time>
+              <span class="footprints-timeline-place">陕西 · 西安</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">世园会</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="60" aria-pressed="false">
+              <time datetime="2011-07-16">07.16</time>
+              <span class="footprints-timeline-place">陕西 · 西安</span>
+              <span class="footprints-timeline-type">短居</span>
+              <span class="footprints-timeline-description">麻食好好吃呀</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="2009 年">
+          <h3>2009</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="61" aria-pressed="false">
+              <time datetime="2009-08-01">08.01</time>
+              <span class="footprints-timeline-place">北京</span>
+              <span class="footprints-timeline-type">旅游</span>
+              <span class="footprints-timeline-description">我二叔花钱学个小魔术，我在旁边看懂了</span>
+            </button></li>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="62" aria-pressed="false">
+              <time datetime="2009-06-01">06.01</time>
+              <span class="footprints-timeline-place">唐山 · 曹妃甸</span>
+              <span class="footprints-timeline-type">工作</span>
+              <span class="footprints-timeline-description">我在这儿搬过砖</span>
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        <section class="footprints-year" aria-label="1993 年">
+          <h3>1993</h3>
+          <ol>
+            
+            <li><button type="button" class="footprints-timeline-entry" data-footprint-index="63" aria-pressed="false">
+              <time datetime="1993-10-27">10.27</time>
+              <span class="footprints-timeline-place">河南 · 安阳</span>
+              <span class="footprints-timeline-type">生活</span>
+              
+            </button></li>
+            
+          </ol>
+        </section>
+        
+        
+      </div>
+    </aside>
+  </div>
+  <dialog class="footprints-dialog" data-footprints-dialog aria-labelledby="footprints-dialog-title">
+    <header class="footprints-dialog-heading"><h2 id="footprints-dialog-title">足迹地图</h2><button type="button" data-footprints-close aria-label="关闭地图" title="关闭（Esc）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div class="footprints-dialog-content" data-footprints-expanded></div>
+  </dialog>
   
 
 
