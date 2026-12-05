@@ -16,7 +16,7 @@
   <script>document.documentElement.classList.add('page-loading');window.addEventListener('load',()=>{if(!document.documentElement.dataset.albumLoading)document.documentElement.classList.remove('page-loading')},{once:true});try{let m=localStorage.getItem('giorgio-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m;let p=localStorage.getItem('giorgio-particle')||document.documentElement.dataset.particleDefault;let c=[{"name":"green","label":"绿色","from":"#22a879","to":"#78d6a0"},{"name":"blue","label":"蓝色","from":"#2468d8","to":"#8ab4f8"},{"name":"purple","label":"紫色","from":"#8537ed","to":"#ca88fa"},{"name":"orange","label":"橙色","from":"#f15a14","to":"#ffbd6a"},{"name":"red","label":"红色","from":"#dc2737","to":"#ff8390"},{"name":"cyan","label":"青色","from":"#11a6b5","to":"#8de0e5"},{"name":"yellow","label":"黄色","from":"#d69a17","to":"#f5d77f"}].find(x=>x.name===p);if(c&&/^#[0-9a-f]{6}$/i.test(c.from)&&/^#[0-9a-f]{6}$/i.test(c.to)){document.documentElement.style.setProperty('--header-line-from',c.from);document.documentElement.style.setProperty('--header-line-to',c.to)}}catch(e){}</script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="glow-enabled">
-<div class="page-loader" role="status" aria-label="页面加载中"><span class="page-loader-orbit" aria-hidden="true"><i></i><i></i><i></i></span><span>正在加载页面…</span></div>
+<div class="page-loader" role="status" aria-label="页面加载中"><span class="page-loader-pill"><span class="page-loader-orbit" aria-hidden="true"></span><span>加载中…</span></span></div>
 <span id="reading-progress" class="reading-progress" aria-hidden="true"></span>
 <canvas class="background-dots" aria-hidden="true"></canvas>
 <div class="cursor-glow" aria-hidden="true"></div>
@@ -73,7 +73,7 @@
   <div class="post-list">
     
       <article class="post-row">
-        <time class="post-row-date" datetime="2026-12-05T02:22:50.317Z"><span>12.05</span><small>2026</small></time>
+        <time class="post-row-date" datetime="2026-12-05T03:18:49.057Z"><span>12.05</span><small>2026</small></time>
         <a class="post-row-main" href="/2026-12-04-laravel-for-go/"><span class="row-title">Laravel for Go</span><span class="row-hint">码不能停</span></a>
         <a class="row-arrow" href="/2026-12-04-laravel-for-go/" aria-label="阅读 Laravel for Go">↗</a>
       </article>

@@ -56,16 +56,12 @@
     if (!container || pageSignal.aborted) return;
     const mapElement = container.querySelector('[data-footprints-map]');
     const status = container.querySelector('[data-footprints-status]');
-    const explorer = container.querySelector('[data-footprints-explorer]');
     const timeline = container.querySelector('[data-footprints-timeline]');
     const timelineScroll = container.querySelector('[data-footprints-timeline-scroll]');
     const timelineButtons = Array.from(container.querySelectorAll('[data-footprint-index]'));
     const playButton = container.querySelector('[data-footprints-play]');
     const timelineToggle = container.querySelector('[data-footprints-toggle]');
-    const expandButton = container.querySelector('[data-footprints-expand]');
     const resetButton = container.querySelector('[data-footprints-reset]');
-    const dialog = container.querySelector('[data-footprints-dialog]');
-    const expanded = container.querySelector('[data-footprints-expanded]');
     let config;
     let entries;
     try {
@@ -85,7 +81,6 @@
     let observer;
     let resizeObserver;
     let resizeFrame;
-    let placeholder;
     let groups = [];
     let failed = false;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -110,30 +105,14 @@
         if (!map || pageSignal.aborted) return;
         if (typeof map.resize === 'function') map.resize();
         else window.dispatchEvent(new Event('resize'));
-        map.setStatus({ scrollWheel: Boolean(dialog && dialog.open) });
         if (selected < 0) fitMap();
+        else if (groups.some(group => group.indices.includes(selected))) map.setCenter([entries[selected].longitude, entries[selected].latitude], true);
       });
     };
     const fitMap = () => {
       if (!map || !groups.length || failed) return;
       const inset = timeline && getComputedStyle(timeline).position === 'absolute' ? timeline.offsetWidth + 40 : 48;
       map.setFitView(groups.map(group => group.marker), true, [64, 48, 48, inset], 12);
-    };
-    const restoreExplorer = () => {
-      if (!placeholder) return;
-      placeholder.replaceWith(explorer);
-      placeholder = null;
-      resizeMap();
-      if (!pageSignal.aborted) expandButton.focus({ preventScroll: true });
-    };
-    const openMap = () => {
-      if (!dialog || typeof dialog.showModal !== 'function' || dialog.open || pageSignal.aborted) return;
-      placeholder = document.createElement('div');
-      placeholder.style.height = explorer.offsetHeight + 'px';
-      explorer.before(placeholder);
-      expanded.appendChild(explorer);
-      dialog.showModal();
-      resizeMap();
     };
     const select = (index, scrollTimeline = false) => {
       const entry = entries[index];
@@ -222,17 +201,6 @@
         timelineToggle.title = collapsed ? '展开时间线' : '收起时间线';
       }, { signal: pageSignal });
     }
-    if (expandButton && dialog && explorer && expanded && typeof dialog.showModal === 'function') {
-      expandButton.hidden = false;
-      expandButton.addEventListener('click', openMap, { signal: pageSignal });
-      container.querySelector('[data-footprints-close]').addEventListener('click', () => dialog.close(), { signal: pageSignal });
-      dialog.addEventListener('close', restoreExplorer, { signal: pageSignal });
-      dialog.addEventListener('click', event => {
-        if (event.target !== dialog) return;
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      }, { signal: pageSignal });
-    }
     if (resetButton) resetButton.addEventListener('click', () => {
       pausePlayback();
       selected = -1;
@@ -270,9 +238,6 @@
       cancelAnimationFrame(resizeFrame);
       if (observer) observer.disconnect();
       if (resizeObserver) resizeObserver.disconnect();
-      if (dialog && dialog.open) dialog.close();
-      restoreExplorer();
-      cancelAnimationFrame(resizeFrame);
       if (infoWindow) infoWindow.close();
       if (map) map.destroy();
       map = null;
@@ -291,9 +256,8 @@
     loadMapSdk(config).then(AMap => {
       if (pageSignal.aborted) return;
       try {
-        map = new AMap.Map(mapElement, { viewMode: '2D', resizeEnable: true, zoom: 4, center: [104.195397, 35.86166], scrollWheel: Boolean(dialog && dialog.open) });
-        map.on('click', openMap);
-        infoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -30), closeWhenClickMap: true });
+        map = new AMap.Map(mapElement, { viewMode: '2D', resizeEnable: true, zoom: 4, center: [104.195397, 35.86166], scrollWheel: true });
+        infoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -30), autoMove: false, closeWhenClickMap: true });
         const coordinates = new Map();
         locatedEntries.forEach(({ entry, index }) => {
           const key = entry.longitude + ',' + entry.latitude;
