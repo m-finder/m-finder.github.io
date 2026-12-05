@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "site": "https://flowersink.com",
+      "name": "花墨",
+      "avatar": "https://api.flowersink.com/img/logo.png",
+      "title": "下班之后，我们在逃避什么？",
+      "url": "https://flowersink.com/blog/blog-detail/129/",
+      "summary": "我发现，老婆生孩子的两个同事，开始越来越晚下班了。为什么有些人宁愿在公司多待一会儿，也不愿意早点回家？",
+      "updated": "2026-12-04T07:48:51Z",
+      "feed": "https://flowersink.com/rss.xml",
+      "etag": "\"6b133bde-593f\"",
+      "modified": "Fri, 04 Dec 2026 22:17:02 GMT"
+    },
+    {
       "site": "https://github.com/m-finder/FancyTool/releases",
       "name": "FancyTool",
       "avatar": "https://raw.githubusercontent.com/m-finder/FancyToolApp/main/doc/icon.png",
@@ -10,18 +22,6 @@
       "updated": "2026-12-02T06:20:56Z",
       "feed": "https://github.com/m-finder/FancyTool/releases.atom",
       "etag": "W/\"1da4e7f6d663a2f5d90f3370dacea157\""
-    },
-    {
-      "site": "https://flowersink.com",
-      "name": "花墨",
-      "avatar": "https://api.flowersink.com/img/logo.png",
-      "title": "我喜欢逛的博客，都在这里了",
-      "url": "https://flowersink.com/blog/blog-detail/128/",
-      "summary": "最后，我还是做了一个自己的 RSS 订阅集合，把自己喜欢的博客都收集了起来。",
-      "updated": "2026-11-30T01:37:45Z",
-      "feed": "https://flowersink.com/rss.xml",
-      "etag": "\"6b0e2e1e-5a7a\"",
-      "modified": "Tue, 01 Dec 2026 02:17:02 GMT"
     },
     {
       "site": "https://www.aiixi.cc",
