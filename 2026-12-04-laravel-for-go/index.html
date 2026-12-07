@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-12-06T22:47:51.731Z">2026 年 12 月 07 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>Laravel for Go</h1></header><div class="prose"><h1 id=""><a href="#" class="headerlink" title=""></a></h1><p><img src="/images/laravel-for-go.jpg" alt="Laravel for go" width="587" height="409"></p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-12-07T01:50:04.806Z">2026 年 12 月 07 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>Laravel for Go</h1></header><div class="prose"><h1 id=""><a href="#" class="headerlink" title=""></a></h1><p><img src="/images/laravel-for-go.jpg" alt="Laravel for go" width="587" height="409"></p>
 <p>一觉睡醒，泰勒大佬又整了个大的，一口气发布了 <code>Laravel for Rust</code> 和  <code>Larave for Go</code>。</p>
 <p>那咋办呢？ 大佬不都已经指明方向了吗。</p>
 <p>且容我学习一下。</p>
@@ -88,6 +88,12 @@
 <p>执行完成后，在命令行执行:  <code>laravel dev</code>，不要直接运行 <code>GoLand</code>，会看到空白页，因为前端没有编译， 而 <code>laravel dev</code> 是做了绑定的。</p>
 <p>而且我在运行过程中，出现前端包有冲突，删掉并清除缓存后重新安装才能正常运行。</p>
 <p><img src="/images/laravel-go-result.png" alt="运行成功" width="2448" height="1628"></p>
+<h4 id="修改初体验"><a href="#修改初体验" class="headerlink" title="修改初体验"></a>修改初体验</h4><p>打开路由文件，复制并修改一行:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">route.Get(&quot;/test&quot;, welcome.Test)</span><br></pre></td></tr></table></figure>
+
+<p>再进入 <code>welcome</code> 文件，增加 <code>Test</code> 方法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">func Test(r *web.Request) *web.Response &#123;</span><br><span class="line">	return web.Text(&quot;Hello World&quot;)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
 <p>挖坑中，待完善……</p>
 </div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a></div></article>
 
