@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "site": "https://www.aiixi.cc",
+      "name": "Aiixi Bear 數位後花園",
+      "avatar": "https://www.aiixi.cc/img/blowfish_logo.webp",
+      "title": "悲慘的高雄一日遊，還直擊台鐵電線斷掉",
+      "url": "https://www.aiixi.cc/posts/tra-trash/",
+      "summary": "本來只是要去高雄參加同志大遊行跟駁二動漫祭，結果早上搭的 3005 區間快在永康扯斷電車線，一路流浪到中午才到高雄。",
+      "updated": "2026-12-06T15:00:00Z",
+      "feed": "https://www.aiixi.cc/index.xml",
+      "etag": "\"d101bbd142a7e4544606a62c74fc493d\""
+    },
+    {
       "site": "https://flowersink.com",
       "name": "花墨",
       "avatar": "https://api.flowersink.com/img/logo.png",
@@ -22,17 +33,6 @@
       "updated": "2026-12-02T06:20:56Z",
       "feed": "https://github.com/m-finder/FancyTool/releases.atom",
       "etag": "W/\"1da4e7f6d663a2f5d90f3370dacea157\""
-    },
-    {
-      "site": "https://www.aiixi.cc",
-      "name": "Aiixi Bear 數位後花園",
-      "avatar": "https://www.aiixi.cc/img/blowfish_logo.webp",
-      "title": "在 PDF 裡面玩 Doom、甚至是執行 Linux",
-      "url": "https://www.aiixi.cc/posts/doompdf/",
-      "summary": "DoomPDF 是由開發者 ading2210 打造的開源專案，讓經典的《DOOM》直接在一份 PDF 檔案裡面跑起來。",
-      "updated": "2026-11-28T04:00:00Z",
-      "feed": "https://www.aiixi.cc/index.xml",
-      "etag": "\"b95b93d864e700c89cbb23939da10584\""
     },
     {
       "site": "https://glacier.etuos.cn/",
