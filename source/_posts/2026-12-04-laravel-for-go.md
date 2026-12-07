@@ -48,6 +48,19 @@ laravel new laravel-go --go
 
 ![运行成功](/images/laravel-go-result.png)
 
+#### 修改初体验
+
+打开路由文件，复制并修改一行:
+```
+route.Get("/test", welcome.Test)
+```
+
+再进入 `welcome` 文件，增加 `Test` 方法：
+```
+func Test(r *web.Request) *web.Response {
+	return web.Text("Hello World")
+}
+```
 
 挖坑中，待完善……
 
