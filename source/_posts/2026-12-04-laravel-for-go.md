@@ -85,5 +85,105 @@ func Json(r *web.Request) *web.Response {
 
 请求 `/json/wu`， 可以看到页面变成了 `{"status":"ok","version":"1.0.0","name":"wu"}`
 
+#### 数据查询
+
+`database/seeders/seeders.go` 中已经有了一段测试用的迁移代码：
+
+```go
+package seeders
+
+import (
+	"context"
+
+	laravel "go.laravel.com"
+
+	"app/database/factories"
+	"app/models"
+)
+
+var All = []laravel.Seeder{
+	{Name: "database", Run: database},
+}
+
+func database(ctx context.Context) error {
+	// _, err := factories.User.CreateMany(ctx, 10)
+
+	_, err := factories.User.Create(ctx, func(user *models.User) {
+		user.Name = "Test User"
+		user.Email = "test@example.com"
+	})
+
+	return err
+}
+```
+
+命令行跑一下 `laravel db:seed`，之后刷新数据库管理工具，就可以看到 `users` 表有一条叫 `Test User` 的用户了。
+
+再次新建路由：
+```
+route.Get("/users/{users}", users.Show)
+```
+
+新建控制器，这里叫 `handlers`
+`handlers/users/users.go`:
+
+```
+package users
+
+import (
+	"app/models"
+
+	"go.laravel.com/model"
+	"go.laravel.com/web"
+)
+
+func Show(r *web.Request) *web.Response {
+	users, err := model.Query[models.User]().Get(r)
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return web.JSON(users)
+}
+```
+
+请求`/users/1`，可以看到页面返回了:
+```
+[
+  {
+    "id": 1,
+    "name": "Test User",
+    "email": "test@example.com",
+    "email_verified_at": "2026-12-08T09:08:22.494303Z",
+    "created_at": "2026-12-08T09:08:22.776829Z",
+    "updated_at": "2026-12-08T09:08:22.776829Z"
+  }
+]
+```
+
+但现在返回的是一个数组，要返回一个，还需要继续调整：
+```
+func Show(r *web.Request) *web.Response {
+	user, err := model.Find[models.User](r, r.PathValue("users"))
+	if err != nil {
+		return web.Fail(err)
+	}
+
+	return web.JSON(user)
+}
+```
+
+等待编译，刷新页面，可以看到数组变成了单条对象：
+```
+{
+  "id": 1,
+  "name": "Test User",
+  "email": "test@example.com",
+  "email_verified_at": "2026-12-08T09:08:22.494303Z",
+  "created_at": "2026-12-08T09:08:22.776829Z",
+  "updated_at": "2026-12-08T09:08:22.776829Z"
+}
+```
+
 挖坑中，待完善……
 
