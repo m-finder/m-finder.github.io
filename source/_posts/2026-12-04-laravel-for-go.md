@@ -50,7 +50,7 @@ laravel new laravel-go --go
 
 #### 修改初体验
 
-打开路由文件，复制并修改一行:
+1. 打开路由文件，复制并修改一行:
 ```
 route.Get("/test", welcome.Test)
 ```
@@ -61,6 +61,29 @@ func Test(r *web.Request) *web.Response {
 	return web.Text("Hello World")
 }
 ```
+
+请求 `/test`，可以看到页面内容变成了 `Hello World`;
+
+2. 再新建一个路由：
+```
+route.Get("/json/{name}", welcome.Json)
+```
+添加 `Json` 方法：
+```
+// Res json 结构体
+type Res struct {
+	Status  string `json:"status"`
+	Version string `json:"version"`
+	Name    string `json:"name"`
+}
+
+func Json(r *web.Request) *web.Response {
+	name := r.PathValue("name")
+	return web.JSON(Res{Status: "ok", Version: "1.0.0", Name: name})
+}
+```
+
+请求 `/json/wu`， 可以看到页面变成了 `{"status":"ok","version":"1.0.0","name":"wu"}`
 
 挖坑中，待完善……
 
