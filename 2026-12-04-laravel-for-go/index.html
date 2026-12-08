@@ -88,12 +88,18 @@
 <p>执行完成后，在命令行执行:  <code>laravel dev</code>，不要直接运行 <code>GoLand</code>，会看到空白页，因为前端没有编译， 而 <code>laravel dev</code> 是做了绑定的。</p>
 <p>而且我在运行过程中，出现前端包有冲突，删掉并清除缓存后重新安装才能正常运行。</p>
 <p><img src="/images/laravel-go-result.png" alt="运行成功" width="2448" height="1628"></p>
-<h4 id="修改初体验"><a href="#修改初体验" class="headerlink" title="修改初体验"></a>修改初体验</h4><p>打开路由文件，复制并修改一行:</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">route.Get(&quot;/test&quot;, welcome.Test)</span><br></pre></td></tr></table></figure>
-
+<h4 id="修改初体验"><a href="#修改初体验" class="headerlink" title="修改初体验"></a>修改初体验</h4><ol>
+<li>打开路由文件，复制并修改一行:<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">route.Get(&quot;/test&quot;, welcome.Test)</span><br></pre></td></tr></table></figure></li>
+</ol>
 <p>再进入 <code>welcome</code> 文件，增加 <code>Test</code> 方法：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">func Test(r *web.Request) *web.Response &#123;</span><br><span class="line">	return web.Text(&quot;Hello World&quot;)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
+<p>请求 <code>/test</code>，可以看到页面内容变成了 <code>Hello World</code>;</p>
+<ol start="2">
+<li>再新建一个路由：<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">route.Get(&quot;/json/&#123;name&#125;&quot;, welcome.Json)</span><br></pre></td></tr></table></figure>
+添加 <code>Json</code> 方法：<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">// Res json 结构体</span><br><span class="line">type Res struct &#123;</span><br><span class="line">	Status  string `json:&quot;status&quot;`</span><br><span class="line">	Version string `json:&quot;version&quot;`</span><br><span class="line">	Name    string `json:&quot;name&quot;`</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">func Json(r *web.Request) *web.Response &#123;</span><br><span class="line">	name := r.PathValue(&quot;name&quot;)</span><br><span class="line">	return web.JSON(Res&#123;Status: &quot;ok&quot;, Version: &quot;1.0.0&quot;, Name: name&#125;)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+</ol>
+<p>请求 <code>/json/wu</code>， 可以看到页面变成了 <code>&#123;&quot;status&quot;:&quot;ok&quot;,&quot;version&quot;:&quot;1.0.0&quot;,&quot;name&quot;:&quot;wu&quot;&#125;</code></p>
 <p>挖坑中，待完善……</p>
 </div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a></div></article>
 
