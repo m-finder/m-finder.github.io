@@ -1,5 +1,5 @@
 - class_name: 老友记
-  class_desc: 时光牵一线，难得是旧伴
+  class_desc: 世事随潮散，余温在故交
   link_list:
     - name: Alon
       link: https://alon.wang/
@@ -40,10 +40,6 @@
       link: https://flowersink.com
       avatar: https://api.flowersink.com/img/logo.png
       descr: 好耶！是再花猫猫头ฅ•ω•ฅ
-    - name: 会飞的猪的小屋
-      link: https://blog.flyyingpiggy2020.cn/
-      avatar: https://avatars.githubusercontent.com/u/62139687?v=4
-      descr: 哈喽~欢迎光临
     - name: 时音小站
       link: https://kkkit.cn/
       avatar: https://kkkit.cn/api/obs/logo.png
@@ -71,3 +67,10 @@
       link: https://www.bejson.com/json/format/
       avatar: https://m-finder.alon.wang/images/avatar.jpeg
       descr: JSON 格式化
+- class_name: 曾经在过
+  class_desc: 站点失联，修复请留言
+  link_list:
+    - name: 会飞的猪的小屋
+      link: https://blog.flyyingpiggy2020.cn/
+      avatar: https://avatars.githubusercontent.com/u/62139687?v=4
+      descr: 哈喽~欢迎光临
