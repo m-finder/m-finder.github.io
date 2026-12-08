@@ -55,6 +55,7 @@ laravel new laravel-go --go
 #### 修改初体验
 
 1. 打开路由文件，复制并修改一行:
+
 ```
 route.Get("/test", welcome.Test)
 ```
@@ -69,6 +70,7 @@ func Test(r *web.Request) *web.Response {
 请求 `/test`，可以看到页面内容变成了 `Hello World`;
 
 2. 再新建一个路由：
+
 ```
 route.Get("/json/{name}", welcome.Json)
 ```
