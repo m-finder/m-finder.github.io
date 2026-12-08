@@ -1,6 +1,6 @@
 ---
 title: Laravel for Go
-date: 2026-12-04 098:45:00
+date: 2026-12-04 08:45:00
 tags:
 - 码不能停
 categories:
