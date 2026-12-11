@@ -15,12 +15,6 @@ description: M-finder 博客的隐私政策
 
 如果你主动通过电子邮件联系本站，我会使用你提供的邮箱地址和邮件内容处理、回复你的来信。
 
-## 第三方广告
-
-本站通过 bauval.org 加载第三方广告脚本。加载广告时，你的浏览器会与该域名及广告服务涉及的第三方服务器通信。
-
-你可以通过浏览器设置管理第三方 Cookie 和站点权限。
-
 ## 评论与外部网站
 
 本站使用 giscus 提供评论，评论存储在 GitHub Discussions。加载评论组件或发表评论时，你的浏览器会与 giscus、GitHub 通信；发表评论需要登录 GitHub。相关数据处理请参阅 [giscus 隐私政策](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md)和 [GitHub 隐私声明](https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement)。
