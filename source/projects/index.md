@@ -25,6 +25,16 @@ FancyTool 是一款使用 Swift 原生开发的 macOS 菜单栏工具，资源�
 - {% post_link 2025-08-25-fancy-tool '项目介绍与下载' %}
 - {% post_link 2025-09-12-fancy-tool '更新记录与性能优化' %}
 
+## Giorgio Workbench
+![Workbench]([image.png](https://github.com/m-finder/giorgio-workbench/blob/main/assets/screenshots/markdown-zh.png))
+一个低占用的跨平台工作台软件，包含 TODO、画板、思维导图和 Markdown 编辑器。
+
+文件存储于本地，唯一联网内容为每日一次的版本检查。
+
+从个人工作习惯中提取，不一定适合所有人，但如果感兴趣，可以尝试一下。
+
+[下载 Workbench（GitHub Releases）](https://github.com/m-finder/giorgio-workbench/releases)
+
 ## Giorgio IM
 
 Giorgio IM 是一套 Vue 3 + TypeScript 即时通讯组件及 Laravel 实时通讯方案。
