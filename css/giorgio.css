@@ -124,7 +124,7 @@ img[data-image-state=loading]{background:linear-gradient(110deg,var(--surface-so
 .album-card:focus-visible .gallery-caption-text{transform:none}
 .album-card:focus-visible img{transform:scale(1.04)}
 @media(hover:hover) and (pointer:fine){.album-card:hover .album-caption{opacity:1}.album-card:hover .gallery-caption-text{transform:none}.album-card:hover img{transform:scale(1.04)}}
-@media(min-width:851px){.gallery-page.album-index{max-width:960px}}
+@media(min-width:851px){.gallery-page.album-index{max-width:840px}}
 @media(max-width:550px){.album-grid{grid-template-columns:minmax(0,1fr);gap:16px}.album-title{font-size:1.25rem}.album-caption .gallery-caption-text{padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){.album-card:hover img,.album-card:focus-visible img{transform:none}}
 
