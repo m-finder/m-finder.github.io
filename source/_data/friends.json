@@ -4,13 +4,13 @@
       "site": "https://flowersink.com",
       "name": "花墨",
       "avatar": "https://api.flowersink.com/img/logo.png",
-      "title": "花之好物分享第 5 期：猫咪用品",
-      "url": "https://flowersink.com/blog/blog-detail/136/",
-      "summary": "本次花之好物推荐的是：猫粮、猫砂、以及各种杂项",
-      "updated": "2026-12-17T07:39:59Z",
+      "title": "我写了一款 Typora 主题",
+      "url": "https://flowersink.com/blog/blog-detail/137/",
+      "summary": "我把花墨的 Markdown 样式和自定义组件搬进了 Typora。",
+      "updated": "2026-12-18T08:52:25Z",
       "feed": "https://flowersink.com/rss.xml",
-      "etag": "\"6b24433e-52e4\"",
-      "modified": "Thu, 17 Dec 2026 20:17:02 GMT"
+      "etag": "\"6b2594be-517a\"",
+      "modified": "Fri, 18 Dec 2026 20:17:02 GMT"
     },
     {
       "site": "https://github.com/m-finder/FancyTool/releases",
