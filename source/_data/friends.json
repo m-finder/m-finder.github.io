@@ -1,6 +1,17 @@
 {
   "entries": [
     {
+      "site": "https://github.com/m-finder/FancyTool/releases",
+      "name": "FancyTool",
+      "avatar": "https://raw.githubusercontent.com/m-finder/FancyToolApp/main/doc/icon.png",
+      "title": "FancyTool v1.0.12",
+      "url": "https://github.com/m-finder/FancyTool/releases/tag/v1.0.12",
+      "summary": "中文 新增与改进 文字（Texter）：支持选择本机字体和调整字号，满足 #34 的自定义需求；改进输入焦点处理与弹窗外观。 系统监控（Monitor）：增加历史趋势和容量图表，展示电池与充电状态；优化菜单栏图标比例、单项宽度和图文间距，支持彩色图标。 状态小狗（Runner）：增加随系统状态变化的动画互动；点击立即转圈，改善收尾衔接并缩小菜单栏间距；减少空闲状态下的定时更新频率。 剪贴板（Paster）：支持按内容或来源应用搜索，改…",
+      "updated": "2026-12-19T06:28:54Z",
+      "feed": "https://github.com/m-finder/FancyTool/releases.atom",
+      "etag": "W/\"75252a5236e317be6306eeded8960b36\""
+    },
+    {
       "site": "https://flowersink.com",
       "name": "花墨",
       "avatar": "https://api.flowersink.com/img/logo.png",
@@ -11,17 +22,6 @@
       "feed": "https://flowersink.com/rss.xml",
       "etag": "\"6b2594be-517a\"",
       "modified": "Fri, 18 Dec 2026 20:17:02 GMT"
-    },
-    {
-      "site": "https://github.com/m-finder/FancyTool/releases",
-      "name": "FancyTool",
-      "avatar": "https://raw.githubusercontent.com/m-finder/FancyToolApp/main/doc/icon.png",
-      "title": "FancyTool 1.0.20",
-      "url": "https://github.com/m-finder/FancyTool/releases/tag/v1.0.20",
-      "summary": "更新内容 修复屏幕或系统唤醒后，屏幕圆角仍可能错位的问题。 在唤醒恢复的最后一次检查中重建圆角窗口，确保圆角恢复到正确位置。 What's new Fixed an issue where screen corners could remain misaligned after the display or system wakes from sleep. Recreate corner windows during the fina…",
-      "updated": "2026-12-02T06:20:56Z",
-      "feed": "https://github.com/m-finder/FancyTool/releases.atom",
-      "etag": "W/\"1da4e7f6d663a2f5d90f3370dacea157\""
     },
     {
       "site": "https://glacier.etuos.cn/",
