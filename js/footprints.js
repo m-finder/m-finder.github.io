@@ -143,13 +143,14 @@
       }
       const content = document.createElement('div');
       content.className = 'footprint-info';
-      const heading = document.createElement('strong');
-      heading.textContent = entry.province;
-      content.appendChild(heading);
       [index, ...activeGroup.indices.filter(entryIndex => entryIndex !== index)].forEach(entryIndex => {
         const item = entries[entryIndex];
         const detail = document.createElement('div');
         detail.className = 'footprint-info-entry';
+        const location = document.createElement('strong');
+        location.className = 'footprint-info-location';
+        location.textContent = [item.province, item.city !== item.province ? item.city : '', ...(Array.isArray(item.district) ? item.district : [])].filter(Boolean).join(' · ');
+        detail.appendChild(location);
         if (item.type) {
           const type = document.createElement('span');
           type.className = 'footprint-info-type';
@@ -162,50 +163,18 @@
         meta.dateTime = item.date_start || item.date;
         meta.textContent = item.date;
         detail.appendChild(meta);
-        const location = document.createElement('div');
-        location.className = 'footprint-info-location';
-        const city = document.createElement('strong');
-        city.className = 'footprint-info-city';
-        city.textContent = item.city || item.province;
-        location.appendChild(city);
-        if (Array.isArray(item.district) && item.district.length) {
-          const districts = document.createElement('div');
-          districts.className = 'footprint-info-districts';
-          const label = document.createElement('span');
-          label.className = 'footprint-info-district-label';
-          label.textContent = '区县';
-          districts.appendChild(label);
-          item.district.forEach(name => {
-            if (typeof name !== 'string' || !name.trim()) return;
-            const district = document.createElement('span');
-            district.className = 'footprint-info-district';
-            district.textContent = name;
-            districts.appendChild(district);
-          });
-          if (districts.childElementCount) location.appendChild(districts);
-        }
         if (Array.isArray(item.spots) && item.spots.length) {
           const spots = document.createElement('div');
           spots.className = 'footprint-info-spots';
-          const label = document.createElement('span');
-          label.className = 'footprint-info-spots-label';
-          label.textContent = '地点';
-          spots.appendChild(label);
-          const names = document.createElement('div');
-          names.className = 'footprint-info-spot-list';
           item.spots.forEach(name => {
             if (typeof name !== 'string' || !name.trim()) return;
             const spot = document.createElement('span');
             spot.className = 'footprint-info-spot';
             spot.textContent = name;
-            names.appendChild(spot);
+            spots.appendChild(spot);
           });
-          if (names.childElementCount) {
-            spots.appendChild(names);
-            location.appendChild(spots);
-          }
+          if (spots.childElementCount) detail.appendChild(spots);
         }
-        detail.appendChild(location);
         if (item.description) {
           const description = document.createElement('p');
           description.textContent = item.description;
@@ -329,7 +298,7 @@
       if (pageSignal.aborted) return;
       try {
         map = new AMap.Map(mapElement, { viewMode: '2D', resizeEnable: true, zoom: 4, center: [104.195397, 35.86166], scrollWheel: true });
-        infoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -30), autoMove: false, closeWhenClickMap: true });
+        infoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -30), autoMove: true, closeWhenClickMap: true });
         const coordinates = new Map();
         locatedEntries.forEach(({ entry, index }) => {
           const key = entry.longitude + ',' + entry.latitude;
