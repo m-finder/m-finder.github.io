@@ -144,7 +144,7 @@
       const content = document.createElement('div');
       content.className = 'footprint-info';
       const heading = document.createElement('strong');
-      heading.textContent = entry.place;
+      heading.textContent = entry.province;
       content.appendChild(heading);
       [index, ...activeGroup.indices.filter(entryIndex => entryIndex !== index)].forEach(entryIndex => {
         const item = entries[entryIndex];
@@ -160,8 +160,52 @@
         const meta = document.createElement('time');
         meta.className = 'footprint-info-meta';
         meta.dateTime = item.date_start || item.date;
-        meta.textContent = [item.date, item.city].filter(Boolean).join(' · ');
+        meta.textContent = item.date;
         detail.appendChild(meta);
+        const location = document.createElement('div');
+        location.className = 'footprint-info-location';
+        const city = document.createElement('strong');
+        city.className = 'footprint-info-city';
+        city.textContent = item.city || item.province;
+        location.appendChild(city);
+        if (Array.isArray(item.district) && item.district.length) {
+          const districts = document.createElement('div');
+          districts.className = 'footprint-info-districts';
+          const label = document.createElement('span');
+          label.className = 'footprint-info-district-label';
+          label.textContent = '区县';
+          districts.appendChild(label);
+          item.district.forEach(name => {
+            if (typeof name !== 'string' || !name.trim()) return;
+            const district = document.createElement('span');
+            district.className = 'footprint-info-district';
+            district.textContent = name;
+            districts.appendChild(district);
+          });
+          if (districts.childElementCount) location.appendChild(districts);
+        }
+        if (Array.isArray(item.spots) && item.spots.length) {
+          const spots = document.createElement('div');
+          spots.className = 'footprint-info-spots';
+          const label = document.createElement('span');
+          label.className = 'footprint-info-spots-label';
+          label.textContent = '地点';
+          spots.appendChild(label);
+          const names = document.createElement('div');
+          names.className = 'footprint-info-spot-list';
+          item.spots.forEach(name => {
+            if (typeof name !== 'string' || !name.trim()) return;
+            const spot = document.createElement('span');
+            spot.className = 'footprint-info-spot';
+            spot.textContent = name;
+            names.appendChild(spot);
+          });
+          if (names.childElementCount) {
+            spots.appendChild(names);
+            location.appendChild(spots);
+          }
+        }
+        detail.appendChild(location);
         if (item.description) {
           const description = document.createElement('p');
           description.textContent = item.description;
@@ -169,18 +213,21 @@
         }
         const imageSources = Array.isArray(item.images) ? item.images.filter(src => typeof src === 'string' && src.trim()) : [];
         if (imageSources.length) {
-          detail.dataset.place = item.place || '';
+          detail.dataset.province = item.province || '';
+          detail.dataset.city = item.city || '';
+          detail.dataset.districts = Array.isArray(item.district) ? item.district.join('、') : '';
+          detail.dataset.spots = Array.isArray(item.spots) ? item.spots.join('、') : '';
           const imageList = document.createElement('div');
           imageList.className = 'footprint-info-images';
           imageSources.forEach((src, imageIndex) => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'footprint-info-image';
-            button.setAttribute('aria-label', `查看${item.place || '足迹'}图片 ${imageIndex + 1}`);
+            button.setAttribute('aria-label', `查看${item.city || item.province || '足迹'}图片 ${imageIndex + 1}`);
             button.title = '放大查看';
             const image = document.createElement('img');
             image.src = src;
-            image.alt = `${item.place || '足迹'}图片 ${imageIndex + 1}`;
+            image.alt = `${item.city || item.province || '足迹'}图片 ${imageIndex + 1}`;
             image.loading = 'lazy';
             button.appendChild(image);
             imageList.appendChild(button);
@@ -296,7 +343,7 @@
           const colors = [...new Set(group.indices.map(index => colorForType(entries[index].type)))];
           element.style.setProperty('--footprint-color', colors.length === 1 ? colors[0] : 'conic-gradient(' + colors.map((color, index) => color + ' ' + index * 100 / colors.length + '% ' + (index + 1) * 100 / colors.length + '%').join(', ') + ')');
           element.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-          element.title = group.entry.place + (group.indices.length > 1 ? ' · ' + group.indices.length + ' 次足迹' : '');
+          element.title = group.entry.province + (group.indices.length > 1 ? ' · ' + group.indices.length + ' 次足迹' : '');
           const marker = new AMap.Marker({ map, position: [group.entry.longitude, group.entry.latitude], anchor: 'bottom-center', content: element, zIndex: 10 });
           marker.on('click', () => {
             pausePlayback();

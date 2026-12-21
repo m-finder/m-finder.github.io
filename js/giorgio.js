@@ -1011,7 +1011,8 @@
         const image = button.querySelector('img');
         const collection = detail ? Array.from(detail.querySelectorAll('.footprint-info-image img')) : [image];
         const meta = detail?.querySelector('.footprint-info-meta')?.textContent.trim();
-        const label = [detail?.dataset.place, meta].filter(Boolean).join(' · ');
+        const place = [detail?.dataset.city, detail?.dataset.districts, detail?.dataset.spots].filter(Boolean).join(' · ');
+        const label = [detail?.dataset.province, place, meta].filter(Boolean).join(' · ');
         event.preventDefault();
         openPreview(image, collection, label || '足迹图片');
       }, { signal: pageSignal });
