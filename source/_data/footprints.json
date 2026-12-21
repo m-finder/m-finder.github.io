@@ -7,7 +7,11 @@
       "type": "生活",
       "longitude": 114.704902,
       "latitude": 35.58267,
-      "description": "我是安阳人，但我没去过安阳"
+      "description": "安阳籍选手，至今没能解锁安阳地图",
+      "images": [
+        "/gallery/world/home-door.jpeg",
+        "/gallery/world/rourou.png"
+      ]
     },
     {
       "date": "2009-06-01",
