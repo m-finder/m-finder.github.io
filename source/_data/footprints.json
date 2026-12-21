@@ -960,7 +960,14 @@
       "district": [
         "南慈廉郡"
       ],
-      "spots": [],
+      "spots": [
+        "LAND MARK",
+        "还剑湖",
+        "巴亭广场",
+        "火车街",
+        "教堂",
+        "Big C"
+      ],
       "type": "旅游",
       "longitude": 105.804817,
       "latitude": 21.028511,
@@ -974,7 +981,11 @@
       "district": [
         "下龙湾"
       ],
-      "spots": [],
+      "spots": [
+        "惊讶洞",
+        "天堂岛",
+        "Willy bar"
+      ],
       "type": "旅游",
       "longitude": 107.08,
       "latitude": 20.91,
@@ -989,7 +1000,9 @@
         "越城区",
         "柯桥区"
       ],
-      "spots": [],
+      "spots": [
+        "鲁迅故居"
+      ],
       "type": "旅游",
       "longitude": 120.585501,
       "latitude": 29.992311,
