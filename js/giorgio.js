@@ -705,12 +705,14 @@
   const albums = document.querySelector('.album-grid');
   if (albums) initMasonry(albums, Array.from(albums.querySelectorAll('.album-card')), pageSignal);
 
-  const gallery = document.querySelector('.gallery-content, .article-main article .prose');
+  const gallery = document.querySelector('.gallery-content, .article-main article .prose, .footprints-page');
   const lightbox = document.getElementById('lightbox');
   if (gallery && lightbox) {
     const isGallery = gallery.classList.contains('gallery-content');
-    lightbox.classList.toggle('is-zoomable', isGallery);
-    const images = Array.from(gallery.querySelectorAll('img'));
+    const isFootprints = gallery.classList.contains('footprints-page');
+    const isZoomable = isGallery || isFootprints;
+    lightbox.classList.toggle('is-zoomable', isZoomable);
+    let images = Array.from(gallery.querySelectorAll('img'));
     images.forEach((image, index) => {
       if (!isGallery) return;
       const media = image.closest('picture') || image;
@@ -987,15 +989,40 @@
       lightbox.style.setProperty('--photo-progress', `${(current + 1) / images.length * 100}%`);
       updateInfo(false);
     };
-    gallery.addEventListener('click', event => {
-      const image = event.target.closest('img') || (isGallery && event.target.closest('a')?.querySelector('img'));
-      if (!image) return;
-      event.preventDefault();
-      display(images.indexOf(image));
+    const openPreview = (image, collection, label) => {
+      if (!image || !collection.length) return;
+      const index = collection.indexOf(image);
+      if (index < 0) return;
+      images = collection;
+      current = index;
+      if (label) lightbox.querySelector('.lightbox-label').textContent = label;
+      lightbox.querySelector('.lightbox-prev').hidden = images.length < 2;
+      lightbox.querySelector('.lightbox-next').hidden = images.length < 2;
+      display(index);
       openingOrigin = motionPreference.matches ? null : image.getBoundingClientRect();
       lightbox.classList.toggle('has-photo-motion', !motionPreference.matches);
       lightbox.showModal();
-    }, { signal: pageSignal });
+    };
+    if (isFootprints) {
+      document.addEventListener('click', event => {
+        const button = event.target.closest('.footprint-info-image');
+        if (!button) return;
+        const detail = button.closest('.footprint-info-entry');
+        const image = button.querySelector('img');
+        const collection = detail ? Array.from(detail.querySelectorAll('.footprint-info-image img')) : [image];
+        const meta = detail?.querySelector('.footprint-info-meta')?.textContent.trim();
+        const label = [detail?.dataset.place, meta].filter(Boolean).join(' · ');
+        event.preventDefault();
+        openPreview(image, collection, label || '足迹图片');
+      }, { signal: pageSignal });
+    } else {
+      gallery.addEventListener('click', event => {
+        const image = event.target.closest('img') || (isGallery && event.target.closest('a')?.querySelector('img'));
+        if (!image) return;
+        event.preventDefault();
+        openPreview(image, images);
+      }, { signal: pageSignal });
+    }
     lightbox.querySelector('.lightbox-close').addEventListener('click', closePreview, { signal: pageSignal });
     lightbox.querySelector('.lightbox-prev').addEventListener('click', () => display(current - 1), { signal: pageSignal });
     lightbox.querySelector('.lightbox-next').addEventListener('click', () => display(current + 1), { signal: pageSignal });
@@ -1008,7 +1035,7 @@
       resetPreviewSize();
       if (scale !== 1) updateTransform();
     }, { signal: pageSignal });
-    if (isGallery) lightbox.addEventListener('wheel', event => {
+    if (isZoomable) lightbox.addEventListener('wheel', event => {
       if (event.target.closest('button, .lightbox-info')) return;
       event.preventDefault();
       if (closing) return;
@@ -1023,7 +1050,7 @@
       scale = nextScale;
       updateTransform();
     }, { passive: false, signal: pageSignal });
-    if (isGallery) {
+    if (isZoomable) {
       window.addEventListener('resize', () => {
         if (closing) lightbox.close();
         cancelPhotoAnimation();

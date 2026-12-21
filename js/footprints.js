@@ -167,6 +167,31 @@
           description.textContent = item.description;
           detail.appendChild(description);
         }
+        const imageSources = Array.isArray(item.images) ? item.images.filter(src => typeof src === 'string' && src.trim()) : [];
+        if (imageSources.length) {
+          detail.dataset.place = item.place || '';
+          const imageList = document.createElement('div');
+          imageList.className = 'footprint-info-images';
+          imageSources.forEach((src, imageIndex) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'footprint-info-image';
+            button.setAttribute('aria-label', `查看${item.place || '足迹'}图片 ${imageIndex + 1}`);
+            button.title = '放大查看';
+            const image = document.createElement('img');
+            image.src = src;
+            image.alt = `${item.place || '足迹'}图片 ${imageIndex + 1}`;
+            image.loading = 'lazy';
+            button.appendChild(image);
+            imageList.appendChild(button);
+          });
+          if (imageList.childElementCount) detail.appendChild(imageList);
+        } else {
+          const placeholder = document.createElement('div');
+          placeholder.className = 'footprint-info-empty-image';
+          placeholder.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>暂无图片</span>';
+          detail.appendChild(placeholder);
+        }
         content.appendChild(detail);
       });
       infoWindow.setContent(content);
