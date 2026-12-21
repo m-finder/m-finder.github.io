@@ -206,7 +206,7 @@
               image.addEventListener('error', () => {
                 if (image.getAttribute('src') !== src) image.src = src;
               }, { once: true });
-              image.src = item.image_preview || src;
+              image.src = src;
             }
             button.appendChild(image);
             if (imageIndex === 0 && imageSources.length > 1) {
