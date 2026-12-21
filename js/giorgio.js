@@ -982,8 +982,15 @@
       lightbox.classList.remove('is-error');
       lightbox.classList.add('is-loading');
       status.textContent = '图片加载中…';
-      preview.src = isGallery ? (images[current].closest('a')?.href || images[current].currentSrc || images[current].src) : (images[current].currentSrc || images[current].src);
+      preview.src = isFootprints ? images[current].dataset.original : isGallery ? (images[current].closest('a')?.href || images[current].currentSrc || images[current].src) : (images[current].currentSrc || images[current].src);
       preview.alt = images[current].alt || `相册图片 ${current + 1}`;
+      if (isFootprints) {
+        const pathname = images[current].dataset.original?.split(/[?#]/)[0] || '';
+        const filename = pathname.split('/').pop();
+        if (filename) {
+          try { lightbox.querySelector('.lightbox-label').textContent = decodeURIComponent(filename); } catch (_) { lightbox.querySelector('.lightbox-label').textContent = filename; }
+        }
+      }
       counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
       ambient.style.backgroundImage = isGallery ? `url(${JSON.stringify(images[current].currentSrc || images[current].src)})` : '';
       lightbox.style.setProperty('--photo-progress', `${(current + 1) / images.length * 100}%`);
@@ -1010,11 +1017,8 @@
         const detail = button.closest('.footprint-info-entry');
         const image = button.querySelector('img');
         const collection = detail ? Array.from(detail.querySelectorAll('.footprint-info-image img')) : [image];
-        const meta = detail?.querySelector('.footprint-info-meta')?.textContent.trim();
-        const place = [detail?.dataset.city, detail?.dataset.districts, detail?.dataset.spots].filter(Boolean).join(' · ');
-        const label = [detail?.dataset.province, place, meta].filter(Boolean).join(' · ');
         event.preventDefault();
-        openPreview(image, collection, label || '足迹图片');
+        openPreview(image, collection);
       }, { signal: pageSignal });
     } else {
       gallery.addEventListener('click', event => {

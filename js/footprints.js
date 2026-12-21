@@ -192,13 +192,31 @@
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'footprint-info-image';
-            button.setAttribute('aria-label', `查看${item.city || item.province || '足迹'}图片 ${imageIndex + 1}`);
+            button.hidden = imageIndex > 0;
+            button.setAttribute('aria-label', `查看${item.city || item.province || '足迹'}图片${imageSources.length > 1 ? `，共 ${imageSources.length} 张` : ''}`);
             button.title = '放大查看';
             const image = document.createElement('img');
-            image.src = src;
+            image.dataset.original = src;
             image.alt = `${item.city || item.province || '足迹'}图片 ${imageIndex + 1}`;
-            image.loading = 'lazy';
+            image.decoding = 'async';
+            if (imageIndex === 0) {
+              image.width = 540;
+              image.height = 304;
+              image.loading = 'eager';
+              image.addEventListener('error', () => {
+                if (image.getAttribute('src') !== src) image.src = src;
+              }, { once: true });
+              image.src = item.image_preview || src;
+            }
             button.appendChild(image);
+            if (imageIndex === 0 && imageSources.length > 1) {
+              const count = document.createElement('span');
+              count.className = 'footprint-info-image-count';
+              count.setAttribute('aria-hidden', 'true');
+              count.innerHTML = '<svg viewBox="0 0 24 24"><rect x="7" y="7" width="14" height="14" rx="3"/><path d="M16 3H6a3 3 0 0 0-3 3v10"/></svg>';
+              count.appendChild(document.createTextNode(String(imageSources.length)));
+              button.appendChild(count);
+            }
             imageList.appendChild(button);
           });
           if (imageList.childElementCount) detail.appendChild(imageList);
