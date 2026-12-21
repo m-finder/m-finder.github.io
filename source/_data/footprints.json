@@ -11,7 +11,7 @@
       "type": "生活",
       "longitude": 114.704902,
       "latitude": 35.58267,
-      "description": "安阳籍选手，至今没能点亮安阳市地图",
+      "description": "安阳籍选手，至今没点亮安阳市地图",
       "images": [
         "/gallery/world/home-door.jpeg",
         "/gallery/world/rourou.png"
@@ -922,7 +922,10 @@
       "longitude": 113.649531,
       "latitude": 34.855709,
       "description": "搬进了自己的狗窝，开始新生活",
-      "images": []
+      "images": [
+        "/images/IMG_2881.jpg",
+        "/images/IMG_2884.jpg"
+      ]
     },
     {
       "date": "2025-02-02",
@@ -972,7 +975,13 @@
       "longitude": 105.804817,
       "latitude": 21.028511,
       "description": "好喝的咖啡，好吃的食物",
-      "images": []
+      "images": [
+        "/images/DSCF8085.JPG",
+        "/images/DSCF8098.JPG",
+        "/images/DSCF8128.JPG",
+        "/images/DSCF8130.JPG",
+        "/images/DSCF8269.JPG"
+      ]
     },
     {
       "date": "2026-04-15 - 2026-04-17",
@@ -990,7 +999,15 @@
       "longitude": 107.08,
       "latitude": 20.91,
       "description": "带大美丽勇闯沙滩酒吧",
-      "images": []
+      "images": [
+        "/images/IMG_4593",
+        "/images/IMG_4592",
+        "/images/IMG_4591",
+        "/images/518.JPG",
+        "/images/shrimp.jpg",
+        "/images/willy.jpg",
+        "/images/bus.jpg"
+      ]
     },
     {
       "date": "2026-05-02",
@@ -1021,7 +1038,10 @@
       "longitude": 121.429344,
       "latitude": 29.2882,
       "description": "和大美丽又一次自驾，海鲜面很好吃",
-      "images": []
+      "images": [
+        "/images/IMG_2942.jpg",
+        "/images/IMG_2941.jpg"
+      ]
     },
     {
       "date": "2026-10-02",
@@ -1037,7 +1057,9 @@
       "longitude": 119.866971,
       "latitude": 30.605953,
       "description": "和大美丽又双一次自驾，莫干山",
-      "images": []
+      "images": [
+        "/images/car.jpg"
+      ]
     },
     {
       "date": "2026-11-02 - 2026-11-03",
@@ -1053,7 +1075,9 @@
       "longitude": 115.155742,
       "latitude": 35.944718,
       "description": "参加伟哥婚礼",
-      "images": []
+      "images": [
+        "/images/IMG_3012.jpg"
+      ]
     }
   ]
 }
