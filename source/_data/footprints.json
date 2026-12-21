@@ -993,19 +993,19 @@
       "spots": [
         "惊讶洞",
         "天堂岛",
-        "Willy bar"
+        "Walley bar"
       ],
       "type": "旅游",
       "longitude": 107.08,
       "latitude": 20.91,
       "description": "带大美丽勇闯沙滩酒吧",
       "images": [
-        "/images/IMG_4593",
-        "/images/IMG_4592",
-        "/images/IMG_4591",
+        "/images/IMG_4593.jpg",
+        "/images/IMG_4592.jpg",
+        "/images/IMG_4591.jpg",
         "/images/518.JPG",
         "/images/shrimp.jpg",
-        "/images/willy.jpg",
+        "/images/walley.jpg",
         "/images/bus.jpg"
       ]
     },
