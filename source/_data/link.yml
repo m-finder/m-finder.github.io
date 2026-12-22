@@ -44,6 +44,10 @@
       link: https://kkkit.cn/
       avatar: https://kkkit.cn/api/obs/logo.png
       descr: 时音小站，一个充满创意与活力的博客天地。
+    - name: 会飞的猪的小屋
+      link: https://blog.flyyingpiggy2020.cn/
+      avatar: https://avatars.githubusercontent.com/u/62139687?v=4
+      descr: 哈喽~欢迎光临
 - class_name: 实用工具
   class_desc: 工具在手，烦恼全走
   link_list:
@@ -67,10 +71,7 @@
       link: https://www.bejson.com/json/format/
       avatar: https://m-finder.alon.wang/images/avatar.jpeg
       descr: JSON 格式化
-- class_name: 曾经在过
-  class_desc: 站点失联，修复请留言
-  link_list:
-    - name: 会飞的猪的小屋
-      link: https://blog.flyyingpiggy2020.cn/
-      avatar: https://avatars.githubusercontent.com/u/62139687?v=4
-      descr: 哈喽~欢迎光临
+# - class_name: 曾经在过
+#   class_desc: 站点失联，修复请留言
+#   link_list:
+
