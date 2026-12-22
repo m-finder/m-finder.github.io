@@ -995,6 +995,19 @@
       ambient.style.backgroundImage = isGallery ? `url(${JSON.stringify(images[current].currentSrc || images[current].src)})` : '';
       lightbox.style.setProperty('--photo-progress', `${(current + 1) / images.length * 100}%`);
       updateInfo(false);
+      if (isFootprints) {
+        if (preview.complete && preview.naturalWidth) {
+          lightbox.classList.remove('is-loading');
+          status.textContent = '';
+        }
+        if (images.length > 1) [1, -1].forEach(offset => {
+          const image = images[(current + offset + images.length) % images.length];
+          if (image.getAttribute('src')) return;
+          image.loading = 'eager';
+          image.fetchPriority = 'low';
+          image.src = image.dataset.original;
+        });
+      }
     };
     const openPreview = (image, collection, label) => {
       if (!image || !collection.length) return;
