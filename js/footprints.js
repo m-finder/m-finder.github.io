@@ -60,6 +60,8 @@
     const timelineScroll = container.querySelector('[data-footprints-timeline-scroll]');
     const timelineButtons = Array.from(container.querySelectorAll('[data-footprint-index]'));
     const playButton = container.querySelector('[data-footprints-play]');
+    const previousButton = container.querySelector('[data-footprints-previous]');
+    const nextButton = container.querySelector('[data-footprints-next]');
     const timelineToggle = container.querySelector('[data-footprints-toggle]');
     const resetButton = container.querySelector('[data-footprints-reset]');
     let config;
@@ -249,6 +251,20 @@
         playButton.title = '暂停播放';
         playbackTimer = setInterval(() => select((selected + 1) % entries.length, true), 5000);
       }, { signal: pageSignal });
+    }
+    const stepSelected = delta => {
+      if (!entries.length) return;
+      pausePlayback();
+      const current = selected < 0 ? (delta > 0 ? -1 : 0) : selected;
+      select((current + delta + entries.length) % entries.length, true);
+    };
+    if (previousButton && entries.length) {
+      previousButton.hidden = false;
+      previousButton.addEventListener('click', () => stepSelected(-1), { signal: pageSignal });
+    }
+    if (nextButton && entries.length) {
+      nextButton.hidden = false;
+      nextButton.addEventListener('click', () => stepSelected(1), { signal: pageSignal });
     }
     if (timelineToggle && timeline && timelineScroll) {
       timelineToggle.hidden = false;
