@@ -781,6 +781,7 @@
     const infoToggle = lightbox.querySelector('.lightbox-info-toggle');
     const counter = lightbox.querySelector('.lightbox-counter');
     const ambient = lightbox.querySelector('.lightbox-ambient');
+    const thumbnails = lightbox.querySelector('.lightbox-thumbnails');
     let openingOrigin = null;
     let photoAnimation = null;
     let closing = false;
@@ -966,11 +967,28 @@
       status.textContent = '图片加载失败';
       openingOrigin = null;
     }, { signal: pageSignal });
+    const scrollToActiveThumbnail = (behavior = motionPreference.matches ? 'auto' : 'smooth') => {
+      if (!lightbox.open || thumbnails.hidden) return;
+      const active = thumbnails.querySelector('.lightbox-thumbnail.is-active');
+      if (!active) return;
+      const bounds = active.getBoundingClientRect();
+      const listBounds = thumbnails.getBoundingClientRect();
+      const left = thumbnails.scrollLeft + bounds.left - listBounds.left - (thumbnails.clientWidth - bounds.width) / 2;
+      thumbnails.scrollTo({ left, behavior });
+    };
     const display = index => {
       if (closing) return;
       openingOrigin = null;
       cancelPhotoAnimation();
       current = (index + images.length) % images.length;
+      if (isGallery || isFootprints) {
+        Array.from(thumbnails.children).forEach((button, buttonIndex) => {
+          const active = buttonIndex === current;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-current', active ? 'true' : 'false');
+        });
+        scrollToActiveThumbnail();
+      }
       previewVersion++;
       stopDragging();
       lightbox.classList.remove('is-zoomed');
@@ -1015,6 +1033,25 @@
       if (index < 0) return;
       images = collection;
       current = index;
+      const hasThumbnails = isGallery || isFootprints;
+      thumbnails.hidden = !hasThumbnails || images.length < 2;
+      if (hasThumbnails) {
+        thumbnails.replaceChildren(...images.map((item, itemIndex) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'lightbox-thumbnail';
+          const title = item.title || item.alt || item.closest('a')?.title;
+          button.setAttribute('aria-label', `查看图片 ${itemIndex + 1}${title ? `：${title}` : ''}`);
+          const thumbnail = document.createElement('img');
+          thumbnail.src = isFootprints ? (item.dataset.original || item.currentSrc || item.src) : (item.closest('a')?.href || item.currentSrc || item.src);
+          thumbnail.alt = '';
+          thumbnail.loading = 'lazy';
+          thumbnail.decoding = 'async';
+          button.appendChild(thumbnail);
+          button.addEventListener('click', () => display(itemIndex), { signal: pageSignal });
+          return button;
+        }));
+      }
       if (label) lightbox.querySelector('.lightbox-label').textContent = label;
       lightbox.querySelector('.lightbox-prev').hidden = images.length < 2;
       lightbox.querySelector('.lightbox-next').hidden = images.length < 2;
@@ -1022,6 +1059,7 @@
       openingOrigin = motionPreference.matches ? null : image.getBoundingClientRect();
       lightbox.classList.toggle('has-photo-motion', !motionPreference.matches);
       lightbox.showModal();
+      scrollToActiveThumbnail('auto');
     };
     if (isFootprints) {
       document.addEventListener('click', event => {
