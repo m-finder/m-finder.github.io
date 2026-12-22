@@ -200,7 +200,11 @@
       "longitude": 91.66742,
       "latitude": 32.250636,
       "description": "在这里看到了极美的日出",
-      "images": []
+      "images": [
+        "/images/秋水长天.jpg",
+        "/images/cloud.jpg",
+        "/images/mou.jpg"
+      ]
     },
     {
       "date": "2014-10-02 - 2014-10-06",
@@ -220,7 +224,9 @@
       "description": "布宫下的胖哥哥，唱的民谣真好听",
       "images": [
         "/images/IMG_1504.JPG",
-        "/images/IMG_1505.JPG"
+        "/images/IMG_1505.JPG",
+        "/images/布宫夜景1.jpg",
+        "/images/布宫夜景2.jpg",
       ]
     },
     {
@@ -269,7 +275,9 @@
       "longitude": 120.647021,
       "latitude": 31.148896,
       "description": "再一次的瑞仪光电",
-      "images": []
+      "images": [
+        "/images/西瓜.jpg"
+      ]
     },
     {
       "date": "2015-09-25",
@@ -353,7 +361,13 @@
       "longitude": 114.299428,
       "latitude": 30.547851,
       "description": "和大美丽的吃货觉醒之旅",
-      "images": []
+      "images": [
+        "/images/排骨.jpg",
+        "/images/还是排骨.jpg",
+        "/images/烧卖.jpg",
+        "/images/臭豆腐.jpg",
+        "/images/猪蹄.jpg"
+      ]
     },
     {
       "date": "2017-07-01 - 2018-05-19",
