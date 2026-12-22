@@ -14,7 +14,9 @@
       "description": "安阳籍选手，至今没点亮安阳市地图",
       "images": [
         "/gallery/world/home-door.jpeg",
-        "/gallery/world/rourou.png"
+        "/gallery/world/rourou.png",
+        "/images/IMG_20250129_0003.jpg",
+        "/images/IMG_1192.jpg"
       ]
     },
     {
@@ -900,7 +902,9 @@
       "latitude": 36.079075,
       "description": "海肠捞饭太绝了",
       "images": [
-        "/images/qd-beer.JPG"
+        "/images/qd-beer.JPG",
+        "/images/6a8c61111gad3973718a687b11951878.jpg",
+        "/images/799a3d967ob88d2041180f15dfbeb3cb.JPG"
       ]
     },
     {
@@ -930,7 +934,9 @@
       "longitude": 121.675761,
       "latitude": 38.873143,
       "description": "海水清澈，广场辽阔，下次还去",
-      "images": []
+      "images": [
+        "/images/89d760aact6d19eb82096974f2a0acd6.JPG"
+      ]
     },
     {
       "date": "2024-10-01",
@@ -946,7 +952,11 @@
       "description": "搬进了自己的狗窝，开始新生活",
       "images": [
         "/images/IMG_2881.jpg",
-        "/images/IMG_2884.jpg"
+        "/images/IMG_2884.jpg",
+        "/images/IMG_0509.jpg",
+        "/images/IMG_0932.jpg",
+        "/images/IMG_0322.jpg",
+        "/images/IMG_1376.jpg"
       ]
     },
     {
@@ -962,7 +972,12 @@
       "longitude": 113.636411,
       "latitude": 36.240066,
       "description": "和嘟宝爸妈一起出游",
-      "images": []
+      "images": [
+        "/images/38d2e233884602a6fca82f22751c2dd2.jpg",
+        "/images/5252a2763b4000d27c1a73d0f52c615f.jpg",
+        "/images/IMG_0732.jpg",
+        "/images/IMG_0736.jpg"
+      ]
     },
     {
       "date": "2025-07-28",
@@ -976,7 +991,12 @@
       "longitude": 121.670591,
       "latitude": 29.753893,
       "description": "大美丽也上班咯，可惜我暂时过不去",
-      "images": []
+      "images": [
+        "/images/IMG_1521.jpg",
+        "/images/IMG_1527.jpg",
+        "/images/IMG_1530.jpg",
+        "/images/IMG_1531.jpg",
+      ]
     },
     {
       "date": "2026-04-13 - 2026-04-15",
