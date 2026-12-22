@@ -232,7 +232,7 @@
       });
       infoWindow.setContent(content);
       map.setZoomAndCenter(12, [entry.longitude, entry.latitude]);
-      map.panBy(0, -90);
+      map.panBy(0, 90);
       infoWindow.open(map, [entry.longitude, entry.latitude]);
     };
     timelineButtons.forEach(button => button.addEventListener('click', () => {
