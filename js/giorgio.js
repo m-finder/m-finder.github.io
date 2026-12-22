@@ -712,6 +712,7 @@
     const isFootprints = gallery.classList.contains('footprints-page');
     const isZoomable = isGallery || isFootprints;
     lightbox.classList.toggle('is-zoomable', isZoomable);
+    lightbox.classList.toggle('is-gallery', isGallery);
     let images = Array.from(gallery.querySelectorAll('img'));
     images.forEach((image, index) => {
       if (!isGallery) return;
