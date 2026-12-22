@@ -218,7 +218,10 @@
       "longitude": 91.178064,
       "latitude": 29.654011,
       "description": "布宫下的胖哥哥，唱的民谣真好听",
-      "images": []
+      "images": [
+        "/images/IMG_1504.JPG",
+        "/images/IMG_1505.JPG"
+      ]
     },
     {
       "date": "2014-12-27",
@@ -697,7 +700,10 @@
       "longitude": 114.002787,
       "latitude": 34.799468,
       "description": "电影小镇、只有河南，和大美丽的第一次自驾",
-      "images": []
+      "images": [
+        "/images/IMG_5485.JPG",
+        "/images/IMG_5517.JPG"
+      ]
     },
     {
       "date": "2023-04-08",
@@ -879,7 +885,9 @@
       "longitude": 120.34711,
       "latitude": 36.079075,
       "description": "海肠捞饭太绝了",
-      "images": []
+      "images": [
+        "/images/qd-beer.JPG"
+      ]
     },
     {
       "date": "2024-07-01",
@@ -1069,7 +1077,7 @@
         "清丰县"
       ],
       "spots": [
-        
+        "高堡乡"
       ],
       "type": "路过",
       "longitude": 115.155742,
