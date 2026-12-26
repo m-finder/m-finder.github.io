@@ -16,7 +16,8 @@
         "/gallery/world/home-door.jpeg",
         "/gallery/world/rourou.png",
         "/images/IMG_20250129_0003.jpg",
-        "/images/IMG_1192.jpg"
+        "/images/IMG_1192.jpg",
+        "/images/home.webp"
       ]
     },
     {
@@ -63,7 +64,12 @@
       "longitude": 108.938418,
       "latitude": 34.344622,
       "description": "高二暑假，在我三姑家短居，接受教育，调整学习态度",
-      "images": []
+      "images": [
+        "/images/西安1.webp",
+        "/images/西安2.webp",
+        "/images/西安3.webp",
+        "/images/西安4.webp"
+      ]
     },
     {
       "date": "2011-07-18",
@@ -79,7 +85,9 @@
       "longitude": 109.070385,
       "latitude": 34.321203,
       "description": "多年后发现跟大美丽在同一位置打过卡",
-      "images": []
+      "images": [
+        "/images/西安6.webp"
+      ]
     },
     {
       "date": "2011-07-20",
@@ -141,7 +149,9 @@
       "longitude": 112.477057,
       "latitude": 34.554249,
       "description": "和伟哥一起去了大哈家，夜爬龙门",
-      "images": []
+      "images": [
+        "/images/洛阳1.webp"
+      ]
     },
     {
       "date": "2014-04-20",
@@ -158,7 +168,11 @@
       "longitude": 112.952747,
       "latitude": 34.514246,
       "description": "嵩山峻极峰，和大哈、伟哥一起的断腿日",
-      "images": []
+      "images": [
+        "/images/嵩山.webp",
+        "/images/嵩山2.webp",
+        "/images/嵩山3.jfif",
+      ]
     },
     {
       "date": "2014-06-24 - 2014-08-30",
@@ -174,7 +188,9 @@
       "longitude": 120.647021,
       "latitude": 31.148896,
       "description": "暑假工初体验",
-      "images": []
+      "images": [
+        "/images/苏州.webp"
+      ]
     },
     {
       "date": "2014-10-01",
@@ -188,7 +204,11 @@
       "longitude": 94.907133,
       "latitude": 36.382103,
       "description": "和逗斌去拉萨的路上，48小时硬座，半夜在这儿换乘，有点冷",
-      "images": []
+      "images": [
+        "/images/格尔木.jfif",
+        "/images/格尔木2.webp",
+        "/images/格尔木3.webp"
+      ]
     },
     {
       "date": "2014-10-02",
@@ -203,6 +223,7 @@
       "latitude": 32.250636,
       "description": "在这里看到了极美的日出",
       "images": [
+        "/images/那曲.webp",
         "/images/秋水长天.jpg",
         "/images/cloud.jpg",
         "/images/mou.jpg"
@@ -228,7 +249,10 @@
         "/images/IMG_1504.JPG",
         "/images/IMG_1505.JPG",
         "/images/布宫夜景1.jpg",
-        "/images/布宫夜景2.jpg"
+        "/images/布宫夜景2.jpg",
+        "/images/拉萨1.webp",
+        "/images/拉萨2.webp",
+        "/images/拉萨3.jfif",
       ]
     },
     {
@@ -278,7 +302,8 @@
       "latitude": 31.148896,
       "description": "再一次的瑞仪光电",
       "images": [
-        "/images/西瓜.jpg"
+        "/images/西瓜.jpg",
+        "/images/吴江.webp"
       ]
     },
     {
@@ -295,7 +320,9 @@
       "longitude": 113.933763,
       "latitude": 35.289154,
       "description": "大美丽的求学路+1",
-      "images": []
+      "images": [
+        "/images/新乡.webp"
+      ]
     },
     {
       "date": "2015-09-26",
@@ -311,7 +338,10 @@
       "longitude": 113.630405,
       "latitude": 35.736201,
       "description": "举起手来取景地，和大美丽再一次的断腿日",
-      "images": []
+      "images": [
+         "/images/万仙山.webp",
+         "/images/万仙山2.webp"
+      ]
     },
     {
       "date": "2016-04-02 - 2016-04-03",
@@ -329,7 +359,10 @@
       "longitude": 114.145884,
       "latitude": 32.071382,
       "description": "感谢欢总和晴晴的热情款待",
-      "images": []
+      "images": [
+        "/images/震雷山.webp",
+        "/images/南湾湖.webp"
+      ]
     },
     {
       "date": "2016-11-03 - 2016-11-05",
@@ -368,7 +401,12 @@
         "/images/还是排骨.jpg",
         "/images/烧卖.jpg",
         "/images/臭豆腐.jpg",
-        "/images/猪蹄.jpg"
+        "/images/猪蹄.jpg",
+        "/images/武大.webp",
+        "/images/武大2.webp",
+        "/images/武大3.webp",
+        "/images/武大4.webp",
+        "/images/武汉.webp",
       ]
     },
     {
@@ -385,7 +423,12 @@
       "longitude": 121.514241,
       "latitude": 31.238538,
       "description": "永华大厦",
-      "images": []
+      "images": [
+        "/images/上海1.webp",
+        "/images/上海2.webp",
+        "/images/上海3.webp",
+        "/images/上海4.webp"
+      ]
     },
     {
       "date": "2017-12-01 - 2021-10-01",
@@ -401,7 +444,11 @@
       "longitude": 121.419079,
       "latitude": 31.36169,
       "description": "和家欣苑A区，经历了中介跑路，疫情隔离",
-      "images": []
+      "images": [
+         "/images/和家欣苑.webp",
+         "/images/和家欣苑2.webp",
+         "/images/和家欣苑3.webp"
+      ]
     },
     {
       "date": "2018-01-14",
@@ -417,7 +464,10 @@
       "longitude": 121.660317,
       "latitude": 31.144039,
       "description": "和大美丽第一次畅游迪士尼",
-      "images": []
+      "images": [
+        "/images/迪士尼1.webp",
+        "/images/迪士尼2.webp"
+      ]
     },
     {
       "date": "2018-05-19",
@@ -433,7 +483,11 @@
       "longitude": 121.554822,
       "latitude": 31.242404,
       "description": "LCM智慧旭辉",
-      "images": []
+      "images": [
+        "/images/上海5.webp",
+        "/images/上海6.webp",
+        "/images/上海7.webp"
+      ]
     },
     {
       "date": "2018-12-29",
@@ -450,7 +504,12 @@
       "longitude": 120.138643,
       "latitude": 30.264558,
       "description": "和大美丽环西湖断腿，结束在银泰享受美食",
-      "images": []
+      "images": [
+        "/images/杭州1.webp",
+        "/images/杭州3.webp",
+        "/images/杭州4.webp",
+        "/images/杭州5.webp",
+      ]
     },
     {
       "date": "2018-12-30 - 2018-12-31",
@@ -466,7 +525,11 @@
       "longitude": 120.482005,
       "latitude": 30.750069,
       "description": "雪中乌镇",
-      "images": []
+      "images": [
+        "/images/乌镇.webp",
+        "/images/乌镇2.webp",
+        "/images/乌镇3.webp"
+      ]
     },
     {
       "date": "2019-01-15",
@@ -534,7 +597,10 @@
       "longitude": 112.981553,
       "latitude": 34.759745,
       "description": "丑女婿总要见丈母娘的",
-      "images": []
+      "images": [
+        "/images/巩义.webp",
+        "/images/巩义2.webp"
+      ]
     },
     {
       "date": "2020-05-01",
@@ -564,7 +630,9 @@
       "longitude": 121.50536,
       "latitude": 31.308547,
       "description": "国正中心",
-      "images": []
+      "images": [
+        "/images/国政中心.webp"
+      ]
     },
     {
       "date": "2020-08-29 - 2020-08-30",
@@ -597,7 +665,12 @@
       "longitude": 119.351069,
       "latitude": 32.389402,
       "description": "带我大美丽来吃好吃的",
-      "images": []
+      "images": [
+        "/images/扬州1.webp",
+        "/images/扬州2.webp",
+        "/images/扬州3.webp",
+        "/images/扬州4.webp"
+      ]
     },
     {
       "date": "2021-05-15",
@@ -625,7 +698,9 @@
       "longitude": 120.629116,
       "latitude": 31.32117,
       "description": "苏州园林",
-      "images": []
+      "images": [
+        "/images/拙政园.webp"
+      ]
     },
     {
       "date": "2021-07-15",
@@ -657,7 +732,11 @@
       "longitude": 121.414842,
       "latitude": 31.354304,
       "description": "成亿宝盛家苑南区，短居 3 年，在此觉醒 INTJ",
-      "images": []
+      "images": [
+         "/images/成亿宝盛1.webp",
+         "/images/成亿宝盛2.webp",
+         "/images/宝山万达.webp"
+      ]
     },
     {
       "date": "2021-10-04",
@@ -671,7 +750,15 @@
       "longitude": 107.03619,
       "latitude": 27.707768,
       "description": "大美丽的求学路+1，爱上蛋包洋芋和羊肉粉的第一天，折耳根也不难吃嘛",
-      "images": []
+      "images": [
+        "images/林达1.webp",
+        "images/林达2.webp",
+        "images/林达阳光城.webp",
+        "images/遵义.webp",
+        "images/遵义2.webp",
+        "images/遵义3.webp",
+        "images/新舟机场.webp"
+      ]
     },
     {
       "date": "2021-10-05",
@@ -717,6 +804,7 @@
       "latitude": 34.799468,
       "description": "电影小镇、只有河南，和大美丽的第一次自驾",
       "images": [
+        "/images/电影小镇.webp",
         "/images/IMG_5485.JPG",
         "/images/IMG_5517.JPG"
       ]
@@ -749,7 +837,12 @@
       "longitude": 121.660317,
       "latitude": 31.144039,
       "description": "和大美丽第二次畅游迪士尼",
-      "images": []
+      "images": [
+         "/images/迪士尼3.webp",
+         "/images/迪士尼4.webp",
+         "/images/迪士尼5.webp",
+         "/images/迪士尼6.webp"
+      ]
     },
     {
       "date": "2023-09-29",
@@ -765,7 +858,10 @@
       "longitude": 107.035337,
       "latitude": 27.720901,
       "description": "我喜欢的天鹅湖",
-      "images": []
+      "images": [
+        "images/天鹅湖.webp",
+        "images/天鹅湖2.webp"
+      ]
     },
     {
       "date": "2023-10-01",
@@ -779,7 +875,10 @@
       "longitude": 106.578757,
       "latitude": 29.562117,
       "description": "这个国庆期间，跟大美丽走了十多万步",
-      "images": []
+      "images": [
+        "images/重庆1.webp",
+        "images/重庆2.webp"
+      ]
     },
     {
       "date": "2023-10-02",
@@ -795,7 +894,9 @@
       "longitude": 106.790083,
       "latitude": 28.398705,
       "description": "夜郎镇，令狐家，嬢嬢做饭无敌好吃",
-      "images": []
+      "images": [
+        "images/桐梓1.webp"
+      ]
     },
     {
       "date": "2024-01-01",
@@ -809,7 +910,9 @@
       "longitude": 107.038277,
       "latitude": 27.707237,
       "description": "住了挺久，深度体验数字游民的快乐",
-      "images": []
+      "images": [
+        "/images/新浦湿地公园.webp"
+      ]
     },
     {
       "date": "2024-02-13",
@@ -857,7 +960,11 @@
       "longitude": 109.167461,
       "latitude": 25.906482,
       "description": "肇兴侗寨，还得是淡季舒心",
-      "images": []
+      "images": [
+        "/images/肇兴1.webp",
+        "/images/肇兴2.webp",
+        "/images/肇兴3.webp"
+      ]
     },
     {
       "date": "2024-03-24",
@@ -873,7 +980,9 @@
       "longitude": 107.632026,
       "latitude": 27.896287,
       "description": "茶海",
-      "images": []
+      "images": [
+        "/images/茶海.webp"
+      ]
     },
     {
       "date": "2024-06-22",
@@ -896,7 +1005,10 @@
       "district": [
         "市北区"
       ],
-      "spots": [],
+      "spots": [
+        "啤酒博物馆",
+        "第二浴场"
+      ],
       "type": "旅游",
       "longitude": 120.34711,
       "latitude": 36.079075,
@@ -929,12 +1041,17 @@
         "中山区",
         "沙河口区"
       ],
-      "spots": [],
+      "spots": [
+        "老虎滩",
+        "东港",
+        "星海广场"
+      ],
       "type": "旅游",
       "longitude": 121.675761,
       "latitude": 38.873143,
       "description": "海水清澈，广场辽阔，下次还去",
       "images": [
+        "/images/大连.webp",
         "/images/89d760aact6d19eb82096974f2a0acd6.JPG"
       ]
     },
