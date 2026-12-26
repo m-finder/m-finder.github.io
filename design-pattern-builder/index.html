@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-03-21T06:35:06.000Z">2021 年 03 月 21 日</time><span>·</span><span><a href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><h1>php 和设计模式 - 生成器模式</h1></header><div class="prose"><p>生成器模式也叫建造者模式，主要用于将一个复杂对象的构造与它的表示分离。该模式允许你使用相同的代码生成不同类型和形式的对象。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-03-21T06:35:06.000Z">2021 年 03 月 21 日</time><span>·</span><span><a href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span><span>·</span><span>约 1 分钟阅读</span></div><h1>php 和设计模式 - 生成器模式</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>生成器模式也叫建造者模式，主要用于将一个复杂对象的构造与它的表示分离。该模式允许你使用相同的代码生成不同类型和形式的对象。</p>
 <p>什么是复杂对象呢？举个🌰，人类，都有个脑袋，有个身体，又有两条胳膊腿儿，那么，我们就可以把人看作是一个复杂对象。</p>
 <p>那么，对于生成器模式来说，我们要把人类对象的创建与它的实例表示进行分离。</p>
 <pre><code class="php">class Human
@@ -148,7 +148,7 @@ $director = new Director();
 $human = $director-&gt;builder(new HumanBuilder());
 </code></pre>
 <p>好了，生成器模式到此结束。</p>
-</div><div class="article-tags"><a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/"># 设计模式</a></div></article>
+</div><div class="article-tags"><a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/"># 设计模式</a></div><nav class="article-nav" aria-label="文章导航"><a href="/design-pattern-adapter/" rel="prev"><span>上一篇</span><strong>php 和设计模式 - 适配器例模式</strong></a><a href="/design-pattern-prototype/" rel="next"><span>下一篇</span><strong>php 和设计模式 - 原型模式</strong></a></nav></article>
 
 
 

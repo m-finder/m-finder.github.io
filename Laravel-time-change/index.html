@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-05-08T08:37:28.000Z">2018 年 05 月 08 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>Laravel转换时间为xx分钟前</h1></header><div class="prose"><p><img src="/images/time.png" alt="示意图" width="755" height="363"></p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-05-08T08:37:28.000Z">2018 年 05 月 08 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 1 分钟阅读</span></div><h1>Laravel转换时间为xx分钟前</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p><img src="/images/time.png" alt="示意图" width="755" height="363"></p>
 <span id="more"></span>
 
 <p>比如说有这样一个需求：一篇文章的发表时间：</p>
@@ -83,7 +83,7 @@
 
 <h4 id="Model中调用"><a href="#Model中调用" class="headerlink" title="Model中调用"></a>Model中调用</h4><p>如果你想在某个类型的数据中人性化显示时间，那么就在该Model中添加以下代码：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">public function getCreatedAtAttribute($date)&#123;</span><br><span class="line">    // 默认100天前输出完整时间，否则输出人性化的时间</span><br><span class="line">    if (Carbon::now() &gt; Carbon::parse($date)-&gt;addDays(100)) &#123;</span><br><span class="line">        return Carbon::parse($date);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    return Carbon::parse($date)-&gt;diffForHumans();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a></div></article>
+</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/money-to-house/" rel="prev"><span>上一篇</span><strong>做个记录</strong></a><a href="/my-hobbies/" rel="next"><span>下一篇</span><strong>为爱好充值</strong></a></nav></article>
 
 
 

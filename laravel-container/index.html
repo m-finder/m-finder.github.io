@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-03-15T15:00:00.000Z">2019 年 03 月 15 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>Laravel 服务容器</h1></header><div class="prose"><p>在 Laravel 生命周期中，我们了解到框架运行过程中，会通过创建应用实例来完成很多事情，这个应用实例，也就是我们今天的主角，服务容器。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-03-15T15:00:00.000Z">2019 年 03 月 15 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 5 分钟阅读</span></div><h1>Laravel 服务容器</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>在 Laravel 生命周期中，我们了解到框架运行过程中，会通过创建应用实例来完成很多事情，这个应用实例，也就是我们今天的主角，服务容器。</p>
 <p>Laravel 的服务容器，是用于管理类的依赖和执行依赖注入的工具。</p>
 <p><img src="/images/laravel.jpg" width="1374" height="495"></p>
 <span id="more"></span>
@@ -120,7 +120,7 @@
 
 <h5 id="contextual-binding"><a href="#contextual-binding" class="headerlink" title="contextual-binding"></a>contextual-binding</h5><p>主要用于一个接口多处实现，然后根据不同控制器去进行判断具体应该用哪个实现。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$this-&gt;app-&gt;when(PhotoController::class)</span><br><span class="line">  -&gt;needs(Filesystem::class)</span><br><span class="line">  -&gt;give(function () &#123;</span><br><span class="line">      return Storage::disk(&#x27;local&#x27;);</span><br><span class="line">  &#125;);</span><br></pre></td></tr></table></figure>
-</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/laravel/"># laravel</a></div></article>
+</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/laradock-php-5-6-connect-mysql/" rel="prev"><span>上一篇</span><strong>laradock 中 php5.6 连接 mysql 报错解决</strong></a><a href="/laravel-life-cycle/" rel="next"><span>下一篇</span><strong>Laravel 生命周期</strong></a></nav></article>
 
 
 

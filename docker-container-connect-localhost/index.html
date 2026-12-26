@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-07-31T13:48:00.000Z">2019 年 07 月 31 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>docker 容器访问宿主机端口</h1></header><div class="prose"><p>运行在 docker 容器中的一个项目需要访问宿主机的某个端口，比如容器 A 中的项目访问宿主机 B，在 A 的项目中以下边的地址来访问即可：</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-07-31T13:48:00.000Z">2019 年 07 月 31 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 1 分钟阅读</span></div><h1>docker 容器访问宿主机端口</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>运行在 docker 容器中的一个项目需要访问宿主机的某个端口，比如容器 A 中的项目访问宿主机 B，在 A 的项目中以下边的地址来访问即可：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">host.docker.internal</span><br></pre></td></tr></table></figure>
 
 <p>之前是可以运行的，但是今天不知道什么情况突然 500 了，重启电脑后，在容器中 ping 这个地址：</p>
@@ -81,7 +81,7 @@
 <p>再次访问，ok！做个记录，防止下次再忘。</p>
 <h4 id="安装ping"><a href="#安装ping" class="headerlink" title="安装ping"></a>安装ping</h4><p>不指定用户进入容器，然后执行：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">apt-get update</span><br><span class="line">apt-get install iputils-ping</span><br></pre></td></tr></table></figure>
-</div><div class="article-tags"><a href="/tags/docker/"># docker</a></div></article>
+</div><div class="article-tags"><a href="/tags/docker/"># docker</a></div><nav class="article-nav" aria-label="文章导航"><a href="/use-laravel-permission-can-tag-in-vue/" rel="prev"><span>上一篇</span><strong>在vue中使用laravel-permission的@can标签</strong></a><a href="/convnet-learn/" rel="next"><span>下一篇</span><strong>卷积神经网络学习</strong></a></nav></article>
 
 
 

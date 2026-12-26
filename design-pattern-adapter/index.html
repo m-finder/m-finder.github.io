@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-03-21T06:35:07.000Z">2021 年 03 月 21 日</time><span>·</span><span><a href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span></div><h1>php 和设计模式 - 适配器例模式</h1></header><div class="prose"><p>适配器模式主要用于将一个类的接口转换为客户端所期望的另一个接口，也就是处理接口的兼容问题。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-03-21T06:35:07.000Z">2021 年 03 月 21 日</time><span>·</span><span><a href="/categories/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">设计模式</a></span><span>·</span><span>约 2 分钟阅读</span></div><h1>php 和设计模式 - 适配器例模式</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>适配器模式主要用于将一个类的接口转换为客户端所期望的另一个接口，也就是处理接口的兼容问题。</p>
 <p>比如说数据库操作，有 mysql，sqllite，mongodb 等，缓存操作有 redis，memcache，file 等，都可以通过适配器模式将其统一成一致。</p>
 <p>查阅资料的过程中，看到一个很生动的例子：<a target="_blank" rel="noopener" href="https://www.cnblogs.com/DeanChopper/p/4770572.html">🌰</a></p>
 <p>某公司生产一批动物形玩具，可以张嘴闭嘴，实现如下：</p>
@@ -81,7 +81,7 @@
 
 <p>首先，我们定义并实现了遥控玩具接口，然后通过遥控玩具适配器进行接口转换，完成了接口统一。</p>
 <p>那么像参考例子中提到的，如果这时候再来一个通过传入参数控制玩具张嘴的公司，只需要再添加一个适配器即可。</p>
-</div><div class="article-tags"><a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/"># 设计模式</a></div></article>
+</div><div class="article-tags"><a href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/"># 设计模式</a></div><nav class="article-nav" aria-label="文章导航"><a href="/design-pattern-decorator/" rel="prev"><span>上一篇</span><strong>php 和设计模式 - 装饰器模式</strong></a><a href="/design-pattern-builder/" rel="next"><span>下一篇</span><strong>php 和设计模式 - 生成器模式</strong></a></nav></article>
 
 
 

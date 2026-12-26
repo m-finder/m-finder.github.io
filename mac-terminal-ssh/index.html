@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-03-28T01:42:00.000Z">2021 年 03 月 28 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>mac 默认终端记住 ssh 密码</h1></header><div class="prose"><p>前几天，在小伙伴的极力推荐下装了 iTerm2，用了几天，奈何与我八字不合，ssh 后 vi 模式错乱，各种修复无果，但是在自带终端却又正常，无奈只能切回。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-03-28T01:42:00.000Z">2021 年 03 月 28 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 1 分钟阅读</span></div><h1>mac 默认终端记住 ssh 密码</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>前几天，在小伙伴的极力推荐下装了 iTerm2，用了几天，奈何与我八字不合，ssh 后 vi 模式错乱，各种修复无果，但是在自带终端却又正常，无奈只能切回。</p>
 <p>iTerm2 用 sh 文件配置过 ssh 记住密码，在默认终端也是可以用的。</p>
 <p>配置方式如下：</p>
 <h4 id="新建-sh-脚本"><a href="#新建-sh-脚本" class="headerlink" title="新建 sh 脚本"></a>新建 sh 脚本</h4><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo vi /usr/local/bin/terminal.sh</span><br></pre></td></tr></table></figure>
@@ -87,7 +87,7 @@
 
 <p>最后，打开终端，左上角选择 shell -&gt; 新建窗口，然后选择目标窗口即可自动登录。</p>
 <p><img src="/images/select_terminall.png" alt="新建窗口" width="1154" height="960"></p>
-</div><div class="article-tags"><a href="/tags/ssh/"># ssh</a><a href="/tags/terminal/"># terminal</a></div></article>
+</div><div class="article-tags"><a href="/tags/ssh/"># ssh</a><a href="/tags/terminal/"># terminal</a></div><nav class="article-nav" aria-label="文章导航"><a href="/keyboard/" rel="prev"><span>上一篇</span><strong>少年，留下你的键帽吧！</strong></a><a href="/mweb-hexo-setting/" rel="next"><span>下一篇</span><strong>mweb hexo 设置</strong></a></nav></article>
 
 
 

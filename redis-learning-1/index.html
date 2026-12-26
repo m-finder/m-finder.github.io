@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-07-19T02:25:59.000Z">2021 年 07 月 19 日</time><span>·</span><span><a href="/categories/redis/">redis</a></span></div><h1>redis 系列 - 1</h1></header><div class="prose"><h4 id="一-什么是-redis"><a href="#一-什么是-redis" class="headerlink" title="一. 什么是 redis"></a>一. 什么是 redis</h4><p>redis 全称 remote dictionary service，即远程字典服务，是一个基于内存且支持持久化的高性能 key-value 数据库。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-07-19T02:25:59.000Z">2021 年 07 月 19 日</time><span>·</span><span><a href="/categories/redis/">redis</a></span><span>·</span><span>约 6 分钟阅读</span></div><h1>redis 系列 - 1</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><h4 id="一-什么是-redis"><a href="#一-什么是-redis" class="headerlink" title="一. 什么是 redis"></a>一. 什么是 redis</h4><p>redis 全称 remote dictionary service，即远程字典服务，是一个基于内存且支持持久化的高性能 key-value 数据库。</p>
 <h4 id="redis-优点"><a href="#redis-优点" class="headerlink" title="redis 优点"></a>redis 优点</h4><ol>
 <li>读写速度快</li>
 <li>支持持久化</li>
@@ -191,7 +191,7 @@
 <p>5.x 以前是单线程，但是这个单线程并不是说 redis 本身只有一个线程，而是说它在业务处理时是单线程的。</p>
 <p>6.x 以后，redis 在业务处理时，读取命令和处理命令分别由不同的线程处理，串行变成了并行，性能得到提升。</p>
 <p><img src="/images/redis-thread.png" alt="redis-thread" width="2500" height="1392"></p>
-</div><div class="article-tags"><a href="/tags/redis/"># redis</a></div></article>
+</div><div class="article-tags"><a href="/tags/redis/"># redis</a></div><nav class="article-nav" aria-label="文章导航"><a href="/2022-to-do-list/" rel="prev"><span>上一篇</span><strong>2022 年计划清单</strong></a><a href="/m1-php-ssh2/" rel="next"><span>下一篇</span><strong>mac m1 下安装 php7.4 ssh2 扩展</strong></a></nav></article>
 
 
 

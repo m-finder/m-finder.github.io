@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-04-21T13:22:13.000Z">2021 年 04 月 21 日</time><span>·</span><span><a href="/categories/laravel/">laravel</a></span></div><h1>laravel 导入 excel 报错排查记录</h1></header><div class="prose"><p>今天公司项目导入 excel 时突遇一个报错：<code>Undefined index: Sheet1</code>，一下给我整懵逼了，一通排查，发现是因为执行过 composer update，把一个包升级到了最高，然后，它就不能用了。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2021-04-21T13:22:13.000Z">2021 年 04 月 21 日</time><span>·</span><span><a href="/categories/laravel/">laravel</a></span><span>·</span><span>约 1 分钟阅读</span></div><h1>laravel 导入 excel 报错排查记录</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>今天公司项目导入 excel 时突遇一个报错：<code>Undefined index: Sheet1</code>，一下给我整懵逼了，一通排查，发现是因为执行过 composer update，把一个包升级到了最高，然后，它就不能用了。</p>
 <p>看官方 issues 说：</p>
 <blockquote>
 <p>This is a known bug in PhpSpreadsheet PHPOffice&#x2F;PhpSpreadsheet#1895. Until they release a new version, you have to lock the phpspreadsheet version to 1.16</p>
@@ -77,7 +77,7 @@
 <p>啥意思呢，翻译一下吧：<br>这是PhpSpreadsheet PHPOffice &#x2F; PhpSpreadsheet＃1895中的一个已知错误。在他们发布新版本之前，您必须将phpspreadsheet版本锁定为1.16</p>
 <p>版本太高有时候也不是个好事呀！</p>
 <p><a target="_blank" rel="noopener" href="https://github.com/Maatwebsite/Laravel-Excel/issues/3057">issuse</a></p>
-</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a></div></article>
+</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/centos-php74/" rel="prev"><span>上一篇</span><strong>centos php7.4 安装记录</strong></a><a href="/distributed-system/" rel="next"><span>下一篇</span><strong>一句话看懂集群、微服务和分布式的区别</strong></a></nav></article>
 
 
 

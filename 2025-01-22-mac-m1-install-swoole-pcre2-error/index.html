@@ -69,14 +69,14 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2025-01-22T05:36:00.000Z">2025 年 01 月 22 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>mac m1 安装 swoole 报错问题记录</h1></header><div class="prose"><p>今天切本地环境的时候发现 swoole 还没装，装的时候又报了错：<code>pcre2.h file not found</code>，鉴于我这个记性越来越差，还是写条笔记记录一下解决办法。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2025-01-22T05:36:00.000Z">2025 年 01 月 22 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 1 分钟阅读</span></div><h1>mac m1 安装 swoole 报错问题记录</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>今天切本地环境的时候发现 swoole 还没装，装的时候又报了错：<code>pcre2.h file not found</code>，鉴于我这个记性越来越差，还是写条笔记记录一下解决办法。</p>
 <ol>
 <li><code>brew install pcre2</code>，如果本机已经安装，就直接进行第二步</li>
 <li><code>ln -s /opt/homebrew/include/pcre2.h /opt/homebrew/Cellar/php@8.1/8.1.31/include/php/ext/pcre/pcre2.h</code>，正常安装 pcre2 之后，需要软连接对应目录，注意这里要把目录切换成你实际的目录</li>
 <li><code>pecl install swoole</code>，再次运行安装</li>
 <li><code>php -m | grep swoole</code>，运行验证</li>
 </ol>
-</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/php/"># php</a><a href="/tags/swoole/"># swoole</a></div></article>
+</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/php/"># php</a><a href="/tags/swoole/"># swoole</a></div><nav class="article-nav" aria-label="文章导航"><a href="/2025-01-21-system-error-record/" rel="prev"><span>上一篇</span><strong>系统异常崩溃实录</strong></a><a href="/2024-to-do-list/" rel="next"><span>下一篇</span><strong>2024 年计划清单</strong></a></nav></article>
 
 
 

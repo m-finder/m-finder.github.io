@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-12-11T03:41:00.000Z">2026 年 12 月 11 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a> / <a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/%E5%8A%9B%E6%89%A3/">力扣</a></span></div><h1>力扣 100 - 有效的括号</h1></header><div class="prose"><blockquote>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-12-11T03:41:00.000Z">2026 年 12 月 11 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a> / <a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/%E5%8A%9B%E6%89%A3/">力扣</a></span><span>·</span><span>约 2 分钟阅读</span></div><h1>力扣 100 - 有效的括号</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><blockquote>
 <p>给定一个只包括 ‘(‘，’)’，’{‘，’}’，’[‘，’]’ 的字符串 s ，判断字符串是否有效。</p>
 <p>有效字符串需满足：</p>
 <p>左括号必须用相同类型的右括号闭合。<br>左括号必须以正确的顺序闭合。<br>每个右括号都有一个对应的相同类型的左括号。</p>
@@ -83,7 +83,7 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line"></span><br><span class="line">    /**</span><br><span class="line">     * @param String $s</span><br><span class="line">     * @return Boolean</span><br><span class="line">     */</span><br><span class="line">    function isValid($s) &#123;</span><br><span class="line">        $pairs = [&#x27;()&#x27;, &#x27;&#123;&#125;&#x27;, &#x27;[]&#x27;];</span><br><span class="line">        while (array_any($pairs, fn($v) =&gt; str_contains($s, $v))) &#123;</span><br><span class="line">            $s = str_replace($pairs, &#x27;&#x27;, $s);</span><br><span class="line">        &#125;</span><br><span class="line">        return empty($s);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>但是力扣考察的应该还是堆栈，这个方案看个乐就行了。</p>
-</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/%E5%8A%9B%E6%89%A3/"># 力扣</a></div></article>
+</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/%E5%8A%9B%E6%89%A3/"># 力扣</a></div><nav class="article-nav" aria-label="文章导航"><a href="/2026-12-15-leet-code-merge-two-sorted-lists/" rel="prev"><span>上一篇</span><strong>力扣 100 - 合并两个有序链表</strong></a><a href="/2026-12-09-leet-code-longest-common-prefix/" rel="next"><span>下一篇</span><strong>力扣 100 - 最长公共前缀</strong></a></nav></article>
 
 
 

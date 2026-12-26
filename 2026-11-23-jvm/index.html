@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-11-23T01:56:00.000Z">2026 年 11 月 23 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a> / <a href="/categories/java/">java</a></span></div><h1>浅析 JVM</h1></header><div class="prose"><p>JVM 全称为 Java Virtual Machine，本质上是一台运行字节码的虚拟机，但它屏蔽了底层操作系统差异，使”一次编写、到处运行”成为可能。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-11-23T01:56:00.000Z">2026 年 11 月 23 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a> / <a href="/categories/java/">java</a></span><span>·</span><span>约 11 分钟阅读</span></div><h1>浅析 JVM</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>JVM 全称为 Java Virtual Machine，本质上是一台运行字节码的虚拟机，但它屏蔽了底层操作系统差异，使”一次编写、到处运行”成为可能。</p>
 <p>理解 JVM 可以沿三条主线展开：</p>
 <ul>
 <li>字节码如何被加载</li>
@@ -458,7 +458,7 @@
 <hr>
 <h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p><code>.class</code> 文件经双亲委派的类加载器载入 → 类元数据进方法区、对象进堆、执行上下文进栈 → 执行引擎解释或 JIT 编译字节码 → GC 自动回收不可达对象 → 通过本地方法接口调用操作系统能力。</p>
 <p>这是 JVM 的完整闭环。</p>
-</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/java/"># java</a></div></article>
+</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/java/"># java</a></div><nav class="article-nav" aria-label="文章导航"><a href="/2026-11-24-java-io/" rel="prev"><span>上一篇</span><strong>对 IO 的浅薄解读</strong></a><a href="/2026-11-20-bean-and-annotation/" rel="next"><span>下一篇</span><strong>对于 Bean 和 Service、Component、Controller 等注解的理解</strong></a></nav></article>
 
 
 

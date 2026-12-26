@@ -69,11 +69,11 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-06-19T08:20:45.000Z">2018 年 06 月 19 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>Laravel使用chunk自更新有误的原因</h1></header><div class="prose"><p>Laravel 的 chunk 在查询大量数据时非常好用，但是在用某个字段做为检索条件，并且在程序内部有更新这个字段的时候，就会有一部分数据丢失。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-06-19T08:20:45.000Z">2018 年 06 月 19 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 1 分钟阅读</span></div><h1>Laravel使用chunk自更新有误的原因</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>Laravel 的 chunk 在查询大量数据时非常好用，但是在用某个字段做为检索条件，并且在程序内部有更新这个字段的时候，就会有一部分数据丢失。</p>
 <p>原因是这样的，比如有7条数据，每次取2条，那么这7条数据就会被分为2，2，2，1这样几块，第一次调用时，取得第一页，也就是第一个2的数据块，更新完后再取数据，原来的第二页就变成了第一页，但是这时候取的还是第二页，所以这时候取的是第三个数据块，到了第三次调用的时候，原来的第二页变成了第一页，原来的第四页变成了第二页，第三页就变成了空的，所以第三页就什么都取不到了。</p>
 <p>解决方法：<br>可以使用 laravel 的游标 cursor()</p>
 <p><img src="/images/chunk.png" alt="图" width="750" height="382"></p>
-</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/laravel/"># laravel</a></div></article>
+</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/nothing-to-say/" rel="prev"><span>上一篇</span><strong>nothing to say,just hope</strong></a><a href="/Laravel-ftp/" rel="next"><span>下一篇</span><strong>Laravel使用ftp传输文件时报错ftp_put() No data connection的解决</strong></a></nav></article>
 
 
 

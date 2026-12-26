@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-09-24T01:05:00.000Z">2019 年 09 月 24 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>python 内存溢出的解决方法</h1></header><div class="prose"><p>运行在服务器上的数据同步脚本突然出现已杀死，谁把你杀了，咋就突然被杀了？？？</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-09-24T01:05:00.000Z">2019 年 09 月 24 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 2 分钟阅读</span></div><h1>python 内存溢出的解决方法</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>运行在服务器上的数据同步脚本突然出现已杀死，谁把你杀了，咋就突然被杀了？？？</p>
 <p><img src="/images/kn.jpg" alt="真実はいつも一つ！" width="1024" height="768"></p>
 <span id="more"></span>
 
@@ -81,7 +81,7 @@
 <h4 id="问题解决"><a href="#问题解决" class="headerlink" title="问题解决"></a>问题解决</h4><p>经过一番查询，django 引发内存泄漏一般有两种情况，一个是直接访问 django 的数据库接口时没有主动释放游标，另一个就是设置了 debug 模式，这个项目因为还在开发，所以 debug 模式确实开着。</p>
 <p>改掉以后再试，果然内存不再飙升。</p>
 <p>线上环境一定要慎重啊！</p>
-</div><div class="article-tags"><a href="/tags/python/"># python</a></div></article>
+</div><div class="article-tags"><a href="/tags/python/"># python</a></div><nav class="article-nav" aria-label="文章导航"><a href="/laravel-swoole-socket-in-laradock/" rel="prev"><span>上一篇</span><strong>在 laradock 环境中使用 laravel-swoole 的 websocket</strong></a><a href="/2019-to-do-list/" rel="next"><span>下一篇</span><strong>2019 年学习清单</strong></a></nav></article>
 
 
 

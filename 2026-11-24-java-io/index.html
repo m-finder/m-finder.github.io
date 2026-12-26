@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-11-24T03:56:00.000Z">2026 年 11 月 24 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a> / <a href="/categories/java/">java</a></span></div><h1>对 IO 的浅薄解读</h1></header><div class="prose"><p>IO 全称 Input&#x2F;Output，即输入输出。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2026-11-24T03:56:00.000Z">2026 年 11 月 24 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a> / <a href="/categories/java/">java</a></span><span>·</span><span>约 8 分钟阅读</span></div><h1>对 IO 的浅薄解读</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>IO 全称 Input&#x2F;Output，即输入输出。</p>
 <ul>
 <li><strong>Input（输入，读）</strong>：外部设备（磁盘、网卡、控制台）→ JVM 程序</li>
 <li><strong>Output（输出，写）</strong>：JVM 程序 → 外部设备</li>
@@ -259,7 +259,7 @@
 <p>💡什么是零拷贝？有什么优势？Java哪里用到零拷贝？</p>
 </blockquote>
 <p>传统IO流程：磁盘 → 内核缓冲区 → 用户缓冲区 → Socket缓冲区 → 网卡，发生多次内核态、用户态数据拷贝和上下文切换。<br>零拷贝（<code>FileChannel.transferTo / transferFrom</code>）由内核直接完成数据传输，<strong>减少用户态和内核态之间的数据拷贝</strong>，提升大文件传输性能。<br>Netty、RocketMQ、Kafka大量使用零拷贝优化传输性能。</p>
-</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/java/"># java</a></div></article>
+</div><div class="article-tags"><a href="/tags/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/"># 码不能停</a><a href="/tags/java/"># java</a></div><nav class="article-nav" aria-label="文章导航"><a href="/2026-12-02-update-detail/" rel="prev"><span>上一篇</span><strong>岁末年终，博客更新盘点</strong></a><a href="/2026-11-23-jvm/" rel="next"><span>下一篇</span><strong>浅析 JVM</strong></a></nav></article>
 
 
 

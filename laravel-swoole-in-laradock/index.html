@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-08-23T01:20:00.000Z">2019 年 08 月 23 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>在 laradock 环境中使用 laravel-swoole 加速你的 laravel 应用</h1></header><div class="prose"><p>在 laradock 环境中使用 laravel-swoole 加速你的 laravel 应用。<br><img src="/images/laradock.png" width="728" height="425"></p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2019-08-23T01:20:00.000Z">2019 年 08 月 23 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 2 分钟阅读</span></div><h1>在 laradock 环境中使用 laravel-swoole 加速你的 laravel 应用</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>在 laradock 环境中使用 laravel-swoole 加速你的 laravel 应用。<br><img src="/images/laradock.png" width="728" height="425"></p>
 <span id="more"></span>
 
 <h4 id="安装laravel-swoole"><a href="#安装laravel-swoole" class="headerlink" title="安装laravel-swoole"></a>安装laravel-swoole</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">composer require swooletw/laravel-swoole</span><br><span class="line">php artisan vendor:publish --tag=laravel-swoole</span><br></pre></td></tr></table></figure>
@@ -86,7 +86,7 @@
 <h4 id="启动-swoole"><a href="#启动-swoole" class="headerlink" title="启动 swoole"></a>启动 swoole</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">php artisan swoole:http start | stop | restart | resload</span><br></pre></td></tr></table></figure>
 
 <h1 id="开发环境热更新"><a href="#开发环境热更新" class="headerlink" title="开发环境热更新"></a>开发环境热更新</h1><p>调整 swoole_http 中 <code>max_request = 1</code></p>
-</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a><a href="/tags/docker/"># docker</a></div></article>
+</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a><a href="/tags/docker/"># docker</a></div><nav class="article-nav" aria-label="文章导航"><a href="/2019-to-do-list/" rel="prev"><span>上一篇</span><strong>2019 年学习清单</strong></a><a href="/docker-php-zend-guard/" rel="next"><span>下一篇</span><strong>在 docker 容器中安装 zend guard</strong></a></nav></article>
 
 
 

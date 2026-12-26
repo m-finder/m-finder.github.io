@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-04-10T02:48:33.000Z">2018 年 04 月 10 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>Docker使用教程-以Dockerfile定制镜像</h1></header><div class="prose"><p>我们都知道，操作系统分为内核和用户空间。对于 Linux 而言，内核启动后，会挂载 root 文件系统为其提供用户空间支持。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-04-10T02:48:33.000Z">2018 年 04 月 10 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 5 分钟阅读</span></div><h1>Docker使用教程-以Dockerfile定制镜像</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>我们都知道，操作系统分为内核和用户空间。对于 Linux 而言，内核启动后，会挂载 root 文件系统为其提供用户空间支持。</p>
 <p>而 Docker 镜像（Image），就相当于是一个 root 文件系统。比如官方镜像 ubuntu:16.04 就包含了完整的一套 Ubuntu 16.04 最小系统的 root 文件系统。</p>
 <p>Docker 镜像是一个特殊的文件系统，除了提供容器运行时所需的程序、库、资源、配置等文件外，还包含了一些为运行时准备的一些配置参数（如匿名卷、环境变量、用户等）。镜像不包含任何动态数据，其内容在构建之后也不会被改变。</p>
 <p><img src="/images/docker.jpg" alt="Docker" width="550" height="309"></p>
@@ -113,7 +113,7 @@
 <p>从命令的输出结果中，我们可以清晰的看到镜像的构建过程。在 Step 2 中，如同我们之前所说的那样，RUN 指令启动了一个容器 4e2f0f98fbfe，执行了所要求的命令，并最后提交了这一层 c5c4e8fa2cf7，随后删除了所用到的这个容器 4e2f0f98fbfe。</p>
 <p>这里我们使用了 docker build 命令进行镜像构建。其格式为：</p>
 <p>docker build [选项] &lt;上下文路径&#x2F;URL&#x2F;-&gt;<br>在这里我们指定了最终镜像的名称 -t nginx:v3，构建成功后，我们可以像之前运行 nginx 那样来运行这个镜像。</p>
-</div><div class="article-tags"><a href="/tags/docker/"># docker</a></div></article>
+</div><div class="article-tags"><a href="/tags/docker/"># docker</a></div><nav class="article-nav" aria-label="文章导航"><a href="/my-hobbies/" rel="prev"><span>上一篇</span><strong>为爱好充值</strong></a><a href="/docker-use/" rel="next"><span>下一篇</span><strong>Docker使用教程-入门</strong></a></nav></article>
 
 
 

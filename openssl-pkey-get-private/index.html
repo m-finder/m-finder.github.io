@@ -69,7 +69,7 @@
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
   </div>
 </header>
-<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-02-07T23:31:16.000Z">2018 年 02 月 08 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span></div><h1>openssl_pkey_get_private 内存泄漏</h1></header><div class="prose"><p>从前，有一块使用 swoole_process 做多线程处理的程序，这个程序有一个奇怪的问题：每运行一个星期左右都会因为内存爆表而停掉。</p>
+<main class="wrap article-main"><article><header class="article-header"><a class="back-link" href="/archives/">← 返回上一页</a><div class="article-meta"><time datetime="2018-02-07T23:31:16.000Z">2018 年 02 月 08 日</time><span>·</span><span><a href="/categories/%E7%A0%81%E4%B8%8D%E8%83%BD%E5%81%9C/">码不能停</a></span><span>·</span><span>约 2 分钟阅读</span></div><h1>openssl_pkey_get_private 内存泄漏</h1></header><nav class="article-toc" aria-label="文章目录" hidden><div class="article-toc-title">目录</div></nav><div class="prose"><p>从前，有一块使用 swoole_process 做多线程处理的程序，这个程序有一个奇怪的问题：每运行一个星期左右都会因为内存爆表而停掉。</p>
 <p>因为爆表的时间关系，开发的小伙伴们都认为是这段使用 swoole_process 的程序有问题，几经更新改版，代码已经趋于完美，平稳的运行了几天后，小伙伴们终于都松了一口气，终于解决了这个问题。</p>
 <p>然而，伴随着百年难遇的血月，这块程序还是在一个意想不到的时间又爆了一次，小伙伴们终于意识到，问题的根本并不在这里，想要找出并改掉这个问题，是何等艰难！但是他们知道，真相只有一个！</p>
 <p>又经过几天的排查，凶手终于浮出水面！</p>
@@ -83,7 +83,7 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">$key = file_get_contents(&#x27;mock_A.pem&#x27;);</span><br><span class="line">$getkey = openssl_pkey_get_private($key, &#x27;&#x27;);</span><br><span class="line"></span><br><span class="line">while(true)&#123;</span><br><span class="line">	echo $m=memory_get_usage(),PHP_EOL;</span><br><span class="line">	openssl_pkey_free($getkey);</span><br><span class="line">	echo $mm = memory_get_usage(),PHP_EOL;</span><br><span class="line">        echo &quot;Before unset:  &quot;,$mm-$m ,PHP_EOL;</span><br><span class="line">	sleep(3);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>前线专家点评：纯属冤案，哪儿特么这么容易泄漏，都是因为自己写的不规范！</p>
 <p>注：生成公私钥是需要消耗内存的，每次脚本执行结束后会释放掉，但是常驻内存的脚本没有释放的机会，所以每次循环调用都会造成内存增加，持续增加到一定量后系统也就崩了。<br>所以解决办法是在循环开始之前就把密钥生成好。</p>
-</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/swoole/"># swoole</a><a href="/tags/openssl/"># openssl</a></div></article>
+</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/swoole/"># swoole</a><a href="/tags/openssl/"># openssl</a></div><nav class="article-nav" aria-label="文章导航"><a href="/year-of-dog/" rel="prev"><span>上一篇</span><strong>新年快乐，祝大家狗年旺旺旺</strong></a><a href="/laravel-5-4-bug/" rel="next"><span>下一篇</span><strong>laravel5.4疑难杂症</strong></a></nav></article>
 
 
 

@@ -548,6 +548,89 @@
   }
   window.addEventListener('scroll', syncReadingProgress, { passive: true });
   window.addEventListener('resize', syncReadingProgress, { passive: true });
+  function initArticleExtras(signal) {
+    const article = document.querySelector('.article-main article');
+    const prose = article?.querySelector('.prose');
+    const toc = article?.querySelector('.article-toc');
+    if (!prose) return;
+    const headings = Array.from(prose.querySelectorAll('h2, h3, h4'));
+    if (toc && headings.length) {
+      const usedIds = new Set();
+      const slugify = value => {
+        const base = value.toLowerCase().trim().replace(/[^\w\u4e00-\u9fff -]/g, '').replace(/[\s-]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
+        let id = base;
+        let index = 2;
+        while (usedIds.has(id) || (document.getElementById(id) && document.getElementById(id).closest('.prose') !== prose)) id = `${base}-${index++}`;
+        usedIds.add(id);
+        return id;
+      };
+      const list = document.createElement('ol');
+      headings.forEach(heading => {
+        const id = heading.id || slugify(heading.textContent || 'section');
+        usedIds.add(id);
+        heading.id = id;
+        const item = document.createElement('li');
+        item.className = `article-toc-level-${heading.tagName.slice(1)}`;
+        const link = document.createElement('a');
+        link.href = `#${id}`;
+        link.textContent = heading.textContent.trim();
+        item.append(link);
+        list.append(item);
+      });
+      toc.append(list);
+      toc.hidden = false;
+      if ('IntersectionObserver' in window) {
+        const links = new Map(headings.map((heading, index) => [heading.id, list.children[index].querySelector('a')]));
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => links.get(entry.target.id)?.classList.toggle('is-active', entry.isIntersecting));
+        }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+        headings.forEach(heading => observer.observe(heading));
+        signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+      }
+    }
+    prose.querySelectorAll('pre').forEach(pre => {
+      const container = pre.closest('figure.highlight') || pre;
+      if (container.querySelector('.code-copy')) return;
+      const code = container.querySelector('td.code pre, pre code') || pre;
+      const codeText = code.textContent;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy';
+      button.setAttribute('aria-label', '复制代码');
+      button.textContent = '复制';
+      container.append(button);
+      let feedbackTimer;
+      const copy = async () => {
+        let copied = false;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(codeText);
+            copied = true;
+          }
+        } catch (_) {}
+        if (!copied && !signal.aborted) {
+          const input = document.createElement('textarea');
+          input.value = codeText;
+          input.readOnly = true;
+          input.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.append(input);
+          input.select();
+          try { copied = document.execCommand('copy'); } catch (_) {}
+          input.remove();
+        }
+        if (signal.aborted || !button.isConnected) return;
+        button.textContent = copied ? '已复制' : '复制失败';
+        button.classList.toggle('is-copied', copied);
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => {
+          button.textContent = '复制';
+          button.classList.remove('is-copied');
+        }, 2200);
+      };
+      button.addEventListener('click', copy, { signal });
+      signal.addEventListener('abort', () => clearTimeout(feedbackTimer), { once: true });
+    });
+  }
   function initPage() {
     if (pageController) pageController.abort();
     delete root.dataset.albumLoading;
@@ -555,6 +638,7 @@
     pageController = new AbortController();
     const pageSignal = pageController.signal;
     syncReadingProgress();
+    initArticleExtras(pageSignal);
     document.querySelectorAll('.brand>span, .page-heading h1, .article-header h1, .home-profile h1').forEach(heading => {
       if (heading.querySelector('.title-brush')) return;
       heading.insertAdjacentHTML('beforeend', '<svg class="title-brush" viewBox="0 0 120 14" aria-hidden="true"><path d="M4 9Q48 2 115 6" pathLength="1"/><path d="M9 12Q55 7 104 9" pathLength="1"/></svg>');
