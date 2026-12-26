@@ -859,8 +859,8 @@
       "latitude": 27.720901,
       "description": "我喜欢的天鹅湖",
       "images": [
-        "images/天鹅湖.webp",
-        "images/天鹅湖2.webp"
+        "/images/天鹅湖.webp",
+        "/images/天鹅湖2.webp"
       ]
     },
     {
@@ -876,8 +876,8 @@
       "latitude": 29.562117,
       "description": "这个国庆期间，跟大美丽走了十多万步",
       "images": [
-        "images/重庆1.webp",
-        "images/重庆2.webp"
+        "/images/重庆1.webp",
+        "/images/重庆2.webp"
       ]
     },
     {
