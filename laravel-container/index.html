@@ -120,7 +120,7 @@
 
 <h5 id="contextual-binding"><a href="#contextual-binding" class="headerlink" title="contextual-binding"></a>contextual-binding</h5><p>主要用于一个接口多处实现，然后根据不同控制器去进行判断具体应该用哪个实现。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$this-&gt;app-&gt;when(PhotoController::class)</span><br><span class="line">  -&gt;needs(Filesystem::class)</span><br><span class="line">  -&gt;give(function () &#123;</span><br><span class="line">      return Storage::disk(&#x27;local&#x27;);</span><br><span class="line">  &#125;);</span><br></pre></td></tr></table></figure>
-</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/laradock-php-5-6-connect-mysql/" rel="prev"><span>上一篇</span><strong>laradock 中 php5.6 连接 mysql 报错解决</strong></a><a href="/laravel-life-cycle/" rel="next"><span>下一篇</span><strong>Laravel 生命周期</strong></a></nav></article>
+</div><div class="article-tags"><a href="/tags/php/"># php</a><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/laradock-php-5-6-connect-mysql/" rel="prev"><span>上一篇</span><strong>laradock 中 php5.6 连接 mysql 报错解决</strong></a><a href="/laravel-mix/" rel="next"><span>下一篇</span><strong>使用 laravel mix 编译资源</strong></a></nav></article>
 
 
 

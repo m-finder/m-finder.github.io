@@ -145,7 +145,7 @@
       }
       const content = document.createElement('div');
       content.className = 'footprint-info';
-      [index, ...activeGroup.indices.filter(entryIndex => entryIndex !== index)].forEach(entryIndex => {
+      const renderEntry = entryIndex => {
         const item = entries[entryIndex];
         const detail = document.createElement('div');
         detail.className = 'footprint-info-entry';
@@ -228,8 +228,42 @@
           placeholder.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>暂无图片</span>';
           detail.appendChild(placeholder);
         }
-        content.appendChild(detail);
-      });
+        return detail;
+      };
+      if (activeGroup.indices.length > 1) {
+        content.classList.add('is-carousel');
+        const carousel = document.createElement('div');
+        carousel.className = 'footprint-info-carousel';
+        const previous = document.createElement('button');
+        previous.type = 'button';
+        previous.className = 'footprint-info-carousel-button';
+        previous.setAttribute('aria-label', '上一个足迹');
+        previous.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>';
+        previous.addEventListener('click', () => {
+          const current = activeGroup.indices.indexOf(selected);
+          select(activeGroup.indices[(current - 1 + activeGroup.indices.length) % activeGroup.indices.length], true);
+        });
+        const card = document.createElement('div');
+        card.className = 'footprint-info-carousel-card';
+        card.appendChild(renderEntry(index));
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'footprint-info-carousel-button';
+        next.setAttribute('aria-label', '下一个足迹');
+        next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+        next.addEventListener('click', () => {
+          const current = activeGroup.indices.indexOf(selected);
+          select(activeGroup.indices[(current + 1) % activeGroup.indices.length], true);
+        });
+        carousel.append(previous, card, next);
+        content.appendChild(carousel);
+        const counter = document.createElement('div');
+        counter.className = 'footprint-info-carousel-counter';
+        counter.textContent = `${activeGroup.indices.indexOf(index) + 1} / ${activeGroup.indices.length}`;
+        content.appendChild(counter);
+      } else {
+        content.appendChild(renderEntry(index));
+      }
       infoWindow.setContent(content);
       map.setZoomAndCenter(12, [entry.longitude, entry.latitude]);
       map.panBy(0, 90);
@@ -333,7 +367,7 @@
       if (pageSignal.aborted) return;
       try {
         map = new AMap.Map(mapElement, { viewMode: '2D', resizeEnable: true, zoom: 4, center: [104.195397, 35.86166], scrollWheel: true });
-        infoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -30), autoMove: false, closeWhenClickMap: true });
+        infoWindow = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -30), autoMove: false, closeWhenClickMap: !window.matchMedia('(hover: none) and (pointer: coarse)').matches });
         const coordinates = new Map();
         locatedEntries.forEach(({ entry, index }) => {
           const key = entry.longitude + ',' + entry.latitude;
