@@ -11,7 +11,7 @@
       "type": "生活",
       "longitude": 114.704902,
       "latitude": 35.58267,
-      "description": "安阳籍选手，至今没点亮安阳市地图",
+      "description": "安阳籍选手，但还没点亮安阳市地图",
       "images": [
         "/gallery/world/home-door.jpeg",
         "/gallery/world/rourou.png",
@@ -114,7 +114,9 @@
       "district": [
         "延庆县"
       ],
-      "spots": [],
+      "spots": [
+        "龙庆峡"
+      ],
       "type": "打工",
       "longitude": 115.98302,
       "latitude": 40.436438,
@@ -128,7 +130,9 @@
       "district": [
         "二七区"
       ],
-      "spots": [],
+      "spots": [
+        "马寨"
+      ],
       "type": "上学",
       "longitude": 113.509433,
       "latitude": 34.708043,
@@ -199,7 +203,9 @@
       "district": [
         "格尔木"
       ],
-      "spots": [],
+      "spots": [
+        "格尔木站"
+      ],
       "type": "路过",
       "longitude": 94.907133,
       "latitude": 36.382103,
@@ -641,7 +647,9 @@
       "district": [
         "横店"
       ],
-      "spots": [],
+      "spots": [
+        "横店影视城"
+      ],
       "type": "旅游",
       "longitude": 120.317668,
       "latitude": 29.138138,
@@ -677,7 +685,9 @@
       "province": "浙江",
       "city": "安吉",
       "district": [],
-      "spots": [],
+      "spots": [
+        "大竹海"
+      ],
       "type": "旅游",
       "longitude": 119.657753,
       "latitude": 30.483266,
@@ -692,7 +702,7 @@
         "姑苏区"
       ],
       "spots": [
-        "苏州园林"
+        "拙政园"
       ],
       "type": "旅游",
       "longitude": 120.629116,
@@ -745,7 +755,12 @@
       "district": [
         "红花岗区"
       ],
-      "spots": [],
+      "spots": [
+        "林达美食广场",
+        "天鹅湖",
+        "日月星",
+        "亨特"
+      ],
       "type": "旅游",
       "longitude": 107.03619,
       "latitude": 27.707768,
@@ -767,7 +782,9 @@
       "district": [
         "南明区"
       ],
-      "spots": [],
+      "spots": [
+        "青云市集"
+      ],
       "type": "旅游",
       "longitude": 106.715373,
       "latitude": 26.564036,
@@ -905,7 +922,9 @@
       "district": [
         "红花岗区"
       ],
-      "spots": [],
+      "spots": [
+        "湿地公园"
+      ],
       "type": "短居",
       "longitude": 107.038277,
       "latitude": 27.707237,
