@@ -1,11 +1,10 @@
-
 ---
 title: win10 子系统（wsl1）运行 laradock
 date: 2020-01-14 12:21:00
-tags:
-- docker
 categories:
 - 码不能停
+tags:
+- docker
 ---
 
 

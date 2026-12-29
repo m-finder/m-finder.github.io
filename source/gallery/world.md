@@ -1,5 +1,8 @@
 ---
 title: 花花世界
+description: 生活随拍
+cover: /images/top.jpg
+order: 1
 permalink: /gallery/world/
 comments: true
 ---
