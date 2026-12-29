@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="auto" data-particle-default="green">
+<html lang="zh-CN" data-mode="auto" data-particle-default="blue">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,7 +13,28 @@
   <link rel="stylesheet" href="/css/giorgio.css">
   <link rel="stylesheet" href="/css/cursors.css">
   <link rel="stylesheet" href="/css/motion.css">
-  <script>document.documentElement.classList.add('page-loading');window.addEventListener('load',()=>{if(!document.documentElement.dataset.albumLoading)document.documentElement.classList.remove('page-loading')},{once:true});try{let m=localStorage.getItem('giorgio-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m;let p=localStorage.getItem('giorgio-particle')||document.documentElement.dataset.particleDefault;let c=[{"name":"green","label":"绿色","from":"#22a879","to":"#78d6a0"},{"name":"blue","label":"蓝色","from":"#2468d8","to":"#8ab4f8"},{"name":"purple","label":"紫色","from":"#8537ed","to":"#ca88fa"},{"name":"orange","label":"橙色","from":"#f15a14","to":"#ffbd6a"},{"name":"red","label":"红色","from":"#dc2737","to":"#ff8390"},{"name":"cyan","label":"青色","from":"#11a6b5","to":"#8de0e5"},{"name":"yellow","label":"黄色","from":"#d69a17","to":"#f5d77f"}].find(x=>x.name===p);if(c&&/^#[0-9a-f]{6}$/i.test(c.from)&&/^#[0-9a-f]{6}$/i.test(c.to)){document.documentElement.style.setProperty('--header-line-from',c.from);document.documentElement.style.setProperty('--header-line-to',c.to)}}catch(e){}</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('page-loading');
+      window.addEventListener('load', () => {
+        if (!root.dataset.albumLoading) root.classList.remove('page-loading');
+      }, { once: true });
+      let saved;
+      try {
+        const mode = localStorage.getItem('giorgio-mode');
+        if (mode === 'light' || mode === 'dark') root.dataset.mode = mode;
+        saved = localStorage.getItem('giorgio-particle');
+      } catch (_) {}
+      const palette = [{"name":"green","label":"绿色","from":"#22a879","to":"#78d6a0"},{"name":"blue","label":"蓝色","from":"#2468d8","to":"#8ab4f8"},{"name":"purple","label":"紫色","from":"#8537ed","to":"#ca88fa"},{"name":"orange","label":"橙色","from":"#f15a14","to":"#ffbd6a"},{"name":"red","label":"红色","from":"#dc2737","to":"#ff8390"},{"name":"cyan","label":"青色","from":"#11a6b5","to":"#8de0e5"},{"name":"yellow","label":"黄色","from":"#d69a17","to":"#f5d77f"}];
+      const color = palette.find(item => item.name === saved) || palette.find(item => item.name === root.dataset.particleDefault) || palette[0];
+      if (color && /^#[0-9a-f]{6}$/i.test(color.from) && /^#[0-9a-f]{6}$/i.test(color.to)) {
+        root.dataset.particle = color.name;
+        root.style.setProperty('--theme-from', color.from);
+        root.style.setProperty('--theme-to', color.to);
+      }
+    })();
+  </script>
 <meta name="generator" content="Hexo 7.3.0"></head>
 <body class="glow-enabled">
 <div class="page-loader" role="status" aria-label="页面加载中"><span class="page-loader-pill"><span class="page-loader-orbit" aria-hidden="true"></span><span>加载中…</span></span></div>
@@ -24,7 +45,6 @@
   <span id="page-progress" class="page-progress" aria-hidden="true"></span>
   <div class="header-inner wrap">
     <a class="brand" href="/" aria-label="M-finder 首页"><span>M-finder</span></a>
-    <button class="mobile-menu-toggle icon-button" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="site-nav" class="site-nav" aria-label="主导航">
       
         
@@ -34,8 +54,8 @@
         
           
           <div class="nav-group is-current">
-            <button class="nav-link nav-group-toggle is-active" type="button">文章<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
-            <div class="nav-submenu">
+            <button class="nav-link nav-group-toggle is-active" type="button" aria-controls="nav-submenu-1">文章<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+            <div class="nav-submenu" id="nav-submenu-1">
               <a class="" href="/categories/">分类</a><a class="" href="/tags/">标签</a><a class="is-active" href="/archives/" aria-current="page">时间线</a>
             </div>
           </div>
@@ -44,8 +64,8 @@
         
           
           <div class="nav-group">
-            <button class="nav-link nav-group-toggle" type="button">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
-            <div class="nav-submenu">
+            <button class="nav-link nav-group-toggle" type="button" aria-controls="nav-submenu-2">更多<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+            <div class="nav-submenu" id="nav-submenu-2">
               <a class="" href="/footprint/">足迹</a><a class="" href="/shuo/">说说</a><a class="" href="/gallery/">相册</a><a class="" href="/books/">读书</a><a class="" href="/movies/">电影</a><a class="" href="/games/">游戏</a><a class="" href="/projects/">项目</a>
             </div>
           </div>
@@ -54,8 +74,8 @@
         
           
           <div class="nav-group">
-            <button class="nav-link nav-group-toggle" type="button">友情链接<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
-            <div class="nav-submenu">
+            <button class="nav-link nav-group-toggle" type="button" aria-controls="nav-submenu-3">友情链接<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+            <div class="nav-submenu" id="nav-submenu-3">
               <a class="" href="/link/">友链</a><a class="" href="/friends/">朋友圈</a>
             </div>
           </div>
@@ -67,8 +87,17 @@
       
     </nav>
     <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="切换背景明暗" title="切换背景明暗"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5 8.5 8.5 0 1 0 20.5 14.3Z"/></svg></button>
+    <button class="mobile-menu-toggle icon-button" type="button" aria-label="打开导航" aria-expanded="false" aria-haspopup="dialog" aria-controls="nav-drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
+<dialog id="nav-drawer" class="nav-drawer" aria-labelledby="nav-drawer-title">
+  <div class="nav-drawer-header">
+    <h2 id="nav-drawer-title" class="brand"><span>导航</span></h2>
+    <button class="nav-drawer-close icon-button" type="button" aria-label="关闭导航" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</dialog>
 
 
 <main class="wrap inner-main archive-page" data-archive-page="archives/page/3/index.html">
@@ -78,6 +107,14 @@
       <section class="timeline-year" data-year="2019" aria-label="2019 年文章">
         <h2>2019</h2>
         <div class="timeline-entries">
+          
+            <article class="timeline-entry" data-post-url="/2019-to-do-list/">
+              <time class="timeline-date" datetime="2019-08-23">08.23</time>
+              <a class="timeline-card" href="/2019-to-do-list/">
+                <div class="timeline-card-copy"><h3>2019 年学习清单</h3><p class="timeline-categories">计划清单</p></div>
+                <span class="timeline-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </article>
           
             <article class="timeline-entry" data-post-url="/laravel-swoole-in-laradock/">
               <time class="timeline-date" datetime="2019-08-23">08.23</time>
@@ -175,18 +212,18 @@
               </a>
             </article>
           
-            <article class="timeline-entry" data-post-url="/laravel-mix/">
-              <time class="timeline-date" datetime="2019-03-15">03.15</time>
-              <a class="timeline-card" href="/laravel-mix/">
-                <div class="timeline-card-copy"><h3>使用 laravel mix 编译资源</h3><p class="timeline-categories">码不能停</p></div>
-                <span class="timeline-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-              </a>
-            </article>
-          
             <article class="timeline-entry" data-post-url="/laravel-life-cycle/">
               <time class="timeline-date" datetime="2019-03-15">03.15</time>
               <a class="timeline-card" href="/laravel-life-cycle/">
                 <div class="timeline-card-copy"><h3>Laravel 生命周期</h3><p class="timeline-categories">码不能停</p></div>
+                <span class="timeline-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+              </a>
+            </article>
+          
+            <article class="timeline-entry" data-post-url="/laravel-mix/">
+              <time class="timeline-date" datetime="2019-03-15">03.15</time>
+              <a class="timeline-card" href="/laravel-mix/">
+                <div class="timeline-card-copy"><h3>使用 laravel mix 编译资源</h3><p class="timeline-categories">码不能停</p></div>
                 <span class="timeline-card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
               </a>
             </article>
@@ -415,7 +452,7 @@
 <a class="wormhole-link" href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" title="十年之约虫洞"><img class="wormhole-image wormhole-image--light" src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约虫洞" loading="lazy"><img class="wormhole-image wormhole-image--dark" src="https://www.foreverblog.cn/assets/logo/wormhole_v2_light.webp" alt="" loading="lazy" aria-hidden="true"></a>
 
 
-<div class="particle-palette" role="group" aria-label="背景颗粒颜色"><button class="particle-swatch" type="button" data-particle-name="green" data-particle-from="#22a879" data-particle-to="#78d6a0" style="--swatch-from:#22a879;--swatch-to:#78d6a0" aria-label="绿色" title="绿色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="blue" data-particle-from="#2468d8" data-particle-to="#8ab4f8" style="--swatch-from:#2468d8;--swatch-to:#8ab4f8" aria-label="蓝色" title="蓝色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="purple" data-particle-from="#8537ed" data-particle-to="#ca88fa" style="--swatch-from:#8537ed;--swatch-to:#ca88fa" aria-label="紫色" title="紫色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="orange" data-particle-from="#f15a14" data-particle-to="#ffbd6a" style="--swatch-from:#f15a14;--swatch-to:#ffbd6a" aria-label="橙色" title="橙色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="red" data-particle-from="#dc2737" data-particle-to="#ff8390" style="--swatch-from:#dc2737;--swatch-to:#ff8390" aria-label="红色" title="红色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="cyan" data-particle-from="#11a6b5" data-particle-to="#8de0e5" style="--swatch-from:#11a6b5;--swatch-to:#8de0e5" aria-label="青色" title="青色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="yellow" data-particle-from="#d69a17" data-particle-to="#f5d77f" style="--swatch-from:#d69a17;--swatch-to:#f5d77f" aria-label="黄色" title="黄色" aria-pressed="false"></button></div>
+<div class="particle-palette" role="group" aria-label="主题颜色"><button class="particle-swatch" type="button" data-particle-name="green" data-particle-from="#22a879" data-particle-to="#78d6a0" style="--swatch-from:#22a879;--swatch-to:#78d6a0" aria-label="绿色" title="绿色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="blue" data-particle-from="#2468d8" data-particle-to="#8ab4f8" style="--swatch-from:#2468d8;--swatch-to:#8ab4f8" aria-label="蓝色" title="蓝色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="purple" data-particle-from="#8537ed" data-particle-to="#ca88fa" style="--swatch-from:#8537ed;--swatch-to:#ca88fa" aria-label="紫色" title="紫色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="orange" data-particle-from="#f15a14" data-particle-to="#ffbd6a" style="--swatch-from:#f15a14;--swatch-to:#ffbd6a" aria-label="橙色" title="橙色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="red" data-particle-from="#dc2737" data-particle-to="#ff8390" style="--swatch-from:#dc2737;--swatch-to:#ff8390" aria-label="红色" title="红色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="cyan" data-particle-from="#11a6b5" data-particle-to="#8de0e5" style="--swatch-from:#11a6b5;--swatch-to:#8de0e5" aria-label="青色" title="青色" aria-pressed="false"></button><button class="particle-swatch" type="button" data-particle-name="yellow" data-particle-from="#d69a17" data-particle-to="#f5d77f" style="--swatch-from:#d69a17;--swatch-to:#f5d77f" aria-label="黄色" title="黄色" aria-pressed="false"></button></div>
 </div>
 
 
@@ -424,7 +461,28 @@
   <div>© 2016–2026 m-finder</div>
   <div class="footer-links"><a href="/privacy/">隐私政策</a><a href="/atom.xml">RSS ↗</a></div>
 </footer>
-<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部"><svg class="back-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg><svg class="back-top-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18C1 8 10 3 21 3c0 11-5 19-14 15Z"/><path d="M3 22 16 9m-9 9v-6m0 6h6"/></svg></button>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部">
+  <svg class="back-top-sketch" viewBox="0 0 48 48" aria-hidden="true">
+    <g class="back-top-ring">
+      <path d="M35 6.6C23-1.4 6.3 5.5 3.6 21.1S15 48.2 30.5 43.6C44 39.6 48.2 23.5 41 13.7" pathLength="1"/>
+      <path d="M27 2.7C13 .7 .7 14.1 2 27.6S17.4 50.4 32.1 44.2" pathLength="1"/>
+    </g>
+    <path class="back-top-sparks" d="M37.9 9Q39.6 5.4 40.8 3.5M42 11.1l5-1.6"/>
+    <path class="back-top-arrow" d="M15.2 21.2Q20.4 17.7 23.4 12.4Q27 17.6 32.5 20.4M23.5 13.6Q25.3 23.8 21.3 29"/>
+    <g class="back-top-brush">
+      <path d="M12.5 35Q21 32.1 35 33.6" pathLength="1"/>
+      <path d="M15 37.5Q23.7 35.2 32 36.1" pathLength="1"/>
+    </g>
+    <g class="back-top-smile">
+      <path d="M17 18.4l-.2 3M28 20.4q2-4.8 5-.8"/>
+      <path d="M14.7 27Q23 37.7 33 26" pathLength="1"/>
+    </g>
+  </svg>
+  <svg class="back-top-leaf" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 18C1 8 10 3 21 3c0 11-5 19-14 15Z"/>
+    <path d="M3 22Q8 14 16 9M6.8 17Q6 15 7 12M7 17.5Q10 18.5 13 17"/>
+  </svg>
+</button>
 <dialog id="lightbox" class="lightbox" aria-label="查看图片">
   <header class="lightbox-toolbar">
     <div class="lightbox-context"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span class="lightbox-label">图片预览</span><span class="lightbox-counter" role="status" aria-live="polite"></span></div>

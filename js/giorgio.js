@@ -7,22 +7,25 @@
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const swatches = Array.from(document.querySelectorAll('.particle-swatch'));
   const validColor = value => /^#[0-9a-f]{6}$/i.test(value || '');
-  let particleColors = [34, 168, 121, 120, 214, 160];
-  function selectParticle(name) {
-    const swatch = swatches.find(item => item.dataset.particleName === name) || swatches[0];
-    if (!swatch || !validColor(swatch.dataset.particleFrom) || !validColor(swatch.dataset.particleTo)) return;
-    particleColors = [swatch.dataset.particleFrom, swatch.dataset.particleTo].flatMap(color => [1, 3, 5].map(index => parseInt(color.slice(index, index + 2), 16)));
-    root.style.setProperty('--header-line-from', swatch.dataset.particleFrom);
-    root.style.setProperty('--header-line-to', swatch.dataset.particleTo);
-    swatches.forEach(item => item.setAttribute('aria-pressed', String(item === swatch)));
+  let particleColors;
+  function syncPalette() {
+    const style = getComputedStyle(root);
+    particleColors = ['--theme-from', '--theme-to'].flatMap(property => {
+      const color = style.getPropertyValue(property).trim();
+      return [1, 3, 5].map(index => parseInt(color.slice(index, index + 2), 16));
+    });
+    swatches.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.particleName === root.dataset.particle)));
     window.dispatchEvent(new Event('giorgio-particle-change'));
   }
-  let savedParticle;
-  try { savedParticle = localStorage.getItem('giorgio-particle'); } catch (_) {}
-  selectParticle(savedParticle || root.dataset.particleDefault);
+  syncPalette();
   swatches.forEach(swatch => swatch.addEventListener('click', () => {
-    selectParticle(swatch.dataset.particleName);
-    try { localStorage.setItem('giorgio-particle', swatch.dataset.particleName); } catch (_) {}
+    const { particleName, particleFrom, particleTo } = swatch.dataset;
+    if (!validColor(particleFrom) || !validColor(particleTo)) return;
+    root.dataset.particle = particleName;
+    root.style.setProperty('--theme-from', particleFrom);
+    root.style.setProperty('--theme-to', particleTo);
+    syncPalette();
+    try { localStorage.setItem('giorgio-particle', particleName); } catch (_) {}
   }));
   const currentMode = () => root.dataset.mode === 'auto' ? (media.matches ? 'dark' : 'light') : root.dataset.mode;
   function syncTheme() {
@@ -168,12 +171,15 @@
 
   const menu = document.getElementById('site-nav');
   const mobileToggle = document.querySelector('.mobile-menu-toggle');
+  const drawer = document.getElementById('nav-drawer');
+  const mobileNav = window.matchMedia('(max-width: 850px)');
+  const groupToggles = menu.querySelectorAll('.nav-group-toggle');
   const navIndicator = document.createElement('span');
   navIndicator.className = 'nav-indicator';
   navIndicator.setAttribute('aria-hidden', 'true');
   menu.prepend(navIndicator);
   function syncNavIndicator(target = menu.querySelector('.nav-link.is-active')) {
-    if (!target || window.innerWidth <= 850) {
+    if (!target || mobileNav.matches) {
       navIndicator.hidden = true;
       return;
     }
@@ -195,11 +201,32 @@
   menu.addEventListener('focusout', () => { if (!menu.matches(':hover')) syncNavIndicator(); });
   new ResizeObserver(() => syncNavIndicator()).observe(menu);
   document.fonts.ready.then(() => syncNavIndicator());
-  syncNavIndicator();
+  function syncNavLayout() {
+    if (mobileNav.matches) {
+      drawer.append(menu);
+    } else if (drawer.contains(menu)) {
+      drawer.close();
+      groupToggles.forEach(button => button.removeAttribute('aria-expanded'));
+      toggle.before(menu);
+    }
+    syncNavIndicator();
+  }
+  mobileNav.addEventListener('change', syncNavLayout);
+  syncNavLayout();
   mobileToggle.addEventListener('click', () => {
-    const open = menu.classList.toggle('is-open');
-    mobileToggle.setAttribute('aria-expanded', String(open));
-    mobileToggle.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+    groupToggles.forEach(button => button.setAttribute('aria-expanded', String(button.classList.contains('is-active'))));
+    drawer.showModal();
+    menu.scrollTop = 0;
+    mobileToggle.setAttribute('aria-expanded', 'true');
+  });
+  drawer.addEventListener('close', () => mobileToggle.setAttribute('aria-expanded', String(drawer.open)));
+  drawer.addEventListener('click', event => {
+    const button = event.target.closest('.nav-group-toggle');
+    if (button) {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    } else if (event.target === drawer || event.target.closest('.nav-drawer-close, a[href]')) {
+      drawer.close();
+    }
   });
   document.querySelectorAll('.nav-group').forEach(group => {
     group.addEventListener('pointerleave', () => group.classList.remove('is-navigated'));
@@ -207,13 +234,6 @@
   });
 
   const glow = document.querySelector('.cursor-glow');
-  function updateGlowColor() {
-    const hour = new Date().getHours();
-    const glowColor = hour >= 19 || hour < 6 ? 'rgba(143,207,167,.09)' : hour >= 11 && hour < 17 ? 'rgba(169,206,219,.08)' : 'rgba(193,177,220,.08)';
-    root.style.setProperty('--glow', glowColor);
-  }
-  updateGlowColor();
-  setInterval(updateGlowColor, 60_000);
   if (glow && window.matchMedia('(pointer:fine)').matches) {
     let x = 0, y = 0, raf = 0;
     document.addEventListener('pointermove', event => {
@@ -650,7 +670,7 @@
       if (brush) brush.replaceWith(brush.cloneNode(true));
     }, { signal: pageSignal });
     if (!motionPreference.matches && 'IntersectionObserver' in window) {
-      const revealItems = Array.from(document.querySelectorAll('.home-profile, .home-search, .home-category, .home-posts, .post-row, .article-header, .prose > *, .taxonomy-card, .taxonomy-tag, .timeline-entry, .friend-card, .project-card'));
+      const revealItems = Array.from(document.querySelectorAll('.home-profile, .home-search, .home-category, .home-posts, .post-row, .article-header, .prose > *, .taxonomy-card, .taxonomy-tag, .timeline-entry, .project-card'));
       if (revealItems.length) {
         const isHome = !!document.querySelector('.home-main');
         const revealObserver = new IntersectionObserver(entries => {
@@ -672,7 +692,7 @@
       }
     }
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !motionPreference.matches) {
-      document.querySelectorAll('.timeline-card, .friend-card, .project-card, .taxonomy-card').forEach(card => {
+      document.querySelectorAll('.timeline-card, .project-card, .taxonomy-card').forEach(card => {
         card.classList.add('tilt-card');
         card.addEventListener('pointermove', event => {
           const bounds = card.getBoundingClientRect();
@@ -787,7 +807,6 @@
   }
 
   const albums = document.querySelector('.album-grid');
-  if (albums) initMasonry(albums, Array.from(albums.querySelectorAll('.album-card')), pageSignal);
 
   const gallery = document.querySelector('.gallery-content, .article-main article .prose, .footprints-page');
   const lightbox = document.getElementById('lightbox');
@@ -1288,6 +1307,7 @@
     });
   }
   async function navigate(url, options = {}) {
+    if (drawer.open) drawer.close();
     const id = ++navigationId;
     if (navigationController) navigationController.abort();
     navigationController = new AbortController();
@@ -1324,9 +1344,6 @@
         group.classList.toggle('is-navigated', group.matches(':hover'));
       });
       if (document.activeElement?.closest('#site-nav')) document.activeElement.blur();
-      menu.classList.remove('is-open');
-      mobileToggle.setAttribute('aria-expanded', 'false');
-      mobileToggle.setAttribute('aria-label', '打开导航');
       syncNavIndicator();
       if (!options.pop) history.pushState({ scrollX: 0, scrollY: 0 }, '', url);
       const destination = new URL(url, location.href);
