@@ -112,7 +112,7 @@
 
 <h4 id="Model中调用"><a href="#Model中调用" class="headerlink" title="Model中调用"></a>Model中调用</h4><p>如果你想在某个类型的数据中人性化显示时间，那么就在该Model中添加以下代码：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">public function getCreatedAtAttribute($date)&#123;</span><br><span class="line">    // 默认100天前输出完整时间，否则输出人性化的时间</span><br><span class="line">    if (Carbon::now() &gt; Carbon::parse($date)-&gt;addDays(100)) &#123;</span><br><span class="line">        return Carbon::parse($date);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    return Carbon::parse($date)-&gt;diffForHumans();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/money-to-house/" rel="prev"><span>上一篇</span><strong>做个记录</strong></a><a href="/my-hobbies/" rel="next"><span>下一篇</span><strong>为爱好充值</strong></a></nav></article>
+</div><div class="article-tags"><a href="/tags/laravel/"># laravel</a></div><nav class="article-nav" aria-label="文章导航"><a href="/money-to-house/" rel="prev"><span>上一篇</span><strong>买房了，做个记录</strong></a><a href="/my-hobbies/" rel="next"><span>下一篇</span><strong>为爱好充值</strong></a></nav></article>
 
 
 
