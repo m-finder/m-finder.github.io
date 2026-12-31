@@ -1,6 +1,7 @@
 (() => {
   document.addEventListener('contextmenu', event => event.preventDefault(), { capture: true });
   const photoMetadataUrl = new URL('vendor/exifr-lite-7.1.3.js', document.currentScript.src).href;
+  const codeHighlighterUrl = new URL('vendor/highlight-11.11.1.min.js', document.currentScript.src).href;
   const root = document.documentElement;
   const toggle = document.getElementById('theme-toggle');
   const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -553,6 +554,7 @@
 
   let pageController;
   let commentsObserver;
+  let codeHighlighterScript;
   function syncReadingProgress() {
     const article = document.querySelector('.article-main');
     document.body.classList.toggle('is-reading-article', !!article);
@@ -568,6 +570,55 @@
   }
   window.addEventListener('scroll', syncReadingProgress, { passive: true });
   window.addEventListener('resize', syncReadingProgress, { passive: true });
+  function initCodeBlocks() {
+    if (!window.hljs && !codeHighlighterScript && document.querySelector('.prose pre')) {
+      codeHighlighterScript = document.createElement('script');
+      codeHighlighterScript.src = codeHighlighterUrl;
+      codeHighlighterScript.addEventListener('load', initCodeBlocks, { once: true });
+      document.head.append(codeHighlighterScript);
+    }
+    window.hljs?.configure({ classPrefix: '' });
+    const aliases = new Map([['vue', 'xml'], ['env', 'ini'], ['shell', 'bash']]);
+    document.querySelectorAll('.prose pre').forEach(pre => {
+      if (pre.closest('td.gutter')) return;
+      const code = pre.querySelector('code') || pre;
+      let figure = pre.closest('figure.highlight');
+      const languageClass = [code, pre].flatMap(element => Array.from(element.classList)).find(name => /^(?:language|lang)-/.test(name));
+      const language = code.dataset.language || pre.dataset.language || figure?.dataset.language || languageClass?.replace(/^(?:language|lang)-/, '') ||
+        (figure && Array.from(figure.classList).find(name => !['highlight', 'scroll-reveal', 'is-visible'].includes(name)));
+      const syntaxLanguage = aliases.get(language?.toLowerCase()) || language;
+      if (syntaxLanguage && window.hljs?.getLanguage(syntaxLanguage) && !code.querySelector('span')) {
+        code.innerHTML = window.hljs.highlight(code.textContent, { language: syntaxLanguage, ignoreIllegals: true }).value;
+      }
+      if (!figure) {
+        figure = document.createElement('figure');
+        figure.className = 'highlight';
+        const table = document.createElement('table');
+        const row = table.insertRow();
+        const cell = row.insertCell();
+        cell.className = 'code';
+        pre.replaceWith(figure);
+        cell.append(pre);
+        figure.append(table);
+      }
+      if (!figure.querySelector('td.gutter')) {
+        const gutter = document.createElement('td');
+        gutter.className = 'gutter';
+        gutter.setAttribute('aria-hidden', 'true');
+        const numbers = document.createElement('pre');
+        const lineCount = code.querySelectorAll(':scope > .line').length || code.textContent.replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n').length;
+        numbers.innerHTML = Array.from({ length: lineCount }, (_, index) => `<span class="line">${index + 1}</span><br>`).join('');
+        gutter.append(numbers);
+        figure.querySelector('tr').prepend(gutter);
+      }
+      if (language && !figure.querySelector('.code-language')) {
+        const label = document.createElement('span');
+        label.className = 'code-language';
+        label.textContent = language;
+        figure.append(label);
+      }
+    });
+  }
   function initArticleExtras(signal) {
     const article = document.querySelector('.article-main article');
     const prose = article?.querySelector('.prose');
@@ -658,6 +709,7 @@
     pageController = new AbortController();
     const pageSignal = pageController.signal;
     syncReadingProgress();
+    initCodeBlocks();
     initArticleExtras(pageSignal);
     document.querySelectorAll('.brand>span, .page-heading h1, .article-header h1, .home-profile h1').forEach(heading => {
       if (heading.querySelector('.title-brush')) return;
