@@ -35,6 +35,17 @@ FancyTool 是一款使用 Swift 原生开发的 macOS 菜单栏工具，资源�
 
 [下载 Workbench（GitHub Releases）](https://github.com/m-finder/giorgio-workbench/releases)
 
+## Giorgio Hexo
+
+Giorgio Hexo 是一款 Hexo 博客桌面编辑器，支持 macOS、Windows 和 Linux。
+
+打开本地博客目录，就能管理文章和草稿、用 Markdown 写作，还能直接在编辑器里预览文章套用博客主题后的效果。
+
+![Giorgio Hexo 文章编辑界面](/images/giorgio-hexo.jpg)
+
+- [下载 Giorgio Hexo（GitHub Releases）](https://github.com/m-finder/giorgio-hexo/releases)
+- [源码与使用说明](https://github.com/m-finder/giorgio-hexo)
+
 ## Giorgio IM
 
 Giorgio IM 是一套 Vue 3 + TypeScript 即时通讯组件及 Laravel 实时通讯方案。
@@ -54,8 +65,11 @@ Laravel 后端处理消息、认证和管理接口，底层 WebSocket 服务负�
 ## easy-verify-dy
 
 easy-verify-dy 是面向 Laravel 项目的抖音团购核销接口模块，通过 Composer 安装，方便在业务系统中接入抖音团购相关功能。
+
 模块涵盖 client-token 获取、二维码短链解析、验券准备、验券与撤销核销，支持券状态批量查询、订单查询和门店信息查询，也包含售后单查询、退款申请及审批等接口。
+
 适合需要接入抖音团购券核销和售后流程的项目，仓库内提供了配置方式与各接口的调用示例，便于查阅和集成。
+
 如需订制开发或拓展其他平台，可联系 [ email ](mailto:yf-wu@qq.com)
 
 - [源码与使用说明（GitHub）](https://github.com/m-finder/easy-verify-dy)
